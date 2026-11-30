@@ -1,0 +1,46 @@
+---
+// Preguntas frecuentes (acordeón: una respuesta abierta a la vez).
+import preguntas from '../data/preguntas.json';
+import Flecha from './ui/Flecha.astro';
+---
+<section id="preguntas" style="background: var(--gris-fondo)">
+  <div class="contenedor" style="padding-top: 96px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 48px">
+    <div class="rv" style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+      <div class="kicker">CONSULTAS</div>
+      <h2 class="titulo-seccion" style="font-size: clamp(32px, 4vw, 48px); line-height: 1.04; letter-spacing: -1.4px">Preguntas frecuentes</h2>
+      <a href="#contacto" style="color: var(--azul-sti); font-size: 15px; font-weight: 800; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; gap: 8px">Realizar otra consulta<Flecha size={16} /></a>
+    </div>
+    <div id="acordeon" style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; border-top: 1px solid var(--gris-linea)">
+      {preguntas.map((p, i) => (
+        <div style="border-bottom: 1px solid var(--gris-linea)">
+          <button type="button" class="pregunta" id={`faq-q${i}`} aria-controls={`faq-a${i}`} aria-expanded={String(i === 0)}>
+            <span>{p.pregunta}</span>
+            <span class="pregunta__icono" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"></path><path class="pregunta__vertical" d="M12 5v14"></path></svg></span>
+          </button>
+          <p class="fade respuesta" id={`faq-a${i}`} role="region" aria-labelledby={`faq-q${i}`} hidden={i !== 0}>{p.respuesta}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pregunta { width: 100%; background: transparent; border: 0; padding: 22px 4px; display: flex; justify-content: space-between; align-items: center; gap: 20px; text-align: left; color: var(--azul-noche); font-size: 17px; font-weight: 700; min-height: 64px; }
+  .pregunta__icono { width: 36px; height: 36px; flex: none; display: inline-flex; align-items: center; justify-content: center; background: #FFFFFF; color: var(--azul-noche); }
+  .pregunta[aria-expanded="true"] .pregunta__icono { background: var(--azul-noche); color: #FFFFFF; }
+  .pregunta[aria-expanded="true"] .pregunta__vertical { display: none; }
+  .respuesta { font-size: 15.5px; line-height: 1.65; color: var(--texto-suave); padding: 0 60px 24px 4px; }
+</style>
+
+<script>
+  const acordeon = document.getElementById('acordeon')!;
+  const botones = Array.from(acordeon.querySelectorAll<HTMLButtonElement>('.pregunta'));
+  botones.forEach((b) => b.addEventListener('click', () => {
+    const abrir = b.getAttribute('aria-expanded') !== 'true';
+    botones.forEach((o) => {
+      const activo = o === b && abrir;
+      o.setAttribute('aria-expanded', String(activo));
+      document.getElementById(o.getAttribute('aria-controls')!)!.hidden = !activo;
+    });
+  }));
+</script>

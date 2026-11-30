@@ -1,0 +1,50 @@
+---
+// Metodología de trabajo en 4 etapas (pestañas).
+import pasos from '../data/metodologia.json';
+---
+<section id="metodo" style="background: var(--azul-noche); color: #FFFFFF; position: relative; overflow: hidden">
+  <div class="cuadricula-fondo" style="opacity: .78"></div>
+  <div class="contenedor" style="position: relative; padding-top: 96px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 44px">
+    <div class="rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+      <div style="display: flex; flex-direction: column; gap: 16px; max-width: 680px">
+        <div class="kicker kicker--claro">METODOLOGÍA</div>
+        <h2 class="titulo-seccion">Metodología de trabajo</h2>
+      </div>
+      <p style="font-size: 16px; line-height: 1.6; color: var(--celeste-claro); max-width: 400px">Cada etapa concluye con un entregable definido, que permite verificar el avance y sustentar las decisiones técnicas.</p>
+    </div>
+    <div class="pestanas" data-pestanas>
+      <div style="display: flex; flex-wrap: wrap; gap: 2px">
+        {pasos.map((p, i) => (
+          <button type="button" class="paso" data-indice={i} aria-pressed={String(i === 0)}>
+            <span class="paso__num">{p.n}</span>
+            <span style="font-size: 20px; font-weight: 800; letter-spacing: -.3px">{p.titulo}</span>
+            <span class="paso__resumen">{p.resumen}</span>
+          </button>
+        ))}
+      </div>
+      {pasos.map((p, i) => (
+        <div class="fade paso__panel" data-panel={i} hidden={i !== 0}>
+          <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+            <div style="font-size: 12px; font-weight: 800; letter-spacing: 2px; color: var(--azul-sti)">{p.etiqueta}</div>
+            <p style="font-size: 18px; line-height: 1.6; color: var(--texto)">{p.detalle}</p>
+          </div>
+          <div style="flex: 1 1 300px; min-width: 0; background: var(--gris-fondo); padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; box-shadow: inset 4px 0 0 var(--rojo-sti)">
+            <div style="font-size: 12px; font-weight: 800; color: var(--texto-suave)">Entregable</div>
+            <div style="font-size: 16px; font-weight: 700; line-height: 1.45">{p.entregable}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pestanas { display: flex; flex-direction: column; gap: 44px; }
+  .paso { flex: 1 1 230px; min-width: 0; border: 0; padding: 24px 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left; min-height: 150px; transition: background-color .25s, color .25s; background: rgba(255,255,255,.06); color: #FFFFFF; }
+  .paso__num { font-size: 13px; font-weight: 800; letter-spacing: 1.5px; color: var(--celeste); }
+  .paso__resumen { font-size: 14px; line-height: 1.45; color: var(--celeste-claro); }
+  .paso[aria-pressed="true"] { background: #FFFFFF; color: var(--azul-noche); box-shadow: inset 0 -5px 0 var(--rojo-sti); }
+  .paso[aria-pressed="true"] .paso__num { color: var(--rojo-sti); }
+  .paso[aria-pressed="true"] .paso__resumen { color: var(--texto-suave); }
+  .paso__panel { display: flex; flex-wrap: wrap; gap: 32px; background: #FFFFFF; color: var(--azul-noche); padding: 34px; }
+</style>

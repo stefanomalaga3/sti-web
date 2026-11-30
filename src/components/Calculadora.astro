@@ -1,0 +1,91 @@
+---
+// Calculadora referencial de vida remanente (tarjeta del hero).
+import Flecha from './ui/Flecha.astro';
+import { calcular, type Entradas } from '../lib/calculadora';
+
+const inicial: Entradas = { tPrev: '12.7', tAct: '10.9', yrs: '6', tMin: '8.0' };
+const r = calcular(inicial);
+const campos = [
+  { k: 'tPrev', label: 'Espesor anterior (mm)', step: '0.1' },
+  { k: 'tAct', label: 'Espesor actual (mm)', step: '0.1' },
+  { k: 'yrs', label: 'Años entre mediciones', step: '0.5' },
+  { k: 'tMin', label: 'Espesor mínimo requerido (mm)', step: '0.1' },
+] as const;
+---
+<div id="calculadora" class="calc up" data-estado={r.estado}>
+  <div class="barra-roja"></div>
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <div style="font-size: 11.5px; font-weight: 800; letter-spacing: 2px; color: var(--azul-sti)">HERRAMIENTA DE CÁLCULO</div>
+      <div style="font-size: 21px; font-weight: 800; letter-spacing: -.4px">Estimación de vida remanente</div>
+    </div>
+    <div class="calc__insignia" data-salida="etiqueta" aria-live="polite">{r.etiqueta}</div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+    {campos.map((c) => (
+      <label class="calc__campo">{c.label}
+        <input type="number" inputmode="decimal" step={c.step} min="0" value={inicial[c.k]} data-campo={c.k} />
+      </label>
+    ))}
+  </div>
+  <div class="calc__resultados">
+    <div><div class="calc__rotulo">Corrosión</div><div class="calc__valor" data-salida="corrosion">{r.corrosion}</div><div class="calc__unidad">mm/año</div></div>
+    <div><div class="calc__rotulo">Vida remanente</div><div class="calc__valor calc__vida" data-salida="vida">{r.vida}</div><div class="calc__unidad">años</div></div>
+    <div><div class="calc__rotulo">Próxima inspección</div><div class="calc__valor" data-salida="proxima">{r.proxima}</div><div class="calc__unidad">años como máximo</div></div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--texto-suave)"><span>Mínimo <span data-salida="tMin">{inicial.tMin}</span> mm</span><span>Margen disponible</span><span>Anterior <span data-salida="tPrev">{inicial.tPrev}</span> mm</span></div>
+    <div style="height: 10px; background: var(--gris-fondo); position: relative"><div class="calc__barra" data-salida="barra" style={`width: ${r.margen.toFixed(1)}%`}></div></div>
+  </div>
+  <a class="cta" data-salida="correo" href={r.correo} style="background: var(--azul-noche); color: #FFFFFF; text-decoration: none; padding: 15px 18px; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px">Solicitar evaluación formal<Flecha /></a>
+  <p style="font-size: 11.5px; line-height: 1.5; color: var(--texto-suave)">Estimación referencial que asume corrosión uniforme (criterio API 510 / 570: intervalo de inspección igual a la mitad de la vida remanente, con un máximo de 10 años). La evaluación formal se realiza conforme a API 579-1 / ASME FFS-1.</p>
+</div>
+
+<style>
+  .calc { animation-delay: .2s; flex: 1 1 440px; min-width: 0; background: #FFFFFF; color: var(--azul-noche); padding: 30px 30px 26px; display: flex; flex-direction: column; gap: 18px; position: relative; box-shadow: 0 40px 90px rgba(0,0,0,.35); }
+  .calc__campo { display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: var(--texto-suave); }
+  .calc__campo input { font-size: 18px; font-weight: 700; padding: 10px 12px; min-height: 48px; border: 1.5px solid var(--gris-linea); color: var(--azul-noche); background: #F7F9FC; }
+  .calc__resultados { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--gris-borde); }
+  .calc__resultados > div { background: #FFFFFF; padding: 14px 12px; display: flex; flex-direction: column; gap: 4px; }
+  .calc__rotulo { font-size: 11px; font-weight: 700; color: var(--texto-suave); }
+  .calc__unidad { font-size: 11px; color: var(--texto-suave); }
+  .calc__valor { font-size: 24px; font-weight: 800; letter-spacing: -.5px; white-space: nowrap; }
+  .calc__barra { position: absolute; left: 0; top: 0; bottom: 0; background: var(--azul-sti); transition: width .4s, background-color .3s; }
+  .calc__insignia { font-size: 11.5px; font-weight: 800; padding: 8px 11px; letter-spacing: .5px; white-space: nowrap; }
+
+  /* Estado del resultado */
+  .calc[data-estado="ok"] .calc__insignia { background: #E8F0FD; color: var(--azul-sti); }
+  .calc[data-estado="plan"] .calc__insignia { background: #FFFFFF; color: var(--azul-noche); box-shadow: inset 0 0 0 2px var(--azul-noche); }
+  .calc[data-estado="high"] .calc__insignia { background: #FFFFFF; color: var(--rojo-sti); box-shadow: inset 0 0 0 2px var(--rojo-sti); }
+  .calc[data-estado="below"] .calc__insignia { background: var(--rojo-sti); color: #FFFFFF; }
+  .calc[data-estado="na"] .calc__insignia { background: var(--gris-fondo); color: var(--texto-suave); }
+  .calc[data-estado="high"] .calc__vida, .calc[data-estado="below"] .calc__vida { color: var(--rojo-sti); }
+  .calc[data-estado="na"] .calc__vida { color: var(--texto-suave); }
+  .calc[data-estado="plan"] .calc__barra { background: var(--azul-noche); }
+  .calc[data-estado="high"] .calc__barra, .calc[data-estado="below"] .calc__barra, .calc[data-estado="na"] .calc__barra { background: var(--rojo-sti); }
+</style>
+
+<script>
+  import { calcular, type Entradas } from '../lib/calculadora';
+
+  const raiz = document.getElementById('calculadora')!;
+  const salida = (k: string) => raiz.querySelector<HTMLElement>(`[data-salida="${k}"]`)!;
+  const leer = (): Entradas => {
+    const v = (k: string) => raiz.querySelector<HTMLInputElement>(`[data-campo="${k}"]`)!.value;
+    return { tPrev: v('tPrev'), tAct: v('tAct'), yrs: v('yrs'), tMin: v('tMin') };
+  };
+  const actualizar = () => {
+    const e = leer();
+    const r = calcular(e);
+    raiz.dataset.estado = r.estado;
+    salida('etiqueta').textContent = r.etiqueta;
+    salida('corrosion').textContent = r.corrosion;
+    salida('vida').textContent = r.vida;
+    salida('proxima').textContent = r.proxima;
+    salida('tMin').textContent = e.tMin;
+    salida('tPrev').textContent = e.tPrev;
+    salida('barra').style.width = `${r.margen.toFixed(1)}%`;
+    (salida('correo') as HTMLAnchorElement).href = r.correo;
+  };
+  raiz.addEventListener('input', actualizar);
+</script>

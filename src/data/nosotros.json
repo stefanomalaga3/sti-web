@@ -1,0 +1,10 @@
+{
+  "mision": "Brindar servicios de ensayos no destructivos e inspección confiables y oportunos, para que nuestros clientes operen sus activos con seguridad y decidan con información técnica sólida.",
+  "vision": "Ser un referente en integridad de activos industriales en el Perú, reconocido por la calidad técnica de su trabajo y la confianza de sus clientes.",
+  "valores": [
+    { "titulo": "Rigor técnico", "texto": "Cada ensayo con procedimiento escrito y criterio de aceptación definido." },
+    { "titulo": "Seguridad", "texto": "Planificamos el trabajo para proteger a las personas y a la operación." },
+    { "titulo": "Eficiencia", "texto": "Resultados oportunos para que las decisiones no esperen." },
+    { "titulo": "Innovación", "texto": "Técnicas como Phased Array, TOFD y radiografía digital." }
+  ]
+}

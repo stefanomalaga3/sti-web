@@ -1,0 +1,91 @@
+---
+// Contacto: datos, emergencias y formulario que abre el correo del visitante.
+import sitio from '../data/sitio.json';
+import Flecha from './ui/Flecha.astro';
+import { recomendar } from '../lib/orientacion';
+import orientacion from '../data/orientacion.json';
+
+const plazos = [
+  { id: 'plan', label: 'Planificado' },
+  { id: 'pronto', label: 'Dentro del mes' },
+  { id: 'urgente', label: 'Urgente' },
+];
+const seleccionInicial = recomendar(orientacion.inicial).titulo;
+---
+<section id="contacto" style="background: #FFFFFF; position: relative; overflow: hidden">
+  <div class="contenedor" style="position: relative; padding-top: 100px; padding-bottom: 100px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+    <div class="rv" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+      <div class="kicker">CONTACTO</div>
+      <h2 class="titulo-grande">Contáctenos</h2>
+      <p style="font-size: 16px; line-height: 1.6; color: var(--texto-suave); max-width: 440px">Indíquenos el equipo y la condición que requiere evaluar. Nuestro equipo técnico le propondrá el alcance y la metodología adecuados. El formulario abre su correo con el mensaje dirigido al Área Comercial.</p>
+      <div style="background: var(--azul-profundo); color: #FFFFFF; padding: 22px; display: flex; flex-direction: column; gap: 10px; box-shadow: inset 4px 0 0 var(--rojo-sti)">
+        <div style="font-size: 16px; font-weight: 800">Atención de emergencias</div>
+        <p style="font-size: 14px; line-height: 1.5; color: var(--celeste-claro)">Ante una falla, fuga o salida de servicio de un equipo, comuníquese directamente con nosotros.</p>
+        <a href={`tel:${sitio.telefonoLink}`} style="color: #FFFFFF; font-size: 22px; font-weight: 800; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">{sitio.telefono}</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: var(--texto-suave)">
+        <a href={`mailto:${sitio.correo}`} style="color: var(--azul-noche); text-decoration: none; font-size: 18px; font-weight: 800; min-height: 44px; display: inline-flex; align-items: center">{sitio.correo}</a>
+        <span>{sitio.direccion}</span>
+      </div>
+    </div>
+    <form id="formulario" class="rv formulario" novalidate>
+      <div style="position: absolute; top: 0; left: 0; width: 100px; height: 6px; background: var(--rojo-sti)"></div>
+      <div style="font-size: 22px; font-weight: 800">Solicitar evaluación</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px">
+        <label class="campo" style="flex: 1 1 200px">Nombre y apellido<input type="text" name="nombre" autocomplete="name" /></label>
+        <label class="campo" style="flex: 1 1 200px">Empresa<input type="text" name="empresa" autocomplete="organization" /></label>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div class="campo">Plazo requerido</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          {plazos.map((p, i) => (
+            <button type="button" class="plazo" data-plazo={p.id} aria-pressed={String(i === 0)}>{p.label}</button>
+          ))}
+        </div>
+      </div>
+      <label class="campo">Equipo y condición a evaluar<textarea name="mensaje" rows="4" placeholder="Ej.: tanque de almacenamiento con pérdida de espesor; se requiere evaluar su aptitud para continuar en servicio"></textarea></label>
+      <div style="font-size: 13px; line-height: 1.5; color: var(--celeste); background: rgba(255,255,255,.05); padding: 12px 14px">Se incluirá la selección de orientación técnica: <strong style="color: #FFFFFF" data-salida="orientacion">{seleccionInicial}</strong></div>
+      <a class="cta" data-salida="enviar" href={`mailto:${sitio.correo}`} style="margin-top: 4px; background: var(--azul-sti); color: #FFFFFF; text-decoration: none; padding: 18px 22px; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 58px">Enviar solicitud<Flecha size={20} /></a>
+    </form>
+  </div>
+</section>
+
+<style>
+  .formulario { flex: 1 1 500px; min-width: 0; background: var(--azul-noche); color: #FFFFFF; padding: 38px 34px; display: flex; flex-direction: column; gap: 18px; position: relative; box-shadow: 0 40px 80px rgba(11,37,69,.25); }
+  .campo { display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--celeste-claro); }
+  .campo input, .campo textarea { font-size: 16px; padding: 13px 12px; border: 0; border-bottom: 2px solid #3E5C8A; min-height: 48px; color: #FFFFFF; background: rgba(255,255,255,.06); }
+  .campo textarea { resize: vertical; line-height: 1.5; }
+  .plazo { font-size: 14px; font-weight: 700; padding: 10px 16px; min-height: 44px; border: 1.5px solid #3E5C8A; background: transparent; color: #FFFFFF; }
+  .plazo[aria-pressed="true"] { background: #FFFFFF; border-color: #FFFFFF; color: var(--azul-noche); }
+  .plazo[data-plazo="urgente"][aria-pressed="true"] { background: var(--rojo-sti); border-color: var(--rojo-sti); color: #FFFFFF; }
+</style>
+
+<script>
+  import { mailto } from '../lib/correo';
+  import { escuchar } from '../scripts/estado';
+
+  const form = document.getElementById('formulario') as HTMLFormElement;
+  const enviar = form.querySelector<HTMLAnchorElement>('[data-salida="enviar"]')!;
+  const orientacion = form.querySelector<HTMLElement>('[data-salida="orientacion"]')!;
+  const plazos = Array.from(form.querySelectorAll<HTMLButtonElement>('.plazo'));
+  let plazo = plazos[0];
+
+  function actualizar() {
+    const v = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value;
+    const urgente = plazo.dataset.plazo === 'urgente';
+    const cuerpo =
+      `Hola, equipo comercial de STI:\n\nNombre: ${v('nombre')}\nEmpresa: ${v('empresa')}\nPlazo requerido: ${plazo.textContent}\n` +
+      `Orientación técnica: ${orientacion.textContent}\n\nEquipo y condición a evaluar:\n${v('mensaje')}\n\nGracias.`;
+    const asunto = `${urgente ? 'URGENTE – ' : ''}Solicitud de evaluación${v('empresa') ? ' – ' + v('empresa') : ''}`;
+    enviar.href = mailto(asunto, cuerpo);
+  }
+
+  plazos.forEach((b) => b.addEventListener('click', () => {
+    plazo = b;
+    plazos.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    actualizar();
+  }));
+  form.addEventListener('input', actualizar);
+  escuchar('orientacion', (titulo) => { orientacion.textContent = titulo; actualizar(); });
+  actualizar();
+</script>

@@ -1,0 +1,114 @@
+---
+// Orientación técnica: el visitante elige industria, equipo y condición
+// y obtiene técnicas, estudio, normativa y entregable recomendados.
+import datos from '../data/orientacion.json';
+import Flecha from './ui/Flecha.astro';
+import Descarga from './ui/Descarga.astro';
+import { recomendar } from '../lib/orientacion';
+import { brochureDisponible } from '../lib/brochures';
+
+const conBrochure = datos.industrias.filter((i) => brochureDisponible(i.brochure)).map((i) => i.brochure);
+
+const sel = datos.inicial;
+const r = recomendar(sel);
+const grupos = [
+  { n: '1.', titulo: 'Industria', clave: 'industria', opciones: datos.industrias },
+  { n: '2.', titulo: 'Tipo de equipo', clave: 'equipo', opciones: datos.equipos },
+  { n: '3.', titulo: 'Condición a evaluar', clave: 'condicion', opciones: datos.condiciones },
+] as const;
+---
+<section id="buscador" style="background: var(--gris-fondo)">
+  <div class="contenedor" style="padding-top: 96px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 40px">
+    <div class="rv" style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+      <div class="kicker">ORIENTACIÓN TÉCNICA</div>
+      <h2 class="titulo-seccion">Identifique la solución adecuada para su equipo.</h2>
+      <p style="font-size: 16px; line-height: 1.6; color: var(--texto-suave)">Seleccione la industria, el tipo de equipo y la condición a evaluar para conocer las técnicas de inspección, el estudio de ingeniería y la normativa aplicable.</p>
+    </div>
+    <div id="orientacion" data-brochures={JSON.stringify(conBrochure)} style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+      <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
+        {grupos.map((g) => (
+          <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+            <legend style="font-size: 13px; font-weight: 800; color: var(--azul-noche); padding: 0; margin-bottom: 12px"><span style="color: var(--rojo-sti)">{g.n}</span> {g.titulo}</legend>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px">
+              {g.opciones.map((o) => (
+                <button type="button" class="chip" data-grupo={g.clave} data-id={o.id} aria-pressed={String(o.id === sel[g.clave])}>{o.label}</button>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+      </div>
+      <div aria-live="polite" style="flex: 1 1 420px; min-width: 0; background: var(--azul-noche); color: #FFFFFF; padding: 32px 30px; display: flex; flex-direction: column; gap: 20px; position: relative; box-shadow: 0 30px 70px rgba(11,37,69,.22)">
+        <div class="barra-roja"></div>
+        <div style="font-size: 11.5px; font-weight: 800; letter-spacing: 2px; color: var(--celeste)">ALCANCE RECOMENDADO</div>
+        <div class="fade" data-salida="titulo" style="font-size: 22px; font-weight: 800; line-height: 1.2; letter-spacing: -.4px">{r.titulo}</div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <div class="rotulo">Técnicas de inspección</div>
+          <div data-salida="tecnicas" style="display: flex; flex-wrap: wrap; gap: 8px">
+            {r.tecnicas.map((t) => <span class="etiqueta-tecnica">{t}</span>)}
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+          <div style="display: flex; flex-direction: column; gap: 6px"><div class="rotulo">Estudio de ingeniería</div><div data-salida="estudio" style="font-size: 15px; font-weight: 700; line-height: 1.4">{r.estudio}</div></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><div class="rotulo">Normativa aplicable</div><div data-salida="norma" style="font-size: 15px; font-weight: 700; line-height: 1.4">{r.norma}</div></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px; padding-top: 16px; border-top: 1px solid #23406B"><div class="rotulo">Entregable</div><div data-salida="entregable" style="font-size: 15px; line-height: 1.5; color: #E3EAF6">{r.entregable}</div></div>
+        <div data-salida="nota" hidden={!r.nota} style="font-size: 13px; line-height: 1.5; color: var(--celeste-claro); background: rgba(255,255,255,.06); padding: 12px 14px; box-shadow: inset 3px 0 0 var(--rojo-sti)">{r.nota}</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px">
+          <a class="cta" data-salida="correo" href={r.correo} style="flex: 1 1 220px; background: var(--azul-sti); color: #FFFFFF; text-decoration: none; padding: 15px 18px; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px">Solicitar propuesta<Flecha /></a>
+          <a class="ghost" data-salida="brochure" href={r.brochure || '#'} hidden={!conBrochure.includes(r.brochure)} style="flex: 1 1 180px; color: #FFFFFF; text-decoration: none; padding: 15px 18px; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; box-shadow: inset 0 0 0 2px rgba(255,255,255,.3)"><Descarga />Brochure del sector</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rotulo { font-size: 12px; font-weight: 700; color: var(--celeste); }
+  :global(.etiqueta-tecnica) { font-size: 13px; font-weight: 800; padding: 7px 11px; background: var(--azul-sti); color: #FFFFFF; }
+</style>
+
+<script>
+  import datos from '../data/orientacion.json';
+  import { recomendar, type Seleccion } from '../lib/orientacion';
+  import { publicar } from '../scripts/estado';
+
+  const raiz = document.getElementById('orientacion')!;
+  const sel: Seleccion = { ...datos.inicial };
+  const disponibles: string[] = JSON.parse(raiz.dataset.brochures || '[]');
+  const salida = <T extends HTMLElement = HTMLElement>(k: string) => raiz.querySelector<T>(`[data-salida="${k}"]`)!;
+
+  function pintar() {
+    raiz.querySelectorAll<HTMLButtonElement>('button[data-grupo]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(sel[b.dataset.grupo as keyof Seleccion] === b.dataset.id));
+    });
+    const r = recomendar(sel);
+    const titulo = salida('titulo');
+    titulo.textContent = r.titulo;
+    titulo.classList.remove('fade'); void titulo.offsetWidth; titulo.classList.add('fade');
+    const tec = salida('tecnicas');
+    tec.replaceChildren(...r.tecnicas.map((t) => {
+      const s = document.createElement('span');
+      s.className = tec.firstElementChild?.className || '';
+      s.textContent = t;
+      return s;
+    }));
+    salida('estudio').textContent = r.estudio;
+    salida('norma').textContent = r.norma;
+    salida('entregable').textContent = r.entregable;
+    const nota = salida('nota');
+    nota.textContent = r.nota;
+    nota.hidden = !r.nota;
+    salida<HTMLAnchorElement>('correo').href = r.correo;
+    const br = salida<HTMLAnchorElement>('brochure');
+    br.hidden = !disponibles.includes(r.brochure);
+    if (r.brochure) br.href = r.brochure;
+    publicar('orientacion', r.titulo);
+  }
+
+  raiz.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-grupo]');
+    if (!b) return;
+    sel[b.dataset.grupo as keyof Seleccion] = b.dataset.id!;
+    pintar();
+  });
+</script>

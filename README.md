@@ -1,0 +1,61 @@
+# Sitio web STI · sti.net.pe
+
+Sitio de **STI – Soluciones Tecnológicas Industriales S.A.C.**, hecho con [Astro](https://astro.build) y publicado en GitHub Pages.
+Cada cambio que se sube a la rama `main` se publica solo en unos 2 minutos (pestaña **Actions**).
+
+## Cómo cambiar textos sin tocar código
+
+Casi todo el contenido está en archivos de datos dentro de `src/data/`. Se pueden editar directo en GitHub (botón del lápiz):
+
+| Archivo | Qué contiene |
+|---|---|
+| `sitio.json` | Razón social, lema, correo, teléfono, dirección, **RUC** |
+| `servicios.json` | Las 6 tarjetas de servicios |
+| `orientacion.json` | Industrias, equipos y condiciones del buscador de orientación técnica |
+| `metodologia.json` | Las 4 etapas de "Cómo trabajamos" |
+| `tecnicas.json` | Selector de técnica de ensayo (UT, MT, PT, PAUT, TOFD, RT, ET, HB) |
+| `industrias.json` | Pestañas de sectores atendidos |
+| `enfoque.json` | "Nuestro enfoque" y el bloque **En cifras** (`mostrarCifras: true` para mostrarlo cuando tengan los datos reales) |
+| `preguntas.json` | Preguntas frecuentes |
+| `nosotros.json` | Misión, visión y valores |
+| `normas.json` | Franja de códigos y normas |
+
+Brochures: sube los PDF a `public/brochures/` con los nombres indicados en `public/brochures/LEEME.md`. El botón "Brochure del sector" aparece solo cuando el archivo existe.
+
+## Estructura
+
+```
+src/
+├── pages/index.astro        Página de inicio: une las secciones en orden
+├── layouts/BaseLayout.astro <head>, metadatos SEO, fuentes
+├── components/              Una sección por archivo
+│   ├── BarraUrgencia · Cabecera · Hero · Calculadora
+│   ├── Normas · Nosotros · Servicios · Orientacion
+│   ├── Metodologia · Tecnicas · Industrias · Enfoque
+│   ├── Preguntas · Contacto · PiePagina
+│   └── ui/                  Iconos reutilizables
+├── data/                    Contenido editable (JSON)
+├── lib/                     Lógica: calculadora, orientación, correos
+├── scripts/                 Pestañas y estado compartido
+└── styles/global.css        Colores y tipografía de marca
+public/                      Logos, favicon, CNAME (dominio), brochures
+```
+
+## Trabajar en la computadora (opcional)
+
+Requiere Node.js 20 o superior.
+
+```bash
+npm install
+npm run dev      # vista previa en http://localhost:4321
+npm run build    # genera la carpeta dist/
+```
+
+## Dominio sti.net.pe
+
+El archivo `public/CNAME` contiene `sti.net.pe`. En Punto.pe (NIC.pe) los DNS deben apuntar a GitHub Pages:
+
+- Registros **A** de `sti.net.pe` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+- Registro **CNAME** de `www` → `<usuario>.github.io`
+
+Luego, en GitHub: **Settings → Pages → Custom domain** = `sti.net.pe` y activar **Enforce HTTPS**.

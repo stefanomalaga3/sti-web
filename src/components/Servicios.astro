@@ -1,0 +1,47 @@
+---
+// Tarjetas de servicios.
+import servicios from '../data/servicios.json';
+import Flecha from './ui/Flecha.astro';
+import { mailto, consulta } from '../lib/correo';
+
+const enlace = (s: (typeof servicios)[number]) =>
+  s.consulta ? mailto(s.consulta.asunto, consulta(s.consulta.tema)) : s.enlace!;
+---
+<section id="servicios" style="background: #FFFFFF">
+  <div class="contenedor" style="padding-top: 100px; padding-bottom: 90px; display: flex; flex-direction: column; gap: 44px">
+    <div class="rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+      <div style="display: flex; flex-direction: column; gap: 18px; max-width: 700px">
+        <div class="kicker">SERVICIOS</div>
+        <h2 class="titulo-seccion">Nuestros servicios</h2>
+      </div>
+      <p style="font-size: 16px; line-height: 1.6; color: var(--texto-suave); max-width: 460px">Integramos la inspección en campo, el análisis de la información y la evaluación de ingeniería en un mismo servicio, con criterios de aceptación definidos por la normativa aplicable.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+      {servicios.map((s) => (
+        <article class:list={['servicio', 'lift', 'rv', { 'servicio--destacado': s.destacado }]}>
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><span class="servicio__num">{s.n}</span><span class="servicio__acr">{s.acr}</span></div>
+          <h3 style="margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.4px; line-height: 1.15">{s.titulo}</h3>
+          <div class="servicio__bajada">{s.bajada}</div>
+          <p class="servicio__texto">{s.texto}</p>
+          <a class="servicio__cta" href={enlace(s)}>VER MÁS<Flecha size={16} /></a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .servicio { min-width: 0; padding: 30px 26px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: var(--azul-noche); box-shadow: inset 0 0 0 1.5px var(--gris-borde); }
+  .servicio__num { font-size: 34px; font-weight: 800; letter-spacing: -1px; line-height: 1; color: var(--gris-linea); }
+  .servicio__acr { font-size: 11px; font-weight: 800; letter-spacing: 1px; text-align: right; padding: 6px 8px; color: var(--azul-sti); background: var(--gris-fondo); }
+  .servicio__bajada { font-size: 14.5px; font-weight: 700; line-height: 1.4; color: var(--azul-sti); }
+  .servicio__texto { font-size: 15px; line-height: 1.6; flex: 1; color: var(--texto-suave); }
+  .servicio__cta { text-decoration: none; font-size: 13px; font-weight: 800; letter-spacing: 1.5px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-top: 12px; border-top: 1px solid var(--gris-borde); color: var(--azul-noche); }
+
+  .servicio--destacado { background: var(--azul-noche); color: #FFFFFF; box-shadow: inset 0 6px 0 var(--rojo-sti); }
+  .servicio--destacado .servicio__num { color: var(--rojo-sti); }
+  .servicio--destacado .servicio__acr { color: #FFFFFF; background: rgba(255,255,255,.1); }
+  .servicio--destacado .servicio__bajada { color: var(--celeste); }
+  .servicio--destacado .servicio__texto { color: var(--celeste-claro); }
+  .servicio--destacado .servicio__cta { color: #FFFFFF; border-top-color: #23406B; }
+</style>

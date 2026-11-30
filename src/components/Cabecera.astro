@@ -1,0 +1,21 @@
+---
+// Logo y menú principal.
+import Flecha from './ui/Flecha.astro';
+const menu = [
+  { href: '#nosotros', texto: 'Quiénes somos' },
+  { href: '#servicios', texto: 'Servicios' },
+  { href: '#buscador', texto: 'Orientación técnica' },
+  { href: '#industrias', texto: 'Industrias' },
+  { href: '#metodo', texto: 'Cómo trabajamos' },
+  { href: '#preguntas', texto: 'Preguntas' },
+];
+---
+<header class="contenedor" style="position: relative; padding-top: 22px; padding-bottom: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
+  <a href="#inicio" aria-label="STI inicio" style="display: block"><img src="/img/logo-negativo.svg" alt="STI Soluciones Tecnológicas Industriales" width="140" height="42" style="height: 42px; width: auto; display: block" /></a>
+  <nav aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 14px; font-weight: 600">
+    {menu.map((m) => (
+      <a class="navlink" href={m.href} style="color: var(--celeste-claro); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">{m.texto}</a>
+    ))}
+    <a class="cta" href="#contacto" style="background: var(--azul-sti); color: #FFFFFF; text-decoration: none; padding: 12px 20px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; min-height: 44px">Solicitar evaluación<Flecha size={16} /></a>
+  </nav>
+</header>

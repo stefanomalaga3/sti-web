@@ -1,0 +1,8 @@
+[
+  { "pregunta": "¿Qué diferencia hay entre una inspección y una evaluación de integridad?", "respuesta": "La inspección determina la condición actual del equipo. La evaluación de integridad utiliza esos resultados para establecer si el equipo puede continuar en servicio, a qué presión y durante cuánto tiempo. STI ejecuta ambas etapas de forma integrada." },
+  { "pregunta": "¿Es necesario detener el equipo?", "respuesta": "En la mayoría de los casos no. La medición de espesores, la inspección visual y diversas técnicas avanzadas se ejecutan con el equipo en operación. Cuando un ensayo requiere parada, se planifica en coordinación con el cliente." },
+  { "pregunta": "¿Qué normativa aplican?", "respuesta": "Los códigos API (510, 570, 653, 579, 580/581 y 571), ASME (V, VIII, B31.3 y B30) y AWS D1.1, según el tipo de equipo. Cada informe indica el criterio de aceptación aplicado." },
+  { "pregunta": "¿Cuál es el entregable del servicio?", "respuesta": "Un informe técnico con los resultados de inspección, el dictamen de aptitud para el servicio cuando corresponde y un plan con fechas para la próxima inspección, reparación o reemplazo." },
+  { "pregunta": "¿Atienden fuera de Lima?", "respuesta": "Sí. Atendemos operaciones en todo el Perú y evaluamos proyectos en Chile y Ecuador. Indíquenos la ubicación y los plazos requeridos." },
+  { "pregunta": "¿Qué información se requiere para cotizar?", "respuesta": "El tipo de equipo, sus dimensiones aproximadas, las condiciones de servicio (fluido, presión y temperatura), la ubicación y, de existir, los registros de inspecciones anteriores. Con ello definimos el alcance." }
+]

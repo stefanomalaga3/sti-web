@@ -1,0 +1,15 @@
+{
+  "pilares": [
+    { "icono": "grafico", "titulo": "Análisis de ingeniería", "texto": "Los resultados de inspección se complementan con la evaluación de aptitud para el servicio y vida remanente." },
+    { "icono": "calendario", "titulo": "Resultados orientados a la decisión", "texto": "Cada estudio concluye con un plan de acción: inspección, reparación o reemplazo, con fechas definidas." },
+    { "icono": "escudo", "titulo": "Trazabilidad normativa", "texto": "Criterios de aceptación API, ASME y AWS explícitos, aptos para auditorías y fiscalización." },
+    { "icono": "reloj", "titulo": "Continuidad operativa", "texto": "Los ensayos se planifican para ejecutarse con el equipo en operación siempre que sea técnicamente posible." }
+  ],
+  "mostrarCifras": false,
+  "cifras": [
+    { "valor": "[N] años", "texto": "de experiencia del equipo" },
+    { "valor": "[N] equipos", "texto": "evaluados" },
+    { "valor": "[Nivel II / III]", "texto": "certificación del personal" },
+    { "valor": "[Pólizas]", "texto": "SCTR y responsabilidad civil" }
+  ]
+}

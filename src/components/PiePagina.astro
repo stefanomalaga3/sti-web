@@ -1,0 +1,51 @@
+---
+// Pie de página.
+import sitio from '../data/sitio.json';
+const columnas = [
+  { titulo: 'SERVICIOS', enlaces: [
+    { href: '#servicios', texto: 'Integridad de activos' },
+    { href: '#servicios', texto: 'Estudios especializados' },
+    { href: '#tecnicas', texto: 'Ensayos no destructivos' },
+    { href: '#calculadora', texto: 'Calculadora de vida remanente' },
+  ] },
+  { titulo: 'INDUSTRIAS', enlaces: [
+    { href: '#industrias', texto: 'Minería' },
+    { href: '#industrias', texto: 'Grifos y estaciones' },
+    { href: '#industrias', texto: 'Gas doméstico (GLP)' },
+    { href: '#industrias', texto: 'Alimentos y bebidas' },
+  ] },
+];
+---
+<footer style="background: var(--azul-profundo); color: var(--celeste-claro)">
+  <div class="contenedor" style="padding-top: 60px; padding-bottom: 28px; display: flex; flex-direction: column; gap: 40px">
+    <div style="display: flex; flex-wrap: wrap; gap: 36px; justify-content: space-between; align-items: flex-start">
+      <div style="display: flex; flex-direction: column; gap: 14px; max-width: 320px">
+        <img src="/img/logo-negativo.svg" alt="STI Soluciones Tecnológicas Industriales" width="153" height="46" style="height: 46px; width: auto; display: block; align-self: flex-start" loading="lazy" />
+        <div style="font-size: 14px; font-weight: 700; color: #FFFFFF">{sitio.lema}</div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 48px; font-size: 14px">
+        {columnas.map((c) => (
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <div class="pie__titulo">{c.titulo}</div>
+            {c.enlaces.map((e) => <a href={e.href} class="pie__enlace">{e.texto}</a>)}
+          </div>
+        ))}
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <div class="pie__titulo">CONTACTO</div>
+          <a href={`mailto:${sitio.correo}`} class="pie__enlace">{sitio.correo}</a>
+          <a href={`tel:${sitio.telefonoLink}`} class="pie__enlace">{sitio.telefono}</a>
+          <span>{sitio.direccion}</span>
+        </div>
+      </div>
+    </div>
+    <div style="border-top: 1px solid #23406B; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--celeste)">
+      <span>© {sitio.anio} {sitio.razonSocial}{sitio.ruc && ` · RUC ${sitio.ruc}`}</span><span>{sitio.dominio}</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .pie__titulo { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: var(--celeste); }
+  .pie__enlace { color: var(--celeste-claro); text-decoration: none; }
+  .pie__enlace:hover { color: #FFFFFF; }
+</style>

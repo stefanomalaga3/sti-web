@@ -1,0 +1,38 @@
+---
+// Quiénes somos: presentación, misión, visión y valores.
+import datos from '../data/nosotros.json';
+import sitio from '../data/sitio.json';
+---
+<section id="nosotros" style="background: #FFFFFF; position: relative; overflow: hidden">
+  <div style="position: absolute; top: 0; bottom: 0; right: 0; width: 38%; background: var(--gris-fondo); clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%)"></div>
+  <div class="contenedor" style="position: relative; padding-top: 100px; padding-bottom: 90px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+    <div class="rv" style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+      <div class="kicker">QUIÉNES SOMOS</div>
+      <h2 class="titulo-grande">{sitio.lema}</h2>
+      <p style="font-size: 18px; line-height: 1.65; color: var(--texto)">{sitio.razonSocial} es una empresa peruana de ingeniería especializada en integridad de activos, estudios especializados y ensayos no destructivos.</p>
+      <p style="font-size: 16px; line-height: 1.65; color: var(--texto-suave)">Evaluamos la condición de activos industriales estáticos (tanques, recipientes a presión, tuberías, estructuras y equipos de izaje) mediante ensayos no destructivos y análisis de ingeniería, y gestionamos la información obtenida para que nuestros clientes definan la inspección, reparación o reemplazo de sus equipos con sustento técnico.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px">
+        <div style="flex: 1 1 240px; min-width: 0; padding: 22px; background: var(--azul-noche); color: #FFFFFF; display: flex; flex-direction: column; gap: 10px; box-shadow: inset 0 5px 0 var(--rojo-sti)">
+          <div style="font-size: 12px; font-weight: 800; letter-spacing: 2px; color: var(--celeste)">MISIÓN</div>
+          <p style="font-size: 15px; line-height: 1.55; color: #E3EAF6">{datos.mision}</p>
+        </div>
+        <div style="flex: 1 1 240px; min-width: 0; padding: 22px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px; box-shadow: inset 0 0 0 1.5px var(--gris-borde)">
+          <div style="font-size: 12px; font-weight: 800; letter-spacing: 2px; color: var(--azul-sti)">VISIÓN</div>
+          <p style="font-size: 15px; line-height: 1.55; color: var(--texto)">{datos.vision}</p>
+        </div>
+      </div>
+    </div>
+    <div class="rv" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+      <div style="font-size: 12px; font-weight: 800; letter-spacing: 2px; color: var(--texto-suave)">NUESTROS VALORES</div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+        {datos.valores.map((v, i) => (
+          <div style="background: #FFFFFF; padding: 22px 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 10px 30px rgba(11,37,69,.08)">
+            <span style="font-size: 13px; font-weight: 800; color: var(--rojo-sti)">{String(i + 1).padStart(2, '0')}</span>
+            <div style="font-size: 18px; font-weight: 800">{v.titulo}</div>
+            <p style="font-size: 14px; line-height: 1.5; color: var(--texto-suave)">{v.texto}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

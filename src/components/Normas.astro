@@ -1,0 +1,14 @@
+---
+// Franja animada con los códigos y normas aplicables.
+import normas from '../data/normas.json';
+const bucle = [...normas, ...normas];
+---
+<section aria-label="Códigos y normas con los que trabajamos" style="background: var(--azul-sti); color: #FFFFFF; overflow: hidden; padding: 18px 0 20px; position: relative">
+  <div class="contenedor" style="margin-bottom: 10px; font-size: 11.5px; font-weight: 800; letter-spacing: 2px; color: #DCE6FB">NORMATIVA APLICABLE</div>
+  <div class="marquee" aria-hidden="true" style="gap: 44px; font-size: 17px; font-weight: 800; letter-spacing: .5px; white-space: nowrap">
+    {bucle.map((n) => (
+      <span style="display: inline-flex; align-items: center; gap: 44px">{n}<span style="width: 6px; height: 6px; background: #FFFFFF; opacity: .5; display: inline-block"></span></span>
+    ))}
+  </div>
+  <p class="sr-only">{normas.join(', ')}.</p>
+</section>

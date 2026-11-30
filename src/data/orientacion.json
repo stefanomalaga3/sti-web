@@ -1,0 +1,25 @@
+{
+  "inicial": { "industria": "mineria", "equipo": "tanque", "condicion": "corrosion" },
+  "industrias": [
+    { "id": "mineria", "label": "Minería", "brochure": "/brochures/STI_Brochure_Mineria.pdf", "nota": "En componentes sometidos a cargas cíclicas se prioriza la detección de fisuras por fatiga." },
+    { "id": "grifos", "label": "Grifos y estaciones", "brochure": "/brochures/STI_Brochure_Grifos.pdf", "nota": "La prueba de hermeticidad la realiza una empresa inspectora acreditada; STI evalúa la integridad de tanques y tuberías antes y después." },
+    { "id": "glp", "label": "Gas doméstico (GLP)", "brochure": "/brochures/STI_Brochure_Gas_Domestico.pdf", "nota": "Los tanques de GLP son recipientes a presión: se evalúan con ASME VIII y API 510." },
+    { "id": "alimentos", "label": "Alimentos y bebidas", "brochure": "/brochures/STI_Brochure_Alimentos.pdf", "nota": "En calderos y autoclaves los ensayos se programan de modo que no comprometan la inocuidad del proceso." },
+    { "id": "otra", "label": "Otra industria", "brochure": "", "nota": "" }
+  ],
+  "equipos": [
+    { "id": "tanque", "label": "Tanque de almacenamiento", "tecnicas": ["UT espesores", "VT", "MT / PT"], "norma": "API 653", "nombre": "tanques de almacenamiento" },
+    { "id": "recipiente", "label": "Recipiente a presión", "tecnicas": ["UT espesores", "PAUT", "MT / PT"], "norma": "API 510 · ASME VIII", "nombre": "recipientes a presión" },
+    { "id": "tuberia", "label": "Tubería", "tecnicas": ["UT espesores", "RT digital", "VT"], "norma": "API 570 · ASME B31.3", "nombre": "tuberías" },
+    { "id": "soldadura", "label": "Estructura o soldadura", "tecnicas": ["VT", "MT", "PAUT"], "norma": "AWS D1.1", "nombre": "estructuras y soldaduras" },
+    { "id": "izaje", "label": "Equipo de izaje", "tecnicas": ["VT", "MT", "UT"], "norma": "ASME B30", "nombre": "equipos de izaje" },
+    { "id": "caldero", "label": "Caldero o intercambiador", "tecnicas": ["UT espesores", "ET", "Dureza"], "norma": "ASME I · API 510", "nombre": "calderos e intercambiadores" }
+  ],
+  "condiciones": [
+    { "id": "corrosion", "label": "Pérdida de espesor", "estudio": "Velocidad de corrosión y vida remanente (API 579, partes 4 y 5)", "entregable": "Vida remanente, presión máxima admisible y fecha de la próxima inspección.", "tecnicaExtra": null },
+    { "id": "fisuras", "label": "Fisuras", "estudio": "Dimensionamiento y evaluación de defectos planares (API 579, parte 9)", "entregable": "Dimensiones del defecto, criterio de aceptación y acciones recomendadas.", "tecnicaExtra": "TOFD" },
+    { "id": "falla", "label": "Falla ocurrida", "estudio": "Análisis de falla y causa raíz", "entregable": "Mecanismo de falla, causa raíz y acciones para que no se repita.", "tecnicaExtra": null },
+    { "id": "norma", "label": "Cumplimiento normativo", "estudio": "Inspección según código con informe para auditoría", "entregable": "Informe técnico con criterios de aceptación y trazabilidad al código.", "tecnicaExtra": null },
+    { "id": "parada", "label": "Planificación de parada", "estudio": "Inspección basada en riesgo (API 580 / 581)", "entregable": "Equipos priorizados por riesgo y plan de inspección para la parada.", "tecnicaExtra": null }
+  ]
+}

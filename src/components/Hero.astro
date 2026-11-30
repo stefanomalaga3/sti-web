@@ -1,0 +1,29 @@
+---
+// Portada: menú, mensaje principal y calculadora.
+import Cabecera from './Cabecera.astro';
+import Calculadora from './Calculadora.astro';
+import Flecha from './ui/Flecha.astro';
+const garantias = ['Ensayos con el equipo en operación', 'Informes con trazabilidad normativa', 'Evaluación de ingeniería de integridad'];
+---
+<section id="inicio" style="background: var(--azul-noche); color: #FFFFFF; position: relative; overflow: hidden">
+  <div class="cuadricula-fondo"></div>
+  <div style="position: absolute; top: 0; bottom: 0; right: -8%; width: 52%; background: var(--azul-profundo); clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%)"></div>
+  <Cabecera />
+  <div class="contenedor" style="position: relative; padding-top: 48px; padding-bottom: 96px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+    <div style="flex: 1 1 500px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
+      <div class="up kicker kicker--claro">INTEGRIDAD DE ACTIVOS · END · INGENIERÍA</div>
+      <h1 class="up" style="animation-delay: .08s; margin: 0; font-size: clamp(38px, 5vw, 64px); line-height: 1.02; font-weight: 800; letter-spacing: -1.8px">Integridad de activos industriales, con rigor de ingeniería.</h1>
+      <p class="up" style="animation-delay: .16s; font-size: 18px; line-height: 1.6; color: var(--celeste-claro); max-width: 560px">Evaluamos la condición de los activos industriales mediante ensayos no destructivos y análisis de ingeniería, y determinamos su aptitud para el servicio, su vida remanente y los intervalos de inspección conforme a los códigos API y ASME.</p>
+      <div class="up" style="animation-delay: .24s; display: flex; flex-wrap: wrap; gap: 14px">
+        <a class="cta" href="#contacto" style="background: var(--azul-sti); color: #FFFFFF; text-decoration: none; padding: 17px 24px; font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; gap: 10px; min-height: 54px">Solicitar evaluación<Flecha /></a>
+        <a class="ghost" href="#servicios" style="color: #FFFFFF; text-decoration: none; padding: 17px 24px; font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; gap: 10px; min-height: 54px; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35)">Ver servicios</a>
+      </div>
+      <div class="up" style="animation-delay: .32s; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 13px; font-weight: 600; color: var(--celeste)">
+        {garantias.map((g) => (
+          <span style="display: inline-flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B5EDB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>{g}</span>
+        ))}
+      </div>
+    </div>
+    <Calculadora />
+  </div>
+</section>

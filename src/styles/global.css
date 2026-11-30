@@ -1,0 +1,77 @@
+/* =========================================================
+   STI · Estilos globales
+   Colores y tipografía de marca (Brandbook STI v1.1)
+   ========================================================= */
+:root {
+  --azul-noche: #0B2545;   /* principal */
+  --azul-profundo: #0B1F4D;
+  --azul-sti: #1B5EDB;     /* acento */
+  --rojo-sti: #E5383B;     /* detalle */
+  --gris-fondo: #F2F5FA;
+  --gris-borde: #DCE3EE;
+  --gris-linea: #C9D3E3;
+  --texto: #2A3445;
+  --texto-suave: #44546F;
+  --celeste: #9FB6E3;
+  --celeste-claro: #C9D6EE;
+  --fuente: Montserrat, Aptos, 'DejaVu Sans', sans-serif;
+  --ancho: 1240px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #FFFFFF; font-family: var(--fuente); color: var(--azul-noche); overflow-x: hidden; }
+p { margin: 0; }
+a { color: var(--azul-sti); }
+a:hover { color: var(--azul-noche); }
+button { font-family: inherit; cursor: pointer; }
+input, select, textarea { font-family: inherit; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--azul-sti); outline-offset: 2px;
+}
+input[type=number] { -moz-appearance: textfield; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Contenedor y encabezados de sección ---------- */
+.contenedor { max-width: var(--ancho); margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+.kicker { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 700; letter-spacing: 3px; color: var(--azul-sti); }
+.kicker::before { content: ''; width: 34px; height: 3px; background: var(--rojo-sti); }
+.kicker--claro { color: var(--celeste); }
+.titulo-seccion { margin: 0; font-size: clamp(32px, 4vw, 52px); line-height: 1.02; font-weight: 800; letter-spacing: -1.6px; }
+.titulo-grande { margin: 0; font-size: clamp(34px, 4.4vw, 56px); line-height: 1; font-weight: 800; letter-spacing: -1.8px; }
+.cuadricula-fondo { position: absolute; inset: 0; background-size: 48px 48px;
+  background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); }
+.barra-roja { position: absolute; top: 0; left: 0; width: 90px; height: 5px; background: var(--rojo-sti); }
+
+/* ---------- Botones ---------- */
+.cta { transition: transform .2s, box-shadow .2s, filter .2s; }
+.cta:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(27,94,219,.35); filter: brightness(1.06); }
+.cta:hover .arw { transform: translateX(4px); }
+.arw { transition: transform .2s; }
+.ghost:hover { background: rgba(255,255,255,.08) !important; }
+.navlink:hover { color: #FFFFFF !important; }
+.lift { transition: transform .25s, box-shadow .25s; }
+.lift:hover { transform: translateY(-6px); box-shadow: 0 22px 40px rgba(11,37,69,.14); }
+
+/* ---------- Botones de selección (chips) ---------- */
+.chip { font-size: 14px; font-weight: 700; padding: 11px 16px; min-height: 44px; border: 1.5px solid var(--gris-linea);
+  background: #FFFFFF; color: var(--azul-noche); transition: background-color .2s, color .2s, border-color .2s; }
+.chip:hover { border-color: var(--azul-sti); }
+.chip[aria-pressed="true"] { background: var(--azul-noche); color: #FFFFFF; border-color: var(--azul-noche); }
+
+/* ---------- Animaciones ---------- */
+@keyframes up { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+.up { animation: up .8s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.fade { animation: fade .45s ease both; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@supports (animation-timeline: view()) {
+  .rv { animation: up linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}

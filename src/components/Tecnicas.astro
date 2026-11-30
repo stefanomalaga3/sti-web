@@ -1,0 +1,47 @@
+---
+// Selector de técnica de ensayo según el problema a detectar.
+import tecnicas from '../data/tecnicas.json';
+import Flecha from './ui/Flecha.astro';
+import { mailto, consulta } from '../lib/correo';
+---
+<section id="tecnicas" style="background: #FFFFFF">
+  <div class="contenedor" style="padding-top: 96px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 40px">
+    <div class="rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+      <div style="display: flex; flex-direction: column; gap: 16px; max-width: 680px">
+        <div class="kicker">ENSAYOS NO DESTRUCTIVOS</div>
+        <h2 class="titulo-seccion">Selección de la técnica de ensayo</h2>
+      </div>
+      <p style="font-size: 16px; line-height: 1.6; color: var(--texto-suave); max-width: 420px">Cada mecanismo de daño requiere una técnica de ensayo adecuada. Seleccione la condición a detectar para conocer el ensayo recomendado.</p>
+    </div>
+    <div data-pestanas style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
+      <div role="list" style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; border-top: 1px solid var(--gris-borde)">
+        {tecnicas.map((t, i) => (
+          <div role="listitem"><button type="button" class="fila" data-indice={i} aria-pressed={String(i === 0)}><span>{t.problema}</span><span class="fila__codigo">{t.codigo}</span></button></div>
+        ))}
+      </div>
+      {tecnicas.map((t, i) => (
+        <div class="fade detalle" data-panel={i} hidden={i !== 0}>
+          <div style="display: flex; align-items: center; gap: 16px"><span style="font-size: 30px; font-weight: 800; letter-spacing: -1px; color: #FFFFFF; background: var(--azul-noche); padding: 12px 16px; line-height: 1">{t.codigo}</span><div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 12px; font-weight: 800; letter-spacing: 1.5px; color: var(--azul-sti)">TÉCNICA RECOMENDADA</div><div style="font-size: 22px; font-weight: 800; letter-spacing: -.4px">{t.tecnica}</div></div></div>
+          <p style="font-size: 16px; line-height: 1.6; color: var(--texto)">{t.porque}</p>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+            <div class="detalle__caja"><div class="detalle__rotulo">Alternativa</div><div class="detalle__valor">{t.alternativa}</div></div>
+            <div class="detalle__caja"><div class="detalle__rotulo">Ventaja clave</div><div class="detalle__valor">{t.ventaja}</div></div>
+          </div>
+          <a href={mailto(`Cotización – ${t.tecnica}`, consulta(`el ensayo de ${t.tecnica} (${t.codigo})`))} style="color: var(--azul-sti); font-size: 14.5px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: auto">Solicitar cotización de {t.codigo}<Flecha size={16} /></a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .fila { width: 100%; border: 0; border-bottom: 1px solid var(--gris-borde); padding: 17px 18px; display: flex; justify-content: space-between; align-items: center; gap: 16px; text-align: left; font-size: 15.5px; font-weight: 700; min-height: 58px; background: transparent; color: var(--azul-noche); }
+  .fila:hover { background: var(--gris-fondo); }
+  .fila__codigo { font-size: 12.5px; font-weight: 800; padding: 5px 9px; flex: none; background: var(--gris-fondo); color: var(--azul-sti); }
+  .fila[aria-pressed="true"] { background: var(--azul-noche); color: #FFFFFF; }
+  .fila[aria-pressed="true"] .fila__codigo { background: var(--rojo-sti); color: #FFFFFF; }
+  .detalle { flex: 1 1 440px; min-width: 0; background: var(--gris-fondo); padding: 34px 32px; display: flex; flex-direction: column; gap: 20px; }
+  .detalle__caja { background: #FFFFFF; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+  .detalle__rotulo { font-size: 12px; font-weight: 800; color: var(--texto-suave); }
+  .detalle__valor { font-size: 14.5px; font-weight: 700; line-height: 1.4; }
+</style>

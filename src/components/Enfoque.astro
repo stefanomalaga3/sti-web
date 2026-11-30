@@ -1,0 +1,35 @@
+---
+// Nuestro enfoque: del ensayo a la decisión técnica.
+import datos from '../data/enfoque.json';
+const iconos: Record<string, string> = {
+  grafico: '<path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path>',
+  calendario: '<rect x="3" y="4" width="18" height="17"></rect><path d="M3 9h18M8 2v4M16 2v4"></path>',
+  escudo: '<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path><path d="M9 12l2 2 4-4"></path>',
+  reloj: '<circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path>',
+};
+---
+<section aria-label="Por qué STI" style="background: #FFFFFF">
+  <div class="contenedor" style="padding-top: 96px; padding-bottom: 80px; display: flex; flex-direction: column; gap: 44px">
+    <div class="rv" style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+      <div class="kicker">NUESTRO ENFOQUE</div>
+      <h2 class="titulo-seccion">Del ensayo a la decisión técnica</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--gris-borde)">
+      {datos.pilares.map((p) => (
+        <div style="background: #FFFFFF; padding: 30px 26px; display: flex; flex-direction: column; gap: 12px">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1B5EDB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={iconos[p.icono]} />
+          <h3 style="margin: 0; font-size: 19px; font-weight: 800">{p.titulo}</h3>
+          <p style="font-size: 15px; line-height: 1.55; color: var(--texto-suave)">{p.texto}</p>
+        </div>
+      ))}
+    </div>
+    {datos.mostrarCifras && (
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+        <div style="font-size: 12px; font-weight: 800; letter-spacing: 1.5px; color: var(--texto-suave); margin-right: 6px">EN CIFRAS</div>
+        {datos.cifras.map((c) => (
+          <div style="flex: 1 1 200px; padding: 16px 18px; border: 1.5px solid var(--gris-borde); display: flex; flex-direction: column; gap: 2px"><div style="font-size: 26px; font-weight: 800; color: var(--azul-sti)">{c.valor}</div><div style="font-size: 13px; color: var(--texto-suave)">{c.texto}</div></div>
+        ))}
+      </div>
+    )}
+  </div>
+</section>

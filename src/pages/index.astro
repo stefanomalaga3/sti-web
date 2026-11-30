@@ -1,0 +1,39 @@
+---
+// Página de inicio: une las secciones en orden.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BarraUrgencia from '../components/BarraUrgencia.astro';
+import Hero from '../components/Hero.astro';
+import Normas from '../components/Normas.astro';
+import Nosotros from '../components/Nosotros.astro';
+import Servicios from '../components/Servicios.astro';
+import Orientacion from '../components/Orientacion.astro';
+import Metodologia from '../components/Metodologia.astro';
+import Tecnicas from '../components/Tecnicas.astro';
+import Industrias from '../components/Industrias.astro';
+import Enfoque from '../components/Enfoque.astro';
+import Preguntas from '../components/Preguntas.astro';
+import Contacto from '../components/Contacto.astro';
+import PiePagina from '../components/PiePagina.astro';
+---
+<BaseLayout titulo="STI · Integridad de activos, END e ingeniería | Soluciones Tecnológicas Industriales">
+  <BarraUrgencia />
+  <main>
+    <Hero />
+    <Normas />
+    <Nosotros />
+    <Servicios />
+    <Orientacion />
+    <Metodologia />
+    <Tecnicas />
+    <Industrias />
+    <Enfoque />
+    <Preguntas />
+    <Contacto />
+  </main>
+  <PiePagina />
+</BaseLayout>
+
+<script>
+  import { iniciarPestanas } from '../scripts/pestanas';
+  iniciarPestanas();
+</script>
