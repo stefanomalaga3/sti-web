@@ -1,6 +1,6 @@
 # Sitio web STI · sti.net.pe
 
-Sitio de **STI – Soluciones Tecnológicas Industriales S.A.C.**, hecho con [Astro](https://astro.build) y publicado en GitHub Pages.
+Sitio de **STI – Soluciones Técnicas de Ingeniería S.A.C.**, hecho con [Astro](https://astro.build) y publicado en GitHub Pages.
 Cada cambio que se sube a la rama `main` se publica solo en unos 2 minutos (pestaña **Actions**).
 
 ## Cómo cambiar textos sin tocar código

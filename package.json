@@ -2,7 +2,7 @@
   "name": "sti-web",
   "version": "1.0.0",
   "private": true,
-  "description": "Sitio web de STI – Soluciones Tecnológicas Industriales S.A.C. (sti.net.pe)",
+  "description": "Sitio web de STI – Soluciones Técnicas de Ingeniería S.A.C. (sti.net.pe)",
   "type": "module",
   "scripts": {
     "dev": "astro dev",
