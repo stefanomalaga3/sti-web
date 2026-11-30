@@ -5,6 +5,7 @@ import Flecha from './ui/Flecha.astro';
 import Descarga from './ui/Descarga.astro';
 import { mailto } from '../lib/correo';
 import { brochureDisponible } from '../lib/brochures';
+import { ruta } from '../lib/ruta';
 
 const correo = (nombre: string) =>
   mailto(`Consulta – ${nombre}`, `Hola, equipo comercial de STI:\n\nTrabajamos en el sector ${nombre} y quisiéramos información sobre:\n\n[describa el equipo o proyecto]\n\nGracias.`);
@@ -32,7 +33,7 @@ const correo = (nombre: string) =>
             <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
               <a class="cta" href={correo(ind.nombre)} style="background: var(--azul-sti); color: #FFFFFF; text-decoration: none; padding: 14px 18px; font-size: 14px; font-weight: 800; display: inline-flex; align-items: center; gap: 10px; min-height: 50px">Solicitar información<Flecha size={16} /></a>
               {brochureDisponible(ind.brochure) && (
-                <a href={ind.brochure} style="color: var(--azul-noche); text-decoration: none; padding: 14px 18px; font-size: 14px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; min-height: 50px; box-shadow: inset 0 0 0 2px var(--azul-noche)"><Descarga />Brochure del sector</a>
+                <a href={ruta(ind.brochure)} style="color: var(--azul-noche); text-decoration: none; padding: 14px 18px; font-size: 14px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; min-height: 50px; box-shadow: inset 0 0 0 2px var(--azul-noche)"><Descarga />Brochure del sector</a>
               )}
             </div>
           </div>

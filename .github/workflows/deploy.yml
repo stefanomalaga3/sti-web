@@ -21,6 +21,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: withastro/action@v3
+        env:
+          # Mientras sti.net.pe no apunte a GitHub, el sitio vive en /sti-web/.
+          # Al conectar el dominio, cambiar a: BASE_PATH: '/'
+          BASE_PATH: '/sti-web'
         with:
           node-version: 22
 

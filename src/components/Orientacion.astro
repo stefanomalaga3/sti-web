@@ -6,6 +6,7 @@ import Flecha from './ui/Flecha.astro';
 import Descarga from './ui/Descarga.astro';
 import { recomendar } from '../lib/orientacion';
 import { brochureDisponible } from '../lib/brochures';
+import { ruta } from '../lib/ruta';
 
 const conBrochure = datos.industrias.filter((i) => brochureDisponible(i.brochure)).map((i) => i.brochure);
 
@@ -55,7 +56,7 @@ const grupos = [
         <div data-salida="nota" hidden={!r.nota} style="font-size: 13px; line-height: 1.5; color: var(--celeste-claro); background: rgba(255,255,255,.06); padding: 12px 14px; box-shadow: inset 3px 0 0 var(--rojo-sti)">{r.nota}</div>
         <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px">
           <a class="cta" data-salida="correo" href={r.correo} style="flex: 1 1 220px; background: var(--azul-sti); color: #FFFFFF; text-decoration: none; padding: 15px 18px; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px">Solicitar propuesta<Flecha /></a>
-          <a class="ghost" data-salida="brochure" href={r.brochure || '#'} hidden={!conBrochure.includes(r.brochure)} style="flex: 1 1 180px; color: #FFFFFF; text-decoration: none; padding: 15px 18px; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; box-shadow: inset 0 0 0 2px rgba(255,255,255,.3)"><Descarga />Brochure del sector</a>
+          <a class="ghost" data-salida="brochure" href={r.brochure ? ruta(r.brochure) : '#'} hidden={!conBrochure.includes(r.brochure)} style="flex: 1 1 180px; color: #FFFFFF; text-decoration: none; padding: 15px 18px; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; box-shadow: inset 0 0 0 2px rgba(255,255,255,.3)"><Descarga />Brochure del sector</a>
         </div>
       </div>
     </div>
@@ -71,6 +72,7 @@ const grupos = [
   import datos from '../data/orientacion.json';
   import { recomendar, type Seleccion } from '../lib/orientacion';
   import { publicar } from '../scripts/estado';
+  import { ruta } from '../lib/ruta';
 
   const raiz = document.getElementById('orientacion')!;
   const sel: Seleccion = { ...datos.inicial };
@@ -101,7 +103,7 @@ const grupos = [
     salida<HTMLAnchorElement>('correo').href = r.correo;
     const br = salida<HTMLAnchorElement>('brochure');
     br.hidden = !disponibles.includes(r.brochure);
-    if (r.brochure) br.href = r.brochure;
+    if (r.brochure) br.href = ruta(r.brochure);
     publicar('orientacion', r.titulo);
   }
 
