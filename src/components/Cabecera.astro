@@ -12,12 +12,26 @@ const menu = [
   { href: '#preguntas', texto: 'Preguntas' },
 ];
 ---
-<header class="contenedor" style="position: relative; padding-top: 22px; padding-bottom: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
+<header class="contenedor cabecera" style="position: relative; z-index: 30; padding-top: 22px; padding-bottom: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
   <a href="#inicio" aria-label="STI inicio" style="display: block"><img src={ruta('/img/logo-negativo.svg')} alt="STI Soluciones Técnicas de Ingeniería" width="122" height="42" style="height: 42px; width: auto; display: block" /></a>
-  <nav aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; font-size: 13.5px; font-weight: 600">
+  <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  <nav id="nav-principal" class="nav-principal" aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; font-size: 13.5px; font-weight: 600">
     {menu.map((m) => (
       <a class="navlink" href={m.href} style="color: var(--celeste-claro); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">{m.texto}</a>
     ))}
     <a class="cta" href="#contacto" style="background: var(--azul-sti); color: #FFFFFF; text-decoration: none; padding: 12px 20px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; min-height: 44px">Solicitar evaluación<Flecha size={16} /></a>
   </nav>
 </header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn')!;
+  const nav = document.getElementById('nav-principal')!;
+  const cerrar = () => { btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Abrir menú'); nav.removeAttribute('data-abierto'); };
+  btn.addEventListener('click', () => {
+    const abrir = btn.getAttribute('aria-expanded') !== 'true';
+    if (!abrir) return cerrar();
+    btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-label', 'Cerrar menú'); nav.setAttribute('data-abierto', '');
+  });
+  nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', cerrar));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(); });
+</script>

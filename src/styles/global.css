@@ -75,3 +75,63 @@ input[type=number] { -moz-appearance: textfield; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* =========================================================
+   Celular y tablet
+   ========================================================= */
+.menu-btn, .barra-movil, .solo-movil { display: none; }
+
+@media (max-width: 960px) {
+  /* Menú hamburguesa */
+  .cabecera { flex-wrap: nowrap !important; padding-top: 14px !important; padding-bottom: 14px !important; }
+  .menu-btn { display: inline-flex; flex-direction: column; justify-content: center; gap: 5px; width: 46px; height: 46px; padding: 0 11px;
+    background: transparent; border: 1.5px solid rgba(255,255,255,.3); }
+  .menu-btn span { display: block; height: 2px; background: #FFFFFF; transition: transform .2s, opacity .2s; }
+  .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav-principal { display: none !important; }
+  .nav-principal[data-abierto] { display: flex !important; flex-direction: column; align-items: stretch !important; gap: 0 !important;
+    position: absolute; top: 100%; left: 0; right: 0; background: var(--azul-profundo); padding: 8px 20px 20px;
+    box-shadow: 0 24px 40px rgba(0,0,0,.35); font-size: 16px !important; }
+  .nav-principal[data-abierto] .navlink { min-height: 52px !important; border-bottom: 1px solid rgba(255,255,255,.08); color: #FFFFFF !important; }
+  .nav-principal[data-abierto] .cta { justify-content: center; margin-top: 16px; min-height: 52px !important; }
+}
+
+@media (max-width: 640px) {
+  body { padding-bottom: 68px; }
+  .solo-escritorio { display: none !important; }
+  .solo-movil { display: inline; }
+  .deco { display: none; }
+  .contenedor { padding-left: 20px; padding-right: 20px; }
+
+  /* Espaciado vertical más compacto */
+  section > .contenedor { padding-top: 56px !important; padding-bottom: 56px !important; gap: 28px !important; }
+  section > .contenedor.sin-relleno { padding-top: 0 !important; padding-bottom: 0 !important; }
+  #inicio > .hero-cuerpo { padding-top: 16px !important; padding-bottom: 48px !important; gap: 36px !important; }
+  .titulo-seccion, .titulo-grande { font-size: 31px; letter-spacing: -1px; line-height: 1.05; }
+  .hero-titulo { font-size: 36px !important; letter-spacing: -1.2px !important; }
+  .hero-texto { font-size: 16px !important; }
+  section p { font-size: 15.5px; }
+
+  /* Valores en dos columnas, menos relleno */
+  .valor { padding: 16px 14px !important; gap: 6px !important; }
+  .valor div { font-size: 16px !important; }
+  .valor p { font-size: 13px !important; }
+
+  /* Opciones y pestañas en una fila deslizable */
+  .fila-chips, .fila-pestanas { flex-wrap: nowrap !important; overflow-x: auto; scroll-snap-type: x proximity;
+    margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; scrollbar-width: none; }
+  .fila-chips::-webkit-scrollbar, .fila-pestanas::-webkit-scrollbar { display: none; }
+  .fila-chips > *, .fila-pestanas > * { flex: none; white-space: nowrap; scroll-snap-align: start; }
+  #orientacion fieldset { min-width: 0; max-width: 100%; }
+  .fila-pestanas { border-bottom: 0 !important; box-shadow: inset 0 -2px 0 var(--gris-borde); }
+
+  /* Barra fija de contacto */
+  .barra-movil { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(11,37,69,.97); box-shadow: 0 -8px 24px rgba(11,37,69,.25); }
+  .barra-movil a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; font-size: 15px; font-weight: 800; text-decoration: none; }
+  .bm-llamar { flex: 0 0 38%; color: #FFFFFF; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35); }
+  .bm-cta { flex: 1; background: var(--azul-sti); color: #FFFFFF; }
+  .barra-movil a:hover { color: #FFFFFF; }
+}

@@ -30,7 +30,7 @@ const grupos = [
         {grupos.map((g) => (
           <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
             <legend style="font-size: 13px; font-weight: 800; color: var(--azul-noche); padding: 0; margin-bottom: 12px"><span style="color: var(--rojo-sti)">{g.n}</span> {g.titulo}</legend>
-            <div style="display: flex; flex-wrap: wrap; gap: 10px">
+            <div class="fila-chips" style="display: flex; flex-wrap: wrap; gap: 10px">
               {g.opciones.map((o) => (
                 <button type="button" class="chip" data-grupo={g.clave} data-id={o.id} aria-pressed={String(o.id === sel[g.clave])}>{o.label}</button>
               ))}

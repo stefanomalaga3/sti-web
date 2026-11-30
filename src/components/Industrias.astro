@@ -17,7 +17,7 @@ const correo = (nombre: string) =>
       <h2 class="titulo-seccion">Sectores atendidos</h2>
     </div>
     <div data-pestanas data-modo="tab" style="display: flex; flex-direction: column; gap: 36px">
-      <div role="tablist" aria-label="Industrias" style="display: flex; flex-wrap: wrap; gap: 0; border-bottom: 2px solid var(--gris-borde)">
+      <div role="tablist" class="fila-pestanas" aria-label="Industrias" style="display: flex; flex-wrap: wrap; gap: 0; border-bottom: 2px solid var(--gris-borde)">
         {industrias.map((ind, i) => (
           <button type="button" role="tab" class="pestana" id={`tab-${ind.id}`} aria-controls={`panel-${ind.id}`} data-indice={i} aria-selected={String(i === 0)}>{ind.nombre}</button>
         ))}

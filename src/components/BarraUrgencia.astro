@@ -3,11 +3,11 @@
 import sitio from '../data/sitio.json';
 ---
 <div style="background: var(--azul-profundo); color: var(--celeste-claro); font-size: 13px">
-  <div class="contenedor" style="padding-top: 9px; padding-bottom: 9px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between">
-    <div style="display: flex; align-items: center; gap: 10px"><span style="width: 8px; height: 8px; background: var(--rojo-sti); display: inline-block"></span><span>Atención de emergencias: falla, fuga o salida de servicio de un equipo.</span></div>
+  <div class="contenedor" style="padding-top: 9px; padding-bottom: 9px; display: flex; flex-wrap: nowrap; gap: 8px 24px; align-items: center; justify-content: space-between">
+    <div style="display: flex; align-items: center; gap: 10px"><span style="width: 8px; height: 8px; background: var(--rojo-sti); display: inline-block"></span><span><span class="solo-escritorio">Atención de emergencias: falla, fuga o salida de servicio de un equipo.</span><span class="solo-movil">Emergencias</span></span></div>
     <div style="display: flex; flex-wrap: wrap; gap: 20px; font-weight: 700">
       <a href={`tel:${sitio.telefonoLink}`} style="color: #FFFFFF; text-decoration: none; min-height: 32px; display: inline-flex; align-items: center">{sitio.telefono}</a>
-      <a href={`mailto:${sitio.correo}`} style="color: #FFFFFF; text-decoration: none; min-height: 32px; display: inline-flex; align-items: center">{sitio.correo}</a>
+      <a class="solo-escritorio" href={`mailto:${sitio.correo}`} style="color: #FFFFFF; text-decoration: none; min-height: 32px; display: inline-flex; align-items: center">{sitio.correo}</a>
     </div>
   </div>
 </div>
