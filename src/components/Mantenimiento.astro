@@ -1,0 +1,40 @@
+---
+// Mantenimiento industrial: la línea que ejecuta lo que la inspección y la ingeniería definen.
+import datos from '../data/mantenimiento.json';
+import Flecha from './ui/Flecha.astro';
+import { mailto, consulta } from '../lib/correo';
+---
+<section id="mantenimiento" style="background: var(--gris-fondo)">
+  <div class="contenedor" style="padding-top: 100px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 36px">
+    <div class="rv" style="display: flex; flex-direction: column; gap: 16px; max-width: 780px">
+      <div class="kicker" style="color: var(--rojo-sti)">MANTENIMIENTO INDUSTRIAL</div>
+      <h2 class="titulo-seccion">{datos.titulo}</h2>
+      <p style="font-size: 17px; line-height: 1.6; color: var(--texto)">{datos.texto}</p>
+    </div>
+    <div class="rv" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+      {datos.servicios.map((s) => (
+        <article class="lift mant">
+          <div class="mant__sigla" aria-hidden="true">{s.sigla}</div>
+          <h3 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 800; letter-spacing: -.3px; position: relative">{s.titulo}</h3>
+          <p style="font-size: 14.5px; line-height: 1.55; color: var(--texto); flex: 1; position: relative">{s.texto}</p>
+          <a class="mant__cta" href={mailto(`Consulta – ${s.titulo}`, consulta(`el servicio de ${s.titulo.toLowerCase()}`))}>Consultar<Flecha size={16} /></a>
+        </article>
+      ))}
+    </div>
+    <ol class="rv ciclo">
+      {datos.ciclo.map((c, i) => (
+        <li><span class="ciclo__num">{String(i + 1).padStart(2, '0')}</span><span class="ciclo__txt">{c}</span></li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .mant { min-width: 0; background: #FFFFFF; border-top: 4px solid var(--rojo-sti); padding: 28px 26px; display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden; }
+  .mant__sigla { position: absolute; right: -6px; bottom: -18px; font-size: 64px; font-weight: 800; letter-spacing: -3px; color: transparent; -webkit-text-stroke: 1.2px var(--gris-borde); white-space: nowrap; }
+  .mant__cta { font-size: 14px; font-weight: 800; color: var(--rojo-sti); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; position: relative; }
+  .ciclo { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 24px; }
+  .ciclo li { flex: 1 1 200px; min-width: 0; border-top: 3px solid var(--azul-noche); padding-top: 12px; display: flex; flex-direction: column; gap: 2px; }
+  .ciclo__num { font-size: 12px; font-weight: 800; color: var(--texto-suave); }
+  .ciclo__txt { font-size: 18px; font-weight: 800; }
+</style>

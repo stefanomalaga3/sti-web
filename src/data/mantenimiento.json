@@ -1,0 +1,11 @@
+{
+  "titulo": "Del diagnóstico a la solución.",
+  "texto": "La inspección dice qué tiene el equipo, la ingeniería decide qué hacer y el mantenimiento lo resuelve. Con STI las tres cosas las hace el mismo equipo, sin pasar la responsabilidad a otro proveedor.",
+  "servicios": [
+    { "sigla": "PLAN", "titulo": "Inspecciones planificadas", "texto": "Rutas y programas de inspección preventiva y planes de mantenimiento por equipo, alineados a sus paradas." },
+    { "sigla": "LIMP", "titulo": "Limpieza industrial", "texto": "Tanques, recipientes, intercambiadores y líneas: hidrolavado y retiro de lodos, también como paso previo a la inspección interna." },
+    { "sigla": "PINT", "titulo": "Preparación de superficie y pintura", "texto": "Arenado o granallado y sistemas de pintura anticorrosiva para tuberías, tanques, estructuras y equipos, con control de espesor y adherencia." },
+    { "sigla": "REV", "titulo": "Revestimientos internos", "texto": "Recubrimientos internos de tanques y recipientes según el producto almacenado, con control de espesor y de discontinuidades." }
+  ],
+  "ciclo": ["Inspeccionamos", "Evaluamos", "Ejecutamos", "Verificamos"]
+}
