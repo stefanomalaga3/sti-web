@@ -1,16 +1,20 @@
-// Estado compartido mínimo entre secciones (p. ej., la orientación técnica
-// elegida se incluye en el correo del formulario de contacto).
+// Estado compartido mínimo entre secciones y páginas (p. ej., la orientación
+// técnica elegida se incluye en el formulario de contacto). Se guarda en la
+// sesión del navegador para que siga disponible al pasar a /contacto/.
 const valores = new Map<string, string>();
+const clave = (k: string) => `sti:${k}`;
 
-export function publicar(clave: string, valor: string) {
-  valores.set(clave, valor);
-  document.dispatchEvent(new CustomEvent(`sti:${clave}`, { detail: valor }));
+export function publicar(k: string, valor: string) {
+  valores.set(k, valor);
+  try { sessionStorage.setItem(clave(k), valor); } catch { /* sin almacenamiento */ }
+  document.dispatchEvent(new CustomEvent(clave(k), { detail: valor }));
 }
 
-export function leer(clave: string): string | undefined {
-  return valores.get(clave);
+export function leer(k: string): string | undefined {
+  if (valores.has(k)) return valores.get(k);
+  try { return sessionStorage.getItem(clave(k)) ?? undefined; } catch { return undefined; }
 }
 
-export function escuchar(clave: string, fn: (valor: string) => void) {
-  document.addEventListener(`sti:${clave}`, (e) => fn((e as CustomEvent<string>).detail));
+export function escuchar(k: string, fn: (valor: string) => void) {
+  document.addEventListener(clave(k), (e) => fn((e as CustomEvent<string>).detail));
 }

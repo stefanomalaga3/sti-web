@@ -1,0 +1,11 @@
+---
+import Pagina from '../../layouts/Pagina.astro';
+import EncabezadoPagina from '../../components/EncabezadoPagina.astro';
+import IndustriasResumen from '../../components/IndustriasResumen.astro';
+import BandaCTA from '../../components/BandaCTA.astro';
+---
+<Pagina titulo="Industrias: minería, grifos, GLP y alimentos | STI" descripcion="Integridad de activos e inspección para minería, grifos y estaciones de combustible, gas doméstico (GLP) y la industria de alimentos y bebidas.">
+  <EncabezadoPagina kicker="INDUSTRIAS" titulo="Sectores atendidos" texto="Cada sector tiene sus equipos críticos y sus mecanismos de daño. Elija el suyo para ver qué evaluamos y con qué servicios." migas={[{ texto: 'Industrias' }]} />
+  <IndustriasResumen encabezado={false} />
+  <BandaCTA />
+</Pagina>

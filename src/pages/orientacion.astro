@@ -1,0 +1,13 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+import EncabezadoPagina from '../components/EncabezadoPagina.astro';
+import Orientacion from '../components/Orientacion.astro';
+import Tecnicas from '../components/Tecnicas.astro';
+import BandaCTA from '../components/BandaCTA.astro';
+---
+<Pagina titulo="Orientación técnica: qué ensayo necesita su equipo | STI" descripcion="Seleccione la industria, el equipo y la condición a evaluar para conocer las técnicas de inspección, el estudio de ingeniería y la normativa aplicable.">
+  <EncabezadoPagina kicker="ORIENTACIÓN TÉCNICA" titulo="¿Qué necesita evaluar su equipo?" texto="Una guía rápida para identificar las técnicas de inspección, el estudio de ingeniería y la normativa que corresponden a su caso. Su selección se incluye al solicitar la evaluación." migas={[{ texto: 'Orientación técnica' }]} />
+  <Orientacion />
+  <Tecnicas />
+  <BandaCTA />
+</Pagina>

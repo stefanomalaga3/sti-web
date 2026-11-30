@@ -1,0 +1,25 @@
+---
+// Llamado a la acción al final de cada página.
+import sitio from '../data/sitio.json';
+import Flecha from './ui/Flecha.astro';
+import { ruta } from '../lib/ruta';
+interface Props { titulo?: string; texto?: string; correo?: string }
+const {
+  titulo = '¿Tiene un equipo que evaluar?',
+  texto = 'Cuéntenos el equipo y la condición a evaluar. Nuestro equipo técnico le propondrá el alcance y la metodología adecuados.',
+  correo,
+} = Astro.props;
+---
+<section style="background: var(--azul-sti); color: #FFFFFF; position: relative; overflow: hidden">
+  <div class="cuadricula-fondo"></div>
+  <div class="contenedor" style="position: relative; padding-top: 64px; padding-bottom: 64px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+    <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; letter-spacing: -1px; line-height: 1.08">{titulo}</h2>
+      <p style="font-size: 16px; line-height: 1.6; color: #E3EAF6; max-width: 620px">{texto}</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <a class="cta" href={correo ?? ruta('/contacto/')} style="background: #FFFFFF; color: var(--azul-noche); text-decoration: none; padding: 17px 24px; font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; gap: 10px; min-height: 54px">Solicitar evaluación<Flecha /></a>
+      <a class="ghost" href={`tel:${sitio.telefonoLink}`} style="color: #FFFFFF; text-decoration: none; padding: 17px 24px; font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; min-height: 54px; box-shadow: inset 0 0 0 2px rgba(255,255,255,.45)">{sitio.telefono}</a>
+    </div>
+  </div>
+</section>

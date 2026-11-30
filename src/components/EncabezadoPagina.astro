@@ -1,0 +1,42 @@
+---
+// Portada de las páginas internas: menú, ruta de navegación, título y texto.
+import Cabecera from './Cabecera.astro';
+import { ruta } from '../lib/ruta';
+interface Miga { texto: string; href?: string }
+interface Props { kicker: string; titulo: string; texto?: string; migas?: Miga[] }
+const { kicker, titulo, texto, migas = [] } = Astro.props;
+const todas: Miga[] = [{ texto: 'Inicio', href: '/' }, ...migas];
+---
+<section class="enc" style="background: var(--azul-noche); color: #FFFFFF; position: relative">
+  <div class="cuadricula-fondo"></div>
+  <div class="deco" style="position: absolute; top: 0; bottom: 0; right: -8%; width: 46%; background: var(--azul-profundo); clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%)"></div>
+  <Cabecera />
+  <div class="contenedor enc__cuerpo" style="position: relative; padding-top: 40px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 20px">
+    <nav aria-label="Ruta de navegación" class="migas">
+      {todas.map((m, i) => (
+        <>
+          {i > 0 && <span aria-hidden="true">/</span>}
+          {m.href && i < todas.length - 1 ? <a href={ruta(m.href)}>{m.texto}</a> : <span aria-current="page">{m.texto}</span>}
+        </>
+      ))}
+    </nav>
+    <div class="up kicker kicker--claro">{kicker}</div>
+    <h1 class="up enc__titulo">{titulo}</h1>
+    {texto && <p class="up enc__texto">{texto}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .migas { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 600; color: var(--celeste); }
+  .migas a { color: var(--celeste-claro); text-decoration: none; }
+  .migas a:hover { color: #FFFFFF; }
+  .migas [aria-current] { color: #FFFFFF; }
+  .enc__titulo { margin: 0; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.03; font-weight: 800; letter-spacing: -1.6px; max-width: 900px; animation-delay: .06s; }
+  .enc__texto { font-size: 18px; line-height: 1.6; color: var(--celeste-claro); max-width: 720px; animation-delay: .12s; }
+  @media (max-width: 640px) {
+    .enc__cuerpo { padding-top: 16px !important; padding-bottom: 44px !important; gap: 16px !important; }
+    .enc__titulo { font-size: 32px; letter-spacing: -1px; }
+    .enc__texto { font-size: 16px; }
+  }
+</style>

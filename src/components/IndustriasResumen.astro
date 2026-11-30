@@ -1,0 +1,37 @@
+---
+// Tarjetas de sectores con enlace a la página de cada industria.
+import industrias from '../data/industrias.json';
+import Flecha from './ui/Flecha.astro';
+import { ruta } from '../lib/ruta';
+interface Props { encabezado?: boolean }
+const { encabezado = true } = Astro.props;
+---
+<section id="industrias" style="background: var(--gris-fondo)">
+  <div class="contenedor" style="padding-top: 96px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 36px">
+    {encabezado && (
+      <div class="rv" style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+        <div class="kicker">INDUSTRIAS</div>
+        <h2 class="titulo-seccion">Sectores atendidos</h2>
+      </div>
+    )}
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px">
+      {industrias.map((ind) => (
+        <a class="ind lift rv" href={ruta(`/industrias/${ind.id}/`)}>
+          <span class="ind__nombre">{ind.nombre}</span>
+          <span class="ind__titulo">{ind.titulo}</span>
+          <span class="ind__amenazas">{ind.amenazas.join(' · ')}</span>
+          <span class="ind__cta">Ver sector<Flecha size={16} /></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ind { min-width: 0; background: #FFFFFF; color: var(--azul-noche); text-decoration: none; padding: 28px 24px 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 5px 0 var(--azul-noche); }
+  .ind:hover { color: var(--azul-noche); box-shadow: inset 0 5px 0 var(--rojo-sti), 0 22px 40px rgba(11,37,69,.14); }
+  .ind__nombre { font-size: 22px; font-weight: 800; letter-spacing: -.4px; }
+  .ind__titulo { font-size: 15px; line-height: 1.5; color: var(--texto-suave); flex: 1; }
+  .ind__amenazas { font-size: 12.5px; font-weight: 700; color: var(--rojo-sti); }
+  .ind__cta { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding-top: 12px; border-top: 1px solid var(--gris-borde); min-height: 44px; }
+</style>

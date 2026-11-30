@@ -1,0 +1,22 @@
+---
+// Estructura de cada página: franja de urgencia, contenido, pie y barra móvil.
+import BaseLayout from './BaseLayout.astro';
+import BarraUrgencia from '../components/BarraUrgencia.astro';
+import PiePagina from '../components/PiePagina.astro';
+import BarraMovil from '../components/BarraMovil.astro';
+interface Props { titulo: string; descripcion?: string }
+const { titulo, descripcion } = Astro.props;
+---
+<BaseLayout titulo={titulo} descripcion={descripcion}>
+  <BarraUrgencia />
+  <main>
+    <slot />
+  </main>
+  <PiePagina />
+  <BarraMovil />
+</BaseLayout>
+
+<script>
+  import { iniciarPestanas } from '../scripts/pestanas';
+  iniciarPestanas();
+</script>

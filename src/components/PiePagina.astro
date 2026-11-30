@@ -2,19 +2,19 @@
 import { ruta } from '../lib/ruta';
 // Pie de página.
 import sitio from '../data/sitio.json';
+import servicios from '../data/servicios.json';
+import industrias from '../data/industrias.json';
 const columnas = [
   { titulo: 'SERVICIOS', enlaces: [
-    { href: '#servicios', texto: 'Integridad de activos' },
-    { href: '#servicios', texto: 'Estudios especializados' },
-    { href: '#tecnicas', texto: 'Inspección y END' },
-    { href: '#mantenimiento', texto: 'Mantenimiento industrial' },
-    { href: '#calculadora', texto: 'Calculadora de vida remanente' },
+    ...servicios.map((x) => ({ href: `/servicios/${x.id}/`, texto: x.titulo })),
+    { href: '/mantenimiento/', texto: 'Mantenimiento industrial' },
   ] },
-  { titulo: 'INDUSTRIAS', enlaces: [
-    { href: '#industrias', texto: 'Minería' },
-    { href: '#industrias', texto: 'Grifos y estaciones' },
-    { href: '#industrias', texto: 'Gas doméstico (GLP)' },
-    { href: '#industrias', texto: 'Alimentos y bebidas' },
+  { titulo: 'INDUSTRIAS', enlaces: industrias.map((x) => ({ href: `/industrias/${x.id}/`, texto: x.nombre })) },
+  { titulo: 'STI', enlaces: [
+    { href: '/nosotros/', texto: 'Nosotros' },
+    { href: '/orientacion/', texto: 'Orientación técnica' },
+    { href: '/#calculadora', texto: 'Calculadora de vida remanente' },
+    { href: '/contacto/', texto: 'Contacto y preguntas' },
   ] },
 ];
 ---
@@ -25,11 +25,11 @@ const columnas = [
         <img src={ruta('/img/logo-negativo.svg')} alt="STI Soluciones Técnicas de Ingeniería" width="134" height="46" style="height: 46px; width: auto; display: block; align-self: flex-start" loading="lazy" />
         <div style="font-size: 14px; font-weight: 700; color: #FFFFFF">{sitio.lema}</div>
       </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 48px; font-size: 14px">
+      <div style="display: flex; flex-wrap: wrap; gap: 28px 48px; font-size: 14px">
         {columnas.map((c) => (
           <div style="display: flex; flex-direction: column; gap: 10px">
             <div class="pie__titulo">{c.titulo}</div>
-            {c.enlaces.map((e) => <a href={e.href} class="pie__enlace">{e.texto}</a>)}
+            {c.enlaces.map((e) => <a href={ruta(e.href)} class="pie__enlace">{e.texto}</a>)}
           </div>
         ))}
         <div style="display: flex; flex-direction: column; gap: 10px">

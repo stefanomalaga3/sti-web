@@ -1,0 +1,82 @@
+---
+// Página de cada servicio, generada desde src/data/servicios.json.
+import Pagina from '../../layouts/Pagina.astro';
+import EncabezadoPagina from '../../components/EncabezadoPagina.astro';
+import Metodologia from '../../components/Metodologia.astro';
+import BandaCTA from '../../components/BandaCTA.astro';
+import Flecha from '../../components/ui/Flecha.astro';
+import servicios from '../../data/servicios.json';
+import industrias from '../../data/industrias.json';
+import { mailto, consulta } from '../../lib/correo';
+import { ruta } from '../../lib/ruta';
+
+export function getStaticPaths() {
+  return servicios.map((s) => ({ params: { id: s.id }, props: { s } }));
+}
+const { s } = Astro.props as { s: (typeof servicios)[number] };
+const correo = mailto(s.consulta.asunto, consulta(s.consulta.tema));
+const normas = s.acr.split(' · ');
+const sectores = industrias
+  .map((ind) => ({ ind, items: ind.servicios.filter((x) => s.codigos.includes(x.codigo)) }))
+  .filter((x) => x.items.length);
+const otros = servicios.filter((x) => x.id !== s.id);
+---
+<Pagina titulo={`${s.titulo} | STI · Soluciones Técnicas de Ingeniería`} descripcion={`${s.bajada} ${s.texto}`}>
+  <EncabezadoPagina kicker={`SERVICIO ${s.n}`} titulo={s.titulo} texto={s.bajada} migas={[{ texto: 'Servicios', href: '/servicios/' }, { texto: s.titulo }]}>
+    <div class="up" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; animation-delay: .18s">
+      <a class="cta" href={correo} style="background: var(--azul-sti); color: #FFFFFF; text-decoration: none; padding: 16px 22px; font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; gap: 10px; min-height: 52px">Solicitar este servicio<Flecha /></a>
+      {s.calculadora && <a class="ghost" href={ruta('/#calculadora')} style="color: #FFFFFF; text-decoration: none; padding: 16px 22px; font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; min-height: 52px; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35)">Probar la calculadora</a>}
+    </div>
+  </EncabezadoPagina>
+
+  <section style="background: #FFFFFF">
+    <div class="contenedor" style="padding-top: 80px; padding-bottom: 80px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+      <div class="rv" style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+        <div class="kicker">EN QUÉ CONSISTE</div>
+        <p style="font-size: 19px; line-height: 1.65; color: var(--texto)">{s.texto}</p>
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px">
+          <div class="rotulo">NORMATIVA Y REFERENCIAS</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            {normas.map((n) => <span style="font-size: 13.5px; font-weight: 800; padding: 9px 12px; color: var(--azul-sti); background: var(--gris-fondo)">{n}</span>)}
+          </div>
+        </div>
+      </div>
+      {sectores.length > 0 && (
+        <div class="rv" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+          <div class="rotulo">DÓNDE LO APLICAMOS</div>
+          {sectores.map(({ ind, items }) => (
+            <a class="sector" href={ruta(`/industrias/${ind.id}/`)}>
+              <span style="font-size: 17px; font-weight: 800">{ind.nombre}</span>
+              {items.map((x) => <span style="font-size: 14px; line-height: 1.45; color: var(--texto-suave)">{x.texto}</span>)}
+              <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; letter-spacing: 1px; color: var(--azul-sti)">VER SECTOR<Flecha size={14} /></span>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <Metodologia />
+
+  <section style="background: var(--gris-fondo)">
+    <div class="contenedor" style="padding-top: 72px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 24px">
+      <h2 style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.6px">Otros servicios</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+        {otros.map((o) => (
+          <a class="otro" href={ruta(`/servicios/${o.id}/`)}><span style="font-size: 12px; font-weight: 800; color: var(--rojo-sti)">{o.n}</span><span style="flex: 1">{o.titulo}</span><Flecha size={16} /></a>
+        ))}
+        <a class="otro" href={ruta('/mantenimiento/')}><span style="font-size: 12px; font-weight: 800; color: var(--rojo-sti)">MI</span><span style="flex: 1">Mantenimiento industrial</span><Flecha size={16} /></a>
+      </div>
+    </div>
+  </section>
+
+  <BandaCTA correo={correo} titulo={`¿Necesita ${s.titulo.toLowerCase()}?`} />
+</Pagina>
+
+<style>
+  .rotulo { font-size: 12px; font-weight: 800; letter-spacing: 1.5px; color: var(--texto-suave); }
+  .sector { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; text-decoration: none; color: var(--azul-noche); background: var(--gris-fondo); box-shadow: inset 4px 0 0 var(--azul-sti); }
+  .sector:hover { color: var(--azul-noche); box-shadow: inset 4px 0 0 var(--rojo-sti); }
+  .otro { display: flex; align-items: center; gap: 14px; padding: 18px 18px; min-height: 60px; background: #FFFFFF; text-decoration: none; color: var(--azul-noche); font-size: 15px; font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--gris-borde); }
+  .otro:hover { color: var(--azul-noche); box-shadow: inset 0 0 0 1.5px var(--azul-sti); }
+</style>

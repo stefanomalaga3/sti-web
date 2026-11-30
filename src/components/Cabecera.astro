@@ -1,25 +1,19 @@
 ---
-import { ruta } from '../lib/ruta';
+import { ruta, sinBase } from '../lib/ruta';
+import menu from '../data/menu.json';
 // Logo y menú principal.
 import Flecha from './ui/Flecha.astro';
-const menu = [
-  { href: '#nosotros', texto: 'Quiénes somos' },
-  { href: '#servicios', texto: 'Servicios' },
-  { href: '#mantenimiento', texto: 'Mantenimiento' },
-  { href: '#buscador', texto: 'Orientación técnica' },
-  { href: '#industrias', texto: 'Industrias' },
-  { href: '#metodo', texto: 'Cómo trabajamos' },
-  { href: '#preguntas', texto: 'Preguntas' },
-];
+const actual = sinBase(Astro.url.pathname);
+const activo = (href: string) => actual.startsWith(href);
 ---
 <header class="contenedor cabecera" style="position: relative; z-index: 30; padding-top: 22px; padding-bottom: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
-  <a href="#inicio" aria-label="STI inicio" style="display: block"><img src={ruta('/img/logo-negativo.svg')} alt="STI Soluciones Técnicas de Ingeniería" width="122" height="42" style="height: 42px; width: auto; display: block" /></a>
+  <a href={ruta('/')} aria-label="STI, ir al inicio" style="display: block"><img src={ruta('/img/logo-negativo.svg')} alt="STI Soluciones Técnicas de Ingeniería" width="122" height="42" style="height: 42px; width: auto; display: block" /></a>
   <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú"><span></span><span></span><span></span></button>
   <nav id="nav-principal" class="nav-principal" aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; font-size: 13.5px; font-weight: 600">
     {menu.map((m) => (
-      <a class="navlink" href={m.href} style="color: var(--celeste-claro); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">{m.texto}</a>
+      <a class:list={['navlink', { activo: activo(m.href) }]} href={ruta(m.href)} aria-current={activo(m.href) ? 'page' : undefined} style="color: var(--celeste-claro); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">{m.texto}</a>
     ))}
-    <a class="cta" href="#contacto" style="background: var(--azul-sti); color: #FFFFFF; text-decoration: none; padding: 12px 20px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; min-height: 44px">Solicitar evaluación<Flecha size={16} /></a>
+    <a class="cta" href={ruta('/contacto/')} style="background: var(--azul-sti); color: #FFFFFF; text-decoration: none; padding: 12px 20px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; min-height: 44px">Solicitar evaluación<Flecha size={16} /></a>
   </nav>
 </header>
 

@@ -2,15 +2,12 @@
 // Contacto: datos, emergencias y formulario que abre el correo del visitante.
 import sitio from '../data/sitio.json';
 import Flecha from './ui/Flecha.astro';
-import { recomendar } from '../lib/orientacion';
-import orientacion from '../data/orientacion.json';
 
 const plazos = [
   { id: 'plan', label: 'Planificado' },
   { id: 'pronto', label: 'Dentro del mes' },
   { id: 'urgente', label: 'Urgente' },
 ];
-const seleccionInicial = recomendar(orientacion.inicial).titulo;
 ---
 <section id="contacto" style="background: #FFFFFF; position: relative; overflow: hidden">
   <div class="contenedor" style="position: relative; padding-top: 100px; padding-bottom: 100px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
@@ -44,7 +41,7 @@ const seleccionInicial = recomendar(orientacion.inicial).titulo;
         </div>
       </div>
       <label class="campo">Equipo y condición a evaluar<textarea name="mensaje" rows="4" placeholder="Ej.: tanque de almacenamiento con pérdida de espesor; se requiere evaluar su aptitud para continuar en servicio"></textarea></label>
-      <div style="font-size: 13px; line-height: 1.5; color: var(--celeste); background: rgba(255,255,255,.05); padding: 12px 14px">Se incluirá la selección de orientación técnica: <strong style="color: #FFFFFF" data-salida="orientacion">{seleccionInicial}</strong></div>
+      <div data-caja-orientacion hidden style="font-size: 13px; line-height: 1.5; color: var(--celeste); background: rgba(255,255,255,.05); padding: 12px 14px">Se incluirá la selección de orientación técnica: <strong style="color: #FFFFFF" data-salida="orientacion"></strong></div>
       <a class="cta" data-salida="enviar" href={`mailto:${sitio.correo}`} style="margin-top: 4px; background: var(--azul-sti); color: #FFFFFF; text-decoration: none; padding: 18px 22px; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 58px">Enviar solicitud<Flecha size={20} /></a>
     </form>
   </div>
@@ -62,11 +59,14 @@ const seleccionInicial = recomendar(orientacion.inicial).titulo;
 
 <script>
   import { mailto } from '../lib/correo';
-  import { escuchar } from '../scripts/estado';
+  import { escuchar, leer } from '../scripts/estado';
 
   const form = document.getElementById('formulario') as HTMLFormElement;
   const enviar = form.querySelector<HTMLAnchorElement>('[data-salida="enviar"]')!;
   const orientacion = form.querySelector<HTMLElement>('[data-salida="orientacion"]')!;
+  const caja = form.querySelector<HTMLElement>('[data-caja-orientacion]')!;
+  const mostrar = (t?: string) => { if (t) { orientacion.textContent = t; caja.hidden = false; } };
+  mostrar(leer('orientacion'));
   const plazos = Array.from(form.querySelectorAll<HTMLButtonElement>('.plazo'));
   let plazo = plazos[0];
 
@@ -75,7 +75,7 @@ const seleccionInicial = recomendar(orientacion.inicial).titulo;
     const urgente = plazo.dataset.plazo === 'urgente';
     const cuerpo =
       `Hola, equipo comercial de STI:\n\nNombre: ${v('nombre')}\nEmpresa: ${v('empresa')}\nPlazo requerido: ${plazo.textContent}\n` +
-      `Orientación técnica: ${orientacion.textContent}\n\nEquipo y condición a evaluar:\n${v('mensaje')}\n\nGracias.`;
+      (caja.hidden ? '' : `Orientación técnica: ${orientacion.textContent}\n`) + `\nEquipo y condición a evaluar:\n${v('mensaje')}\n\nGracias.`;
     const asunto = `${urgente ? 'URGENTE – ' : ''}Solicitud de evaluación${v('empresa') ? ' – ' + v('empresa') : ''}`;
     enviar.href = mailto(asunto, cuerpo);
   }
@@ -86,6 +86,6 @@ const seleccionInicial = recomendar(orientacion.inicial).titulo;
     actualizar();
   }));
   form.addEventListener('input', actualizar);
-  escuchar('orientacion', (titulo) => { orientacion.textContent = titulo; actualizar(); });
+  escuchar('orientacion', (titulo) => { mostrar(titulo); actualizar(); });
   actualizar();
 </script>

@@ -1,0 +1,15 @@
+---
+import Pagina from '../../layouts/Pagina.astro';
+import EncabezadoPagina from '../../components/EncabezadoPagina.astro';
+import Servicios from '../../components/Servicios.astro';
+import Tecnicas from '../../components/Tecnicas.astro';
+import Metodologia from '../../components/Metodologia.astro';
+import BandaCTA from '../../components/BandaCTA.astro';
+---
+<Pagina titulo="Servicios de integridad de activos, END e ingeniería | STI" descripcion="Aptitud para el servicio, vida remanente, inspección basada en riesgo, análisis de falla, estudios de riesgos y ensayos no destructivos conforme a API y ASME.">
+  <EncabezadoPagina kicker="SERVICIOS" titulo="Inspección, análisis e ingeniería en un solo servicio." texto="Cada servicio parte de datos de campo confiables y termina en una decisión técnica: seguir operando, reparar, reducir la presión o reemplazar." migas={[{ texto: 'Servicios' }]} />
+  <Servicios />
+  <Tecnicas />
+  <Metodologia />
+  <BandaCTA />
+</Pagina>

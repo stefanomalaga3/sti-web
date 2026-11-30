@@ -3,6 +3,7 @@
 import Cabecera from './Cabecera.astro';
 import Calculadora from './Calculadora.astro';
 import Flecha from './ui/Flecha.astro';
+import { ruta } from '../lib/ruta';
 const garantias = ['Ensayos con el equipo en operación', 'Informes con trazabilidad normativa', 'Evaluación de ingeniería de integridad'];
 ---
 <section id="inicio" style="background: var(--azul-noche); color: #FFFFFF; position: relative; overflow: hidden">
@@ -15,8 +16,8 @@ const garantias = ['Ensayos con el equipo en operación', 'Informes con trazabil
       <h1 class="up hero-titulo" style="animation-delay: .08s; margin: 0; font-size: clamp(38px, 5vw, 64px); line-height: 1.02; font-weight: 800; letter-spacing: -1.8px">Integridad de activos industriales, con rigor de ingeniería.</h1>
       <p class="up hero-texto" style="animation-delay: .16s; font-size: 18px; line-height: 1.6; color: var(--celeste-claro); max-width: 560px">Evaluamos la condición de los activos industriales mediante ensayos no destructivos y análisis de ingeniería, y determinamos su aptitud para el servicio, su vida remanente y los intervalos de inspección conforme a los códigos API y ASME.</p>
       <div class="up" style="animation-delay: .24s; display: flex; flex-wrap: wrap; gap: 14px">
-        <a class="cta" href="#contacto" style="background: var(--azul-sti); color: #FFFFFF; text-decoration: none; padding: 17px 24px; font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; gap: 10px; min-height: 54px">Solicitar evaluación<Flecha /></a>
-        <a class="ghost" href="#servicios" style="color: #FFFFFF; text-decoration: none; padding: 17px 24px; font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; gap: 10px; min-height: 54px; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35)">Ver servicios</a>
+        <a class="cta" href={ruta('/contacto/')} style="background: var(--azul-sti); color: #FFFFFF; text-decoration: none; padding: 17px 24px; font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; gap: 10px; min-height: 54px">Solicitar evaluación<Flecha /></a>
+        <a class="ghost" href={ruta('/servicios/')} style="color: #FFFFFF; text-decoration: none; padding: 17px 24px; font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; gap: 10px; min-height: 54px; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35)">Ver servicios</a>
       </div>
       <div class="up" style="animation-delay: .32s; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 13px; font-weight: 600; color: var(--celeste)">
         {garantias.map((g) => (

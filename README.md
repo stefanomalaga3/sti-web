@@ -59,3 +59,21 @@ El archivo `public/CNAME` contiene `sti.net.pe`. En Punto.pe (NIC.pe) los DNS de
 - Registro **CNAME** de `www` → `<usuario>.github.io`
 
 Luego, en GitHub: **Settings → Pages → Custom domain** = `sti.net.pe` y activar **Enforce HTTPS**.
+
+## Páginas
+
+| Dirección | Archivo | Contenido |
+|---|---|---|
+| `/` | `src/pages/index.astro` | Portada con calculadora, servicios, mantenimiento, sectores, enfoque |
+| `/nosotros/` | `src/pages/nosotros.astro` | Quiénes somos, enfoque y metodología |
+| `/servicios/` | `src/pages/servicios/index.astro` | Todos los servicios, técnicas de ensayo y metodología |
+| `/servicios/<id>/` | `src/pages/servicios/[id].astro` | Una página por servicio (se generan desde `servicios.json`) |
+| `/mantenimiento/` | `src/pages/mantenimiento.astro` | Mantenimiento industrial |
+| `/industrias/` | `src/pages/industrias/index.astro` | Sectores atendidos |
+| `/industrias/<id>/` | `src/pages/industrias/[id].astro` | Una página por sector (se generan desde `industrias.json`) |
+| `/orientacion/` | `src/pages/orientacion.astro` | Orientación técnica y selección de ensayo |
+| `/contacto/` | `src/pages/contacto.astro` | Formulario y preguntas frecuentes |
+
+Para agregar un servicio o un sector basta con añadir una entrada (con su `id`) en el JSON correspondiente: la página se crea sola. El menú se edita en `src/data/menu.json`.
+
+**Ruta base:** mientras la web se vea en `stefanomalaga3.github.io/sti-web/`, el flujo de publicación usa `BASE_PATH: '/sti-web'`. Al conectar sti.net.pe, cambiar ese valor a `'/'` en `.github/workflows/deploy.yml`.

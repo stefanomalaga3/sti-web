@@ -3,14 +3,18 @@
 import datos from '../data/mantenimiento.json';
 import Flecha from './ui/Flecha.astro';
 import { mailto, consulta } from '../lib/correo';
+interface Props { encabezado?: boolean }
+const { encabezado = true } = Astro.props;
 ---
 <section id="mantenimiento" style="background: var(--gris-fondo)">
   <div class="contenedor" style="padding-top: 100px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 36px">
+    {encabezado && (
     <div class="rv" style="display: flex; flex-direction: column; gap: 16px; max-width: 780px">
       <div class="kicker" style="color: var(--rojo-sti)">MANTENIMIENTO INDUSTRIAL</div>
       <h2 class="titulo-seccion">{datos.titulo}</h2>
       <p style="font-size: 17px; line-height: 1.6; color: var(--texto)">{datos.texto}</p>
     </div>
+    )}
     <div class="rv" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
       {datos.servicios.map((s) => (
         <article class="lift mant">

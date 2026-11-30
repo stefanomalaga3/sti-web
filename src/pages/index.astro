@@ -1,43 +1,52 @@
 ---
-// Página de inicio: une las secciones en orden.
-import BaseLayout from '../layouts/BaseLayout.astro';
-import BarraUrgencia from '../components/BarraUrgencia.astro';
+// Inicio: presentación, servicios, sectores y accesos a cada página.
+import Pagina from '../layouts/Pagina.astro';
 import Hero from '../components/Hero.astro';
 import Normas from '../components/Normas.astro';
-import Nosotros from '../components/Nosotros.astro';
 import Servicios from '../components/Servicios.astro';
-import Mantenimiento from '../components/Mantenimiento.astro';
-import Orientacion from '../components/Orientacion.astro';
-import Metodologia from '../components/Metodologia.astro';
-import Tecnicas from '../components/Tecnicas.astro';
-import Industrias from '../components/Industrias.astro';
+import IndustriasResumen from '../components/IndustriasResumen.astro';
 import Enfoque from '../components/Enfoque.astro';
-import Preguntas from '../components/Preguntas.astro';
-import Contacto from '../components/Contacto.astro';
-import PiePagina from '../components/PiePagina.astro';
-import BarraMovil from '../components/BarraMovil.astro';
+import BandaCTA from '../components/BandaCTA.astro';
+import Flecha from '../components/ui/Flecha.astro';
+import mant from '../data/mantenimiento.json';
+import { ruta } from '../lib/ruta';
 ---
-<BaseLayout titulo="STI · Integridad de activos, inspección y END, mantenimiento industrial | Soluciones Técnicas de Ingeniería">
-  <BarraUrgencia />
-  <main>
-    <Hero />
-    <Normas />
-    <Nosotros />
-    <Servicios />
-    <Mantenimiento />
-    <Orientacion />
-    <Metodologia />
-    <Tecnicas />
-    <Industrias />
-    <Enfoque />
-    <Preguntas />
-    <Contacto />
-  </main>
-  <PiePagina />
-  <BarraMovil />
-</BaseLayout>
+<Pagina titulo="STI · Integridad de activos, inspección y END, mantenimiento industrial | Soluciones Técnicas de Ingeniería">
+  <Hero />
+  <Normas />
+  <Servicios />
+  <section style="background: var(--azul-noche); color: #FFFFFF; position: relative; overflow: hidden">
+    <div class="cuadricula-fondo"></div>
+    <div class="contenedor" style="position: relative; padding-top: 80px; padding-bottom: 80px; display: flex; flex-wrap: wrap; gap: 36px; align-items: center">
+      <div class="rv" style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <div class="kicker kicker--claro">MANTENIMIENTO INDUSTRIAL</div>
+        <h2 class="titulo-seccion">Del diagnóstico a la solución.</h2>
+        <p style="font-size: 16px; line-height: 1.6; color: var(--celeste-claro); max-width: 560px">La inspección dice qué tiene el equipo, la ingeniería decide qué hacer y el mantenimiento lo resuelve. Con STI las tres cosas las hace el mismo equipo.</p>
+        <a class="cta" href={ruta('/mantenimiento/')} style="align-self: flex-start; background: var(--azul-sti); color: #FFFFFF; text-decoration: none; padding: 16px 22px; font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; gap: 10px; min-height: 52px">Ver mantenimiento<Flecha /></a>
+      </div>
+      <ul class="rv" style="flex: 1 1 380px; min-width: 0; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        {mant.servicios.map((m) => <li style="padding: 18px 16px; background: rgba(255,255,255,.06); box-shadow: inset 0 3px 0 var(--rojo-sti); font-size: 15px; font-weight: 700; line-height: 1.3">{m.titulo}</li>)}
+      </ul>
+    </div>
+  </section>
+  <IndustriasResumen />
+  <section style="background: #FFFFFF">
+    <div class="contenedor" style="padding-top: 72px; padding-bottom: 24px">
+      <a class="acceso lift rv" href={ruta('/orientacion/')}>
+        <span style="display: flex; flex-direction: column; gap: 10px; flex: 1 1 420px; min-width: 0">
+          <span class="kicker">ORIENTACIÓN TÉCNICA</span>
+          <span style="font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; letter-spacing: -.6px; line-height: 1.15">¿No sabe qué ensayo necesita su equipo?</span>
+          <span style="font-size: 15.5px; line-height: 1.6; color: var(--texto-suave)">Elija la industria, el equipo y la condición, y vea las técnicas, el estudio y la normativa que corresponden.</span>
+        </span>
+        <span class="cta" style="background: var(--azul-noche); color: #FFFFFF; padding: 16px 22px; font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; gap: 10px; min-height: 52px">Empezar<Flecha /></span>
+      </a>
+    </div>
+  </section>
+  <Enfoque />
+  <BandaCTA />
+</Pagina>
 
-<script>
-  import { iniciarPestanas } from '../scripts/pestanas';
-  iniciarPestanas();
-</script>
+<style>
+  .acceso { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding: 34px 32px; text-decoration: none; color: var(--azul-noche); background: var(--gris-fondo); box-shadow: inset 5px 0 0 var(--azul-sti); }
+  .acceso:hover { color: var(--azul-noche); }
+</style>

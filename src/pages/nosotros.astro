@@ -1,0 +1,16 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+import EncabezadoPagina from '../components/EncabezadoPagina.astro';
+import Nosotros from '../components/Nosotros.astro';
+import Enfoque from '../components/Enfoque.astro';
+import Metodologia from '../components/Metodologia.astro';
+import BandaCTA from '../components/BandaCTA.astro';
+import sitio from '../data/sitio.json';
+---
+<Pagina titulo={`Nosotros | ${sitio.marca} · ${sitio.razonSocial}`} descripcion="Empresa peruana de ingeniería especializada en integridad de activos, estudios especializados, ensayos no destructivos y mantenimiento industrial.">
+  <EncabezadoPagina kicker="NOSOTROS" titulo="Ingeniería peruana para la integridad de sus activos." texto="Evaluamos la condición de los equipos industriales con ensayos no destructivos y análisis de ingeniería, y ejecutamos el mantenimiento que la evaluación indica." migas={[{ texto: 'Nosotros' }]} />
+  <Nosotros />
+  <Enfoque />
+  <Metodologia />
+  <BandaCTA />
+</Pagina>

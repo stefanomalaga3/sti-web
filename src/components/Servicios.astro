@@ -2,10 +2,7 @@
 // Tarjetas de servicios.
 import servicios from '../data/servicios.json';
 import Flecha from './ui/Flecha.astro';
-import { mailto, consulta } from '../lib/correo';
-
-const enlace = (s: (typeof servicios)[number]) =>
-  s.consulta ? mailto(s.consulta.asunto, consulta(s.consulta.tema)) : s.enlace!;
+import { ruta } from '../lib/ruta';
 ---
 <section id="servicios" style="background: #FFFFFF">
   <div class="contenedor" style="padding-top: 100px; padding-bottom: 90px; display: flex; flex-direction: column; gap: 44px">
@@ -23,7 +20,7 @@ const enlace = (s: (typeof servicios)[number]) =>
           <h3 style="margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.4px; line-height: 1.15">{s.titulo}</h3>
           <div class="servicio__bajada">{s.bajada}</div>
           <p class="servicio__texto">{s.texto}</p>
-          <a class="servicio__cta" href={enlace(s)}>VER MÁS<Flecha size={16} /></a>
+          <a class="servicio__cta" href={ruta(`/servicios/${s.id}/`)}>VER MÁS<Flecha size={16} /></a>
         </article>
       ))}
     </div>

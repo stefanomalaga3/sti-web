@@ -1,0 +1,12 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+import EncabezadoPagina from '../components/EncabezadoPagina.astro';
+import Mantenimiento from '../components/Mantenimiento.astro';
+import BandaCTA from '../components/BandaCTA.astro';
+import { mailto, consulta } from '../lib/correo';
+---
+<Pagina titulo="Mantenimiento industrial: limpieza, pintura y revestimientos | STI" descripcion="Planes de mantenimiento, limpieza industrial, preparación de superficie y pintura, y revestimientos internos, con control de espesor y adherencia.">
+  <EncabezadoPagina kicker="MANTENIMIENTO INDUSTRIAL" titulo="Del diagnóstico a la solución." texto="La inspección dice qué tiene el equipo, la ingeniería decide qué hacer y el mantenimiento lo resuelve. Con STI las tres cosas las hace el mismo equipo." migas={[{ texto: 'Mantenimiento' }]} />
+  <Mantenimiento encabezado={false} />
+  <BandaCTA titulo="¿Planifica una parada o un mantenimiento?" correo={mailto('Consulta – Mantenimiento industrial', consulta('los servicios de mantenimiento industrial'))} />
+</Pagina>
