@@ -1,0 +1,256 @@
+---
+// Animación corta que explica cómo funciona cada ensayo no destructivo.
+// Dibujo vectorial con colores de marca; se detiene si el usuario pidió menos movimiento.
+interface Props { codigo: string }
+const { codigo } = Astro.props;
+
+// Partículas magnéticas (MT): posición inicial dispersa y destino sobre la fisura.
+const fisura = [[150, 148], [168, 156], [186, 150], [204, 160], [222, 152], [240, 158], [256, 151]];
+let semilla = 7;
+const azar = () => ((semilla = (semilla * 9301 + 49297) % 233280) / 233280);
+const particulas = Array.from({ length: 26 }, (_, i) => {
+  const [tx, ty] = fisura[i % fisura.length];
+  const x = 60 + azar() * 280, y = 128 + azar() * 56;
+  return { x, y, dx: tx + (azar() * 10 - 5) - x, dy: ty + (azar() * 6 - 3) - y, d: (azar() * 0.6).toFixed(2) };
+});
+const titulos: Record<string, string> = {
+  UT: 'El palpador envía un pulso de ultrasonido; el eco de la pared posterior da el espesor.',
+  MT: 'El yugo magnetiza la pieza; las partículas se concentran donde la fisura desvía el campo.',
+  PT: 'El penetrante entra en la fisura; tras limpiar, el revelador lo hace visible.',
+  PAUT: 'Muchos elementos barren el haz en abanico y forman una imagen del interior de la soldadura.',
+  TOFD: 'Las puntas de la fisura difractan la onda; el tiempo entre ecos da su altura real.',
+  RT: 'La radiación atraviesa la soldadura; los defectos aparecen como zonas oscuras en la imagen.',
+  ET: 'La bobina induce corrientes en la superficie; una fisura altera la señal.',
+  HB: 'El indentador presiona el material; el tamaño de la huella da la dureza.',
+};
+---
+<figure class="anim" data-codigo={codigo}>
+  <svg viewBox="0 0 400 230" role="img" aria-label={titulos[codigo] ?? codigo} xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id={`acero-${codigo}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE3EE" /><stop offset="1" stop-color="#B7C4D6" /></linearGradient>
+      <pattern id={`trama-${codigo}`} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#A9B7CB" stroke-width="1.2" /></pattern>
+    </defs>
+    <rect width="400" height="230" fill="#F6F8FB" />
+
+    {codigo === 'UT' && (
+      <g>
+        <rect x="20" y="118" width="250" height="62" fill={`url(#acero-${codigo})`} />
+        <rect x="20" y="118" width="250" height="62" fill={`url(#trama-${codigo})`} opacity=".5" />
+        <line x1="20" y1="118" x2="270" y2="118" stroke="#0B2545" stroke-width="2.5" />
+        <line x1="20" y1="180" x2="270" y2="180" stroke="#0B2545" stroke-width="2.5" />
+        <path d="M120 72 C120 40 160 40 180 26" fill="none" stroke="#0B2545" stroke-width="3" />
+        <rect x="98" y="72" width="44" height="40" fill="#0B2545" />
+        <rect x="102" y="112" width="36" height="6" fill="#1B5EDB" opacity=".6" />
+        <g class="ut-pulso"><path d="M108 0 q6 -6 12 0 t12 0" transform="translate(0 122)" fill="none" stroke="#1B5EDB" stroke-width="3" /></g>
+        <text x="146" y="154" class="cota">e</text>
+        <line x1="160" y1="122" x2="160" y2="176" stroke="#E5383B" stroke-width="1.5" stroke-dasharray="3 3" />
+        <rect x="288" y="40" width="96" height="128" fill="#0B2545" />
+        <polyline points="296,140 306,140 309,80 312,140 350,140 353,104 356,140 378,140" fill="none" stroke="#6E9BF5" stroke-width="2" class="ut-eco" />
+        <text x="296" y="58" class="pantalla">A-SCAN</text>
+        <text x="296" y="160" class="pantalla pantalla--valor ut-valor">8,4 mm</text>
+      </g>
+    )}
+
+    {codigo === 'MT' && (
+      <g>
+        <rect x="30" y="120" width="340" height="72" fill={`url(#acero-${codigo})`} />
+        <polyline points={fisura.map((p) => p.join(',')).join(' ')} fill="none" stroke="#44546F" stroke-width="2" />
+        <path class="mt-campo" d="M112 120 C150 70 250 70 288 120" fill="none" stroke="#1B5EDB" stroke-width="2" stroke-dasharray="6 6" />
+        <path class="mt-campo" d="M112 120 C150 92 250 92 288 120" fill="none" stroke="#1B5EDB" stroke-width="2" stroke-dasharray="6 6" />
+        <path d="M100 122 V60 H300 V122 H284 V76 H116 V122 Z" fill="#0B2545" />
+        <rect x="186" y="40" width="28" height="20" fill="#0B2545" />
+        {particulas.map((p) => (
+          <circle class="mt-part" cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r="2.4" style={`--dx:${p.dx.toFixed(1)}px;--dy:${p.dy.toFixed(1)}px;animation-delay:${p.d}s`} />
+        ))}
+        <text x="30" y="214" class="cota">Indicación sobre la fisura</text>
+      </g>
+    )}
+
+    {codigo === 'PT' && (
+      <g>
+        <text x="20" y="34" class="paso pt-p1">1 · Penetrante</text>
+        <text x="20" y="34" class="paso pt-p2">2 · Limpieza</text>
+        <text x="20" y="34" class="paso pt-p3">3 · Revelador</text>
+        <text x="20" y="34" class="paso pt-p4">4 · Indicación</text>
+        <path d="M30 120 H190 L198 176 L206 120 H370 V196 H30 Z" fill={`url(#acero-${codigo})`} />
+        <path d="M190 120 L198 176 L206 120 Z" class="pt-grieta" fill="#E5383B" />
+        <rect x="30" y="112" width="340" height="8" class="pt-capa" fill="#E5383B" />
+        <rect x="30" y="104" width="340" height="16" class="pt-revelador" fill="#FFFFFF" stroke="#C9D4E3" />
+        <ellipse cx="198" cy="110" rx="22" ry="8" class="pt-mancha" fill="#E5383B" />
+        <line x1="30" y1="120" x2="370" y2="120" stroke="#0B2545" stroke-width="2" />
+      </g>
+    )}
+
+    {codigo === 'PAUT' && (
+      <g>
+        <path d="M20 110 H170 L188 190 H20 Z" fill={`url(#acero-${codigo})`} />
+        <path d="M230 110 H380 V190 H212 Z" fill={`url(#acero-${codigo})`} />
+        <path d="M170 110 H230 L212 190 H188 Z" fill="#E9D9B8" />
+        <line x1="20" y1="110" x2="380" y2="110" stroke="#0B2545" stroke-width="2" />
+        <ellipse cx="204" cy="158" rx="9" ry="4" class="paut-defecto" fill="#44546F" />
+        <g class="paut-haz"><path d="M92 112 L230 150 L222 172 Z" fill="#1B5EDB" opacity=".28" /><line x1="92" y1="112" x2="226" y2="161" stroke="#1B5EDB" stroke-width="2" /></g>
+        <rect x="60" y="84" width="64" height="26" fill="#0B2545" />
+        {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <rect x={64 + i * 7.5} y="104" width="5" height="6" fill="#6E9BF5" class="paut-el" style={`animation-delay:${i * 0.08}s`} />)}
+        <text x="20" y="214" class="cota">Barrido sectorial sobre la soldadura</text>
+      </g>
+    )}
+
+    {codigo === 'TOFD' && (
+      <g>
+        <rect x="20" y="110" width="360" height="80" fill={`url(#acero-${codigo})`} />
+        <path d="M176 110 H224 L212 190 H188 Z" fill="#E9D9B8" />
+        <line x1="20" y1="110" x2="380" y2="110" stroke="#0B2545" stroke-width="2" />
+        <line x1="200" y1="138" x2="200" y2="168" stroke="#44546F" stroke-width="2.5" />
+        <circle cx="200" cy="138" r="3.5" fill="#E5383B" class="tofd-punta" />
+        <circle cx="200" cy="168" r="3.5" fill="#E5383B" class="tofd-punta" style="animation-delay:.3s" />
+        <path d="M88 110 H312" class="tofd-onda" stroke="#6E9BF5" />
+        <path d="M88 110 L200 138 L312 110" class="tofd-onda" stroke="#1B5EDB" style="animation-delay:.25s" />
+        <path d="M88 110 L200 168 L312 110" class="tofd-onda" stroke="#1B5EDB" style="animation-delay:.5s" />
+        <rect x="64" y="84" width="44" height="26" fill="#0B2545" />
+        <rect x="292" y="84" width="44" height="26" fill="#0B2545" />
+        <text x="58" y="76" class="cota">Emisor</text><text x="284" y="76" class="cota">Receptor</text>
+        <path d="M232 138 H240 V168 H232" fill="none" stroke="#E5383B" stroke-width="1.5" />
+        <text x="246" y="158" class="cota cota--rojo">altura</text>
+      </g>
+    )}
+
+    {codigo === 'RT' && (
+      <g>
+        <path d="M200 20 L186 46 H214 Z" fill="#0B2545" />
+        <g class="rt-rayos">{[-60, -36, -12, 12, 36, 60].map((dx) => <line x1="200" y1="46" x2={200 + dx * 1.6} y2="160" stroke="#E5383B" stroke-width="1.2" stroke-dasharray="4 5" />)}</g>
+        <rect x="80" y="100" width="240" height="30" fill={`url(#acero-${codigo})`} />
+        <path d="M184 100 H216 L208 130 H192 Z" fill="#E9D9B8" />
+        <circle cx="200" cy="116" r="3" fill="#44546F" />
+        <rect x="80" y="150" width="240" height="44" fill="#1C2B44" />
+        <rect x="80" y="150" width="240" height="44" class="rt-imagen" fill="#0B1F4D" />
+        <rect x="182" y="150" width="36" height="44" class="rt-cordon" fill="#5F7393" />
+        <circle cx="200" cy="172" r="4" class="rt-poro" fill="#0B1F4D" />
+        <text x="80" y="214" class="cota">Imagen digital: el poro aparece oscuro</text>
+      </g>
+    )}
+
+    {codigo === 'ET' && (
+      <g>
+        <rect x="20" y="130" width="250" height="60" fill={`url(#acero-${codigo})`} />
+        <line x1="20" y1="130" x2="270" y2="130" stroke="#0B2545" stroke-width="2" />
+        <line x1="160" y1="130" x2="164" y2="152" stroke="#44546F" stroke-width="2.5" />
+        <g class="et-sonda">
+          <rect x="54" y="70" width="16" height="56" fill="#0B2545" />
+          <rect x="50" y="118" width="24" height="12" fill="#1B5EDB" />
+          <ellipse cx="62" cy="138" rx="18" ry="4" fill="none" stroke="#1B5EDB" stroke-width="1.5" class="et-anillo" />
+          <ellipse cx="62" cy="138" rx="10" ry="2.5" fill="none" stroke="#1B5EDB" stroke-width="1.5" class="et-anillo" style="animation-delay:.4s" />
+        </g>
+        <rect x="288" y="40" width="96" height="128" fill="#0B2545" />
+        <line x1="296" y1="104" x2="376" y2="104" stroke="#2D4470" />
+        <line x1="336" y1="48" x2="336" y2="160" stroke="#2D4470" />
+        <path d="M336 104 C350 80 368 70 372 58 C366 76 350 92 336 104" fill="none" stroke="#FF6B6E" stroke-width="2.2" class="et-senal" />
+        <circle cx="336" cy="104" r="3" fill="#6E9BF5" />
+        <text x="296" y="160" class="pantalla">IMPEDANCIA</text>
+      </g>
+    )}
+
+    {codigo === 'HB' && (
+      <g>
+        <rect x="40" y="140" width="320" height="56" fill={`url(#acero-${codigo})`} />
+        <line x1="40" y1="140" x2="360" y2="140" stroke="#0B2545" stroke-width="2" />
+        <ellipse cx="160" cy="141" rx="10" ry="3" fill="#44546F" class="hb-huella" />
+        <g class="hb-indentador">
+          <rect x="146" y="40" width="28" height="70" fill="#0B2545" />
+          <circle cx="160" cy="120" r="10" fill="#C9D4E3" stroke="#0B2545" stroke-width="2" />
+        </g>
+        <rect x="240" y="40" width="120" height="70" fill="#0B2545" />
+        <text x="252" y="62" class="pantalla">DUREZA</text>
+        <text x="252" y="94" class="pantalla pantalla--grande hb-valor">185 HB</text>
+      </g>
+    )}
+  </svg>
+  <figcaption>{titulos[codigo]}</figcaption>
+</figure>
+
+<style>
+  .anim { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .anim svg { display: block; width: 100%; height: auto; box-shadow: inset 0 0 0 1px var(--gris-borde); }
+  .anim figcaption { font-size: 13.5px; line-height: 1.5; color: var(--texto-suave); }
+  .cota { font: 700 12px Montserrat, sans-serif; fill: #44546F; }
+  .cota--rojo { fill: #E5383B; }
+  .pantalla { font: 700 9px Montserrat, sans-serif; fill: #9DB8F2; letter-spacing: 1px; }
+  .pantalla--valor { font-size: 15px; fill: #FFFFFF; letter-spacing: 0; }
+  .pantalla--grande { font-size: 22px; fill: #FFFFFF; letter-spacing: 0; }
+  .paso { font: 800 15px Montserrat, sans-serif; fill: #0B2545; opacity: 0; }
+
+  /* UT */
+  .ut-pulso { animation: ut-viaje 2.4s ease-in-out infinite; }
+  @keyframes ut-viaje { 0% { transform: translateY(0); opacity: 0 } 8% { opacity: 1 } 45% { transform: translateY(52px) } 90% { transform: translateY(0); opacity: 1 } 100% { opacity: 0 } }
+  .ut-eco { stroke-dasharray: 160; animation: trazo 2.4s linear infinite; }
+  .ut-valor { animation: aparecer 2.4s infinite; }
+  @keyframes trazo { 0% { stroke-dashoffset: 160 } 85% { stroke-dashoffset: 0 } 100% { stroke-dashoffset: 0 } }
+  @keyframes aparecer { 0%, 80% { opacity: 0 } 88%, 100% { opacity: 1 } }
+
+  /* MT */
+  .mt-campo { animation: flujo 1s linear infinite; }
+  @keyframes flujo { to { stroke-dashoffset: -12 } }
+  .mt-part { fill: #6B7A92; animation: mt-junta 3.6s ease-in-out infinite; }
+  @keyframes mt-junta { 0%, 10% { transform: translate(0, 0); fill: #6B7A92 } 55%, 90% { transform: translate(var(--dx), var(--dy)); fill: #E5383B } 100% { transform: translate(0, 0); fill: #6B7A92 } }
+
+  /* PT: ciclo de 8 s en 4 pasos */
+  .pt-p1 { animation: pt-paso1 8s infinite; } .pt-p2 { animation: pt-paso2 8s infinite; }
+  .pt-p3 { animation: pt-paso3 8s infinite; } .pt-p4 { animation: pt-paso4 8s infinite; }
+  @keyframes pt-paso1 { 0%, 24% { opacity: 1 } 25%, 100% { opacity: 0 } }
+  @keyframes pt-paso2 { 0%, 24% { opacity: 0 } 25%, 49% { opacity: 1 } 50%, 100% { opacity: 0 } }
+  @keyframes pt-paso3 { 0%, 49% { opacity: 0 } 50%, 74% { opacity: 1 } 75%, 100% { opacity: 0 } }
+  @keyframes pt-paso4 { 0%, 74% { opacity: 0 } 75%, 100% { opacity: 1 } }
+  .pt-capa { animation: pt-capa 8s infinite; }
+  @keyframes pt-capa { 0% { opacity: 0 } 6%, 24% { opacity: 1 } 34%, 100% { opacity: 0 } }
+  .pt-grieta { animation: pt-grieta 8s infinite; }
+  @keyframes pt-grieta { 0%, 6% { opacity: 0 } 16%, 98% { opacity: 1 } 100% { opacity: 0 } }
+  .pt-revelador { animation: pt-rev 8s infinite; }
+  @keyframes pt-rev { 0%, 50% { opacity: 0 } 58%, 98% { opacity: 1 } 100% { opacity: 0 } }
+  .pt-mancha { transform-origin: 198px 110px; animation: pt-mancha 8s infinite; }
+  @keyframes pt-mancha { 0%, 75% { opacity: 0; transform: scale(.2) } 88%, 98% { opacity: .9; transform: scale(1) } 100% { opacity: 0 } }
+
+  /* PAUT */
+  .paut-haz { transform-origin: 92px 112px; animation: paut-barrido 3s ease-in-out infinite alternate; }
+  @keyframes paut-barrido { from { transform: rotate(-12deg) } to { transform: rotate(8deg) } }
+  .paut-defecto { animation: paut-detecta 3s ease-in-out infinite alternate; }
+  @keyframes paut-detecta { 0%, 40% { fill: #44546F } 55%, 70% { fill: #E5383B } 85%, 100% { fill: #44546F } }
+  .paut-el { animation: paut-el .64s steps(1) infinite; }
+  @keyframes paut-el { 0% { fill: #FFFFFF } 50% { fill: #6E9BF5 } }
+
+  /* TOFD */
+  .tofd-onda { fill: none; stroke-width: 2; stroke-dasharray: 260; stroke-dashoffset: 260; animation: tofd 2.8s ease-out infinite; }
+  @keyframes tofd { 0% { stroke-dashoffset: 260 } 60%, 85% { stroke-dashoffset: 0; opacity: 1 } 100% { stroke-dashoffset: 0; opacity: 0 } }
+  .tofd-punta { animation: latido 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes latido { 50% { transform: scale(1.7) } }
+
+  /* RT */
+  .rt-rayos { animation: flujo-rayos .8s linear infinite; }
+  .rt-rayos line { animation: flujo .6s linear infinite; }
+  @keyframes flujo-rayos { 50% { opacity: .55 } }
+  .rt-imagen { animation: revelar 3.2s ease infinite; }
+  .rt-cordon, .rt-poro { animation: revelar-inv 3.2s ease infinite; }
+  @keyframes revelar { 0%, 15% { opacity: 1 } 55%, 90% { opacity: 0 } 100% { opacity: 1 } }
+  @keyframes revelar-inv { 0%, 15% { opacity: 0 } 55%, 90% { opacity: 1 } 100% { opacity: 0 } }
+
+  /* ET */
+  .et-sonda { animation: et-mueve 4s ease-in-out infinite alternate; }
+  @keyframes et-mueve { from { transform: translateX(0) } to { transform: translateX(170px) } }
+  .et-anillo { transform-box: fill-box; transform-origin: center; animation: anillo 1.2s ease-out infinite; }
+  @keyframes anillo { from { transform: scale(.6); opacity: 1 } to { transform: scale(1.4); opacity: 0 } }
+  .et-senal { stroke-dasharray: 120; animation: et-senal 4s ease-in-out infinite alternate; }
+  @keyframes et-senal { 0%, 45% { stroke-dashoffset: 120 } 58%, 70% { stroke-dashoffset: 0 } 85%, 100% { stroke-dashoffset: 120 } }
+
+  /* HB */
+  .hb-indentador { animation: hb-baja 3s ease-in-out infinite; }
+  @keyframes hb-baja { 0%, 15% { transform: translateY(0) } 40%, 55% { transform: translateY(11px) } 75%, 100% { transform: translateY(0) } }
+  .hb-huella { animation: aparecer-tarde 3s infinite; }
+  .hb-valor { animation: aparecer-tarde 3s infinite; }
+  @keyframes aparecer-tarde { 0%, 55% { opacity: 0 } 65%, 95% { opacity: 1 } 100% { opacity: 0 } }
+
+  @media (max-width: 640px) { .cota { font-size: 16px; } .pantalla { font-size: 12px; } .paso { font-size: 19px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .anim * { animation: none !important; }
+    .pt-p4, .pt-grieta, .pt-revelador, .pt-mancha, .ut-valor, .hb-huella, .hb-valor, .rt-cordon, .rt-poro { opacity: 1 !important; }
+    .pt-capa, .rt-imagen { opacity: 0 !important; }
+    .mt-part { transform: translate(var(--dx), var(--dy)); fill: #E5383B; }
+  }
+</style>

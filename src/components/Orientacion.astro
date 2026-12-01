@@ -7,6 +7,7 @@ import Descarga from './ui/Descarga.astro';
 import { recomendar } from '../lib/orientacion';
 import { brochureDisponible } from '../lib/brochures';
 import { ruta } from '../lib/ruta';
+import EquipoIlustrado from './ilustraciones/EquipoIlustrado.astro';
 
 const conBrochure = datos.industrias.filter((i) => brochureDisponible(i.brochure)).map((i) => i.brochure);
 
@@ -40,6 +41,7 @@ const grupos = [
       </div>
       <div aria-live="polite" style="flex: 1 1 420px; min-width: 0; background: var(--azul-noche); color: #FFFFFF; padding: 32px 30px; display: flex; flex-direction: column; gap: 20px; position: relative; box-shadow: 0 30px 70px rgba(11,37,69,.22)">
         <div class="barra-roja"></div>
+        <EquipoIlustrado equipo={sel.equipo} condicion={sel.condicion} />
         <div style="font-size: 11.5px; font-weight: 800; letter-spacing: 2px; color: var(--celeste)">ALCANCE RECOMENDADO</div>
         <div class="fade" data-salida="titulo" style="font-size: 22px; font-weight: 800; line-height: 1.2; letter-spacing: -.4px">{r.titulo}</div>
         <div style="display: flex; flex-direction: column; gap: 8px">
@@ -104,6 +106,8 @@ const grupos = [
     const br = salida<HTMLAnchorElement>('brochure');
     br.hidden = !disponibles.includes(r.brochure);
     if (r.brochure) br.href = ruta(r.brochure);
+    const dib = raiz.querySelector<HTMLElement>('[data-ilustracion]');
+    if (dib) { dib.dataset.equipo = sel.equipo; dib.dataset.condicion = sel.condicion; }
     publicar('orientacion', r.titulo);
   }
 

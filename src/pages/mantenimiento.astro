@@ -3,10 +3,21 @@ import Pagina from '../layouts/Pagina.astro';
 import EncabezadoPagina from '../components/EncabezadoPagina.astro';
 import Mantenimiento from '../components/Mantenimiento.astro';
 import BandaCTA from '../components/BandaCTA.astro';
+import AntesDespues from '../components/ilustraciones/AntesDespues.astro';
 import { mailto, consulta } from '../lib/correo';
 ---
 <Pagina titulo="Mantenimiento industrial: limpieza, pintura y revestimientos | STI" descripcion="Planes de mantenimiento, limpieza industrial, preparación de superficie y pintura, y revestimientos internos, con control de espesor y adherencia.">
   <EncabezadoPagina kicker="MANTENIMIENTO INDUSTRIAL" titulo="Del diagnóstico a la solución." texto="La inspección dice qué tiene el equipo, la ingeniería decide qué hacer y el mantenimiento lo resuelve. Con STI las tres cosas las hace el mismo equipo." migas={[{ texto: 'Mantenimiento' }]} />
   <Mantenimiento encabezado={false} />
+  <section style="background: var(--gris-fondo)">
+    <div class="contenedor" style="padding-top: 80px; padding-bottom: 80px; display: flex; flex-direction: column; gap: 28px">
+      <div class="rv" style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+        <div class="kicker">PREPARACIÓN DE SUPERFICIE Y PINTURA</div>
+        <h2 class="titulo-seccion">De la corrosión al acero protegido.</h2>
+        <p style="font-size: 16.5px; line-height: 1.6; color: var(--texto-suave)">Deslice para comparar. Cada etapa se controla con su norma y queda registrada en el informe.</p>
+      </div>
+      <div class="rv"><AntesDespues /></div>
+    </div>
+  </section>
   <BandaCTA titulo="¿Planifica una parada o un mantenimiento?" correo={mailto('Consulta – Mantenimiento industrial', consulta('los servicios de mantenimiento industrial'))} />
 </Pagina>

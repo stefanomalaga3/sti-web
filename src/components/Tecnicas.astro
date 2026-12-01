@@ -2,6 +2,7 @@
 // Selector de técnica de ensayo según el problema a detectar.
 import tecnicas from '../data/tecnicas.json';
 import Flecha from './ui/Flecha.astro';
+import AnimacionEND from './ilustraciones/AnimacionEND.astro';
 import { mailto, consulta } from '../lib/correo';
 ---
 <section id="tecnicas" style="background: #FFFFFF">
@@ -22,6 +23,7 @@ import { mailto, consulta } from '../lib/correo';
       {tecnicas.map((t, i) => (
         <div class="fade detalle" data-panel={i} hidden={i !== 0}>
           <div style="display: flex; align-items: center; gap: 16px"><span style="font-size: 30px; font-weight: 800; letter-spacing: -1px; color: #FFFFFF; background: var(--azul-noche); padding: 12px 16px; line-height: 1">{t.codigo}</span><div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 12px; font-weight: 800; letter-spacing: 1.5px; color: var(--azul-sti)">TÉCNICA RECOMENDADA</div><div style="font-size: 22px; font-weight: 800; letter-spacing: -.4px">{t.tecnica}</div></div></div>
+          <AnimacionEND codigo={t.codigo} />
           <p style="font-size: 16px; line-height: 1.6; color: var(--texto)">{t.porque}</p>
           <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
             <div class="detalle__caja"><div class="detalle__rotulo">Alternativa</div><div class="detalle__valor">{t.alternativa}</div></div>

@@ -77,3 +77,21 @@ Luego, en GitHub: **Settings → Pages → Custom domain** = `sti.net.pe` y acti
 Para agregar un servicio o un sector basta con añadir una entrada (con su `id`) en el JSON correspondiente: la página se crea sola. El menú se edita en `src/data/menu.json`.
 
 **Ruta base:** mientras la web se vea en `stefanomalaga3.github.io/sti-web/`, el flujo de publicación usa `BASE_PATH: '/sti-web'`. Al conectar sti.net.pe, cambiar ese valor a `'/'` en `.github/workflows/deploy.yml`.
+
+## Ilustraciones interactivas
+
+| Componente | Dónde aparece |
+|---|---|
+| `sector/SectorInteractivo.astro` | Páginas de cada industria: escena "punto por punto", fallas comunes, "el mismo año, dos formas de vivirlo" y valor. Datos en `src/data/sectores/<id>.json`, dibujos en `src/assets/escenas/<id>.svg` (tomados de los brochures sectoriales). |
+| `ilustraciones/EscaneoEspesores.astro` | Portada (mapa de espesores animado) |
+| `ilustraciones/Ciclo.astro` | Portada y Nosotros |
+| `ilustraciones/AnimacionEND.astro` | Técnicas de ensayo (UT, MT, PT, PAUT, TOFD, RT, ET, dureza) |
+| `ilustraciones/VeredictoFFS.astro` | Servicio de aptitud para el servicio |
+| `ilustraciones/GraficoVida.astro` | Servicio de vida remanente |
+| `ilustraciones/MatrizRiesgo.astro` | Servicio de inspección basada en riesgo |
+| `ilustraciones/RecorridoFalla.astro` | Servicio de análisis de falla |
+| `ilustraciones/HazopNodo.astro` | Servicio de estudios de riesgos |
+| `ilustraciones/AntesDespues.astro` | Mantenimiento (deslizador antes / después) |
+| `ilustraciones/EquipoIlustrado.astro` | Orientación técnica (equipo con el daño marcado) |
+
+Todas respetan la preferencia "reducir movimiento" del sistema y funcionan con el dedo en celular.

@@ -5,11 +5,23 @@ import Nosotros from '../components/Nosotros.astro';
 import Enfoque from '../components/Enfoque.astro';
 import Metodologia from '../components/Metodologia.astro';
 import BandaCTA from '../components/BandaCTA.astro';
+import Ciclo from '../components/ilustraciones/Ciclo.astro';
 import sitio from '../data/sitio.json';
 ---
 <Pagina titulo={`Nosotros | ${sitio.marca} · ${sitio.razonSocial}`} descripcion="Empresa peruana de ingeniería especializada en integridad de activos, estudios especializados, ensayos no destructivos y mantenimiento industrial.">
   <EncabezadoPagina kicker="NOSOTROS" titulo="Ingeniería peruana para la integridad de sus activos." texto="Evaluamos la condición de los equipos industriales con ensayos no destructivos y análisis de ingeniería, y ejecutamos el mantenimiento que la evaluación indica." migas={[{ texto: 'Nosotros' }]} />
   <Nosotros />
+  <section style="background: var(--azul-noche); color: #FFFFFF; position: relative; overflow: hidden">
+    <div class="cuadricula-fondo"></div>
+    <div class="contenedor" style="position: relative; padding-top: 80px; padding-bottom: 80px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+      <div class="rv" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <div class="kicker kicker--claro">CÓMO TRABAJAMOS</div>
+        <h2 class="titulo-seccion">Un solo responsable, del diagnóstico a la solución.</h2>
+        <p style="font-size: 16.5px; line-height: 1.6; color: var(--celeste-claro); max-width: 520px">Inspeccionamos sus equipos, evaluamos su integridad, ejecutamos el mantenimiento que necesitan y verificamos el resultado. El mismo equipo de principio a fin, sin perder información entre contratistas.</p>
+      </div>
+      <div class="rv" style="flex: 1 1 340px; min-width: 0"><Ciclo /></div>
+    </div>
+  </section>
   <Enfoque />
   <Metodologia />
   <BandaCTA />

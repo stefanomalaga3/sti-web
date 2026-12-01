@@ -1,0 +1,141 @@
+---
+// Matriz de riesgo 5×5 interactiva para explicar la inspección basada en riesgo (RBI).
+// Ejemplo ilustrativo: equipos de una planta tipo, antes y después de inspeccionar.
+const consecuencias = ['A', 'B', 'C', 'D', 'E'];
+const probabilidades = [5, 4, 3, 2, 1];
+const nivel = (p: number, c: number) => {
+  const v = p + c; // c: 1..5
+  if (v >= 9) return 'alto';
+  if (v >= 7) return 'medio-alto';
+  if (v >= 5) return 'medio';
+  return 'bajo';
+};
+const nombres: Record<string, string> = { alto: 'Alto', 'medio-alto': 'Medio-alto', medio: 'Medio', bajo: 'Bajo' };
+const intervalos: Record<string, string> = {
+  alto: 'Inspección prioritaria y seguimiento cercano',
+  'medio-alto': 'Inspección en la próxima parada',
+  medio: 'Inspección según plan, con intervalo estándar',
+  bajo: 'Intervalo extendido, hasta el máximo que permite el código',
+};
+// p: probabilidad (1-5), c: consecuencia (1-5 = A-E). "luego": tras inspeccionar, la incertidumbre baja.
+const equipos = [
+  { id: 'rec', nombre: 'Recipiente a presión', p: 4, c: 5, luego: 2, tecnica: 'UT de espesores y PAUT en soldaduras', mecanismo: 'Corrosión interna' },
+  { id: 'tub', nombre: 'Línea de proceso', p: 4, c: 3, luego: 2, tecnica: 'Mapeo de corrosión con UT', mecanismo: 'Corrosión en codos' },
+  { id: 'tan', nombre: 'Tanque de almacenamiento', p: 3, c: 4, luego: 2, tecnica: 'Espesores del fondo y del cuerpo', mecanismo: 'Corrosión del fondo' },
+  { id: 'int', nombre: 'Intercambiador de calor', p: 3, c: 2, luego: 2, tecnica: 'Corrientes inducidas en tubos', mecanismo: 'Picaduras en tubos' },
+  { id: 'ven', nombre: 'Línea de servicios', p: 2, c: 1, luego: 1, tecnica: 'Inspección visual', mecanismo: 'Corrosión externa' },
+];
+---
+<div class="rbi" data-rbi data-fase="antes">
+  <div class="rbi__matriz">
+    <div class="rbi__eje-y">PROBABILIDAD DE FALLA</div>
+    <div class="rbi__rejilla" role="img" aria-label="Matriz de riesgo: probabilidad por consecuencia">
+      {probabilidades.map((p) => (
+        <>
+          <span class="rbi__num">{p}</span>
+          {consecuencias.map((c, j) => <span class:list={['celda', `n-${nivel(p, j + 1)}`]} data-celda={`${p}-${j + 1}`}></span>)}
+        </>
+      ))}
+      <span></span>
+      {consecuencias.map((c) => <span class="rbi__num">{c}</span>)}
+      {equipos.map((e, i) => (
+        <span class="ficha" data-ficha={e.id} data-p={e.p} data-c={e.c} data-luego={e.luego} style={`--p:${e.p};--c:${e.c};--luego:${e.luego};--i:${i}`}>{i + 1}</span>
+      ))}
+    </div>
+    <div class="rbi__eje-x">CONSECUENCIA DE FALLA</div>
+  </div>
+
+  <div class="rbi__lado">
+    <div class="tog" role="group" aria-label="Momento">
+      <button type="button" data-fase-btn="antes" aria-pressed="true">Antes de inspeccionar</button>
+      <button type="button" data-fase-btn="despues" aria-pressed="false">Con plan RBI</button>
+    </div>
+    <ul class="rbi__lista">
+      {equipos.map((e, i) => (
+        <li>
+          <button type="button" data-equipo={e.id} aria-pressed={String(i === 0)}>
+            <b>{i + 1}</b><span>{e.nombre}</span>
+            <em data-nivel-antes={nivel(e.p, e.c)} data-nivel-despues={nivel(e.luego, e.c)}></em>
+          </button>
+        </li>
+      ))}
+    </ul>
+    {equipos.map((e, i) => (
+      <div class="rbi__det" data-det={e.id} hidden={i !== 0}>
+        <div class="rbi__det-fila"><span>Mecanismo de daño</span><b>{e.mecanismo}</b></div>
+        <div class="rbi__det-fila"><span>Riesgo</span><b class="solo-antes">{nombres[nivel(e.p, e.c)]}</b><b class="solo-despues">{nombres[nivel(e.luego, e.c)]}</b></div>
+        <div class="rbi__det-fila"><span>Acción</span><b class="solo-antes">{intervalos[nivel(e.p, e.c)]}</b><b class="solo-despues">{intervalos[nivel(e.luego, e.c)]}</b></div>
+        <div class="rbi__det-fila"><span>Técnica</span><b>{e.tecnica}</b></div>
+      </div>
+    ))}
+    <p class="rbi__nota">Ejemplo ilustrativo. Con datos de inspección, la probabilidad de falla se conoce mejor y el esfuerzo se concentra en los equipos que realmente lo necesitan.</p>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rbi]').forEach((rbi) => {
+    const fases = rbi.querySelectorAll<HTMLButtonElement>('[data-fase-btn]');
+    const equipos = rbi.querySelectorAll<HTMLButtonElement>('[data-equipo]');
+    const fichas = rbi.querySelectorAll<HTMLElement>('[data-ficha]');
+    const elegir = (id: string) => {
+      equipos.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.equipo === id)));
+      fichas.forEach((f) => f.classList.toggle('activa', f.dataset.ficha === id));
+      rbi.querySelectorAll<HTMLElement>('[data-det]').forEach((d) => (d.hidden = d.dataset.det !== id));
+    };
+    fases.forEach((b) => b.addEventListener('click', () => {
+      rbi.dataset.fase = b.dataset.faseBtn;
+      fases.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    }));
+    equipos.forEach((b) => b.addEventListener('click', () => elegir(b.dataset.equipo!)));
+    fichas.forEach((f) => f.addEventListener('click', () => elegir(f.dataset.ficha!)));
+    elegir(equipos[0].dataset.equipo!);
+  });
+</script>
+
+<style>
+  .rbi { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .rbi__matriz { display: grid; grid-template-columns: 22px minmax(0, 1fr); grid-template-rows: auto auto; gap: 8px; }
+  .rbi__eje-y { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11px; font-weight: 800; letter-spacing: 2px; color: var(--texto-suave); text-align: center; }
+  .rbi__eje-x { grid-column: 2; font-size: 11px; font-weight: 800; letter-spacing: 2px; color: var(--texto-suave); text-align: center; }
+  .rbi__rejilla { position: relative; display: grid; grid-template-columns: 22px repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(5, minmax(0, 1fr)) 22px; gap: 4px; aspect-ratio: 1.05; }
+  .rbi__num { display: grid; place-items: center; font-size: 12px; font-weight: 800; color: var(--texto-suave); }
+  .celda { display: block; }
+  .n-bajo { background: #DCE7FA; }
+  .n-medio { background: #9DB8F2; }
+  .n-medio-alto { background: #F3A3A4; }
+  .n-alto { background: #E5383B; }
+  .ficha {
+    --x: calc(22px + 4px + (100% - 22px - 4px * 5) / 5 * (var(--c) - .5) + 4px * (var(--c) - 1));
+    --fila: calc(5 - var(--p));
+    --y: calc((100% - 22px - 4px * 5) / 5 * (var(--fila) + .5) + 4px * var(--fila));
+    position: absolute; left: var(--x); top: var(--y); transform: translate(calc(-50% + (var(--i) - 2) * 6px), -50%);
+    width: 30px; height: 30px; border-radius: 50%; background: #FFFFFF; color: var(--azul-noche); display: grid; place-items: center;
+    font-size: 13px; font-weight: 800; box-shadow: 0 0 0 2px var(--azul-noche), 0 6px 14px rgba(11,37,69,.25); cursor: pointer;
+    transition: top .7s cubic-bezier(.3,.8,.3,1), background .2s, color .2s;
+  }
+  [data-fase="despues"] .ficha { --fila: calc(5 - var(--luego)); }
+  .ficha.activa { background: var(--azul-noche); color: #FFFFFF; z-index: 2; box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5px var(--azul-noche); }
+
+  .rbi__lado { display: flex; flex-direction: column; gap: 16px; }
+  .tog { display: flex; box-shadow: inset 0 0 0 1px var(--gris-borde); }
+  .tog button { flex: 1; border: 0; background: #FFFFFF; color: var(--azul-noche); font-size: 13.5px; font-weight: 800; padding: 12px 10px; min-height: 46px; }
+  .tog button[aria-pressed="true"] { background: var(--azul-noche); color: #FFFFFF; }
+  .rbi__lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .rbi__lista button { width: 100%; display: flex; align-items: center; gap: 12px; border: 0; background: #FFFFFF; padding: 12px 14px; min-height: 50px; text-align: left; font-size: 14.5px; font-weight: 700; color: var(--azul-noche); box-shadow: inset 0 0 0 1px var(--gris-borde); }
+  .rbi__lista button[aria-pressed="true"] { box-shadow: inset 4px 0 0 var(--azul-sti), inset 0 0 0 1px var(--azul-sti); }
+  .rbi__lista b { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; background: var(--azul-noche); color: #FFFFFF; flex: none; }
+  .rbi__lista span { flex: 1; }
+  .rbi__lista em { width: 12px; height: 12px; flex: none; }
+  [data-fase="antes"] em[data-nivel-antes="alto"], [data-fase="despues"] em[data-nivel-despues="alto"] { background: #E5383B; }
+  [data-fase="antes"] em[data-nivel-antes="medio-alto"], [data-fase="despues"] em[data-nivel-despues="medio-alto"] { background: #F3A3A4; }
+  [data-fase="antes"] em[data-nivel-antes="medio"], [data-fase="despues"] em[data-nivel-despues="medio"] { background: #9DB8F2; }
+  [data-fase="antes"] em[data-nivel-antes="bajo"], [data-fase="despues"] em[data-nivel-despues="bajo"] { background: #DCE7FA; }
+  .rbi__det { background: var(--azul-noche); color: #FFFFFF; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; animation: fade .3s ease both; }
+  .rbi__det-fila { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; font-size: 14px; line-height: 1.4; }
+  .rbi__det-fila span { color: #9DB8F2; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding-top: 2px; }
+  [data-fase="antes"] .solo-despues, [data-fase="despues"] .solo-antes { display: none; }
+  .rbi__nota { font-size: 12.5px; line-height: 1.5; color: var(--texto-suave); }
+  @media (max-width: 860px) { .rbi { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .ficha { width: 24px; height: 24px; font-size: 11px; transform: translate(calc(-50% + (var(--i) - 2) * 4px), -50%); } .rbi__det-fila { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+  @media (prefers-reduced-motion: reduce) { .ficha { transition: none; } }
+</style>

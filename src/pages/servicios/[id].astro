@@ -9,6 +9,20 @@ import servicios from '../../data/servicios.json';
 import industrias from '../../data/industrias.json';
 import { mailto, consulta } from '../../lib/correo';
 import { ruta } from '../../lib/ruta';
+import VeredictoFFS from '../../components/ilustraciones/VeredictoFFS.astro';
+import GraficoVida from '../../components/ilustraciones/GraficoVida.astro';
+import MatrizRiesgo from '../../components/ilustraciones/MatrizRiesgo.astro';
+import RecorridoFalla from '../../components/ilustraciones/RecorridoFalla.astro';
+import HazopNodo from '../../components/ilustraciones/HazopNodo.astro';
+import Tecnicas from '../../components/Tecnicas.astro';
+
+const comoFunciona: Record<string, { titulo: string; texto: string }> = {
+  'aptitud-para-el-servicio': { titulo: '¿Puede seguir operando?', texto: 'Elija la severidad de la pérdida de espesor y vea cómo cambia el veredicto.' },
+  'vida-remanente': { titulo: '¿Cuánto le queda y cuándo volver a medir?', texto: 'Mueva la velocidad de corrosión y vea cómo cambian la vida remanente y la próxima inspección.' },
+  'inspeccion-basada-en-riesgo': { titulo: 'Inspeccionar donde está el riesgo', texto: 'Toque un equipo para ver su riesgo y compare la planta antes de inspeccionar y con un plan RBI.' },
+  'analisis-de-falla': { titulo: 'De la pieza rota a la causa raíz', texto: 'Recorra los cuatro pasos de un análisis de falla con un ejemplo real del tipo de casos que atendemos.' },
+  'estudios-de-riesgos': { titulo: 'Qué pasa si…', texto: 'Elija una desviación del proceso y vea cómo se analiza en un estudio HAZOP.' },
+};
 
 export function getStaticPaths() {
   return servicios.map((s) => ({ params: { id: s.id }, props: { s } }));
@@ -55,6 +69,26 @@ const otros = servicios.filter((x) => x.id !== s.id);
       )}
     </div>
   </section>
+
+  {comoFunciona[s.id] && (
+    <section style="background: var(--gris-fondo)">
+      <div class="contenedor" style="padding-top: 80px; padding-bottom: 80px; display: flex; flex-direction: column; gap: 28px">
+        <div class="rv" style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+          <div class="kicker">CÓMO FUNCIONA</div>
+          <h2 class="titulo-seccion">{comoFunciona[s.id].titulo}</h2>
+          <p style="font-size: 16.5px; line-height: 1.6; color: var(--texto-suave)">{comoFunciona[s.id].texto}</p>
+        </div>
+        <div class="rv">
+          {s.id === 'aptitud-para-el-servicio' && <VeredictoFFS />}
+          {s.id === 'vida-remanente' && <GraficoVida />}
+          {s.id === 'inspeccion-basada-en-riesgo' && <MatrizRiesgo />}
+          {s.id === 'analisis-de-falla' && <RecorridoFalla />}
+          {s.id === 'estudios-de-riesgos' && <HazopNodo />}
+        </div>
+      </div>
+    </section>
+  )}
+  {s.id === 'ensayos-no-destructivos' && <Tecnicas />}
 
   <Metodologia />
 

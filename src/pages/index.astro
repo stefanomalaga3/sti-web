@@ -8,7 +8,7 @@ import IndustriasResumen from '../components/IndustriasResumen.astro';
 import Enfoque from '../components/Enfoque.astro';
 import BandaCTA from '../components/BandaCTA.astro';
 import Flecha from '../components/ui/Flecha.astro';
-import mant from '../data/mantenimiento.json';
+import Ciclo from '../components/ilustraciones/Ciclo.astro';
 import { ruta } from '../lib/ruta';
 ---
 <Pagina titulo="STI · Integridad de activos, inspección y END, mantenimiento industrial | Soluciones Técnicas de Ingeniería">
@@ -24,9 +24,7 @@ import { ruta } from '../lib/ruta';
         <p style="font-size: 16px; line-height: 1.6; color: var(--celeste-claro); max-width: 560px">La inspección dice qué tiene el equipo, la ingeniería decide qué hacer y el mantenimiento lo resuelve. Con STI las tres cosas las hace el mismo equipo.</p>
         <a class="cta" href={ruta('/mantenimiento/')} style="align-self: flex-start; background: var(--azul-sti); color: #FFFFFF; text-decoration: none; padding: 16px 22px; font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; gap: 10px; min-height: 52px">Ver mantenimiento<Flecha /></a>
       </div>
-      <ul class="rv" style="flex: 1 1 380px; min-width: 0; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
-        {mant.servicios.map((m) => <li style="padding: 18px 16px; background: rgba(255,255,255,.06); box-shadow: inset 0 3px 0 var(--rojo-sti); font-size: 15px; font-weight: 700; line-height: 1.3">{m.titulo}</li>)}
-      </ul>
+      <div class="rv" style="flex: 1 1 360px; min-width: 0"><Ciclo /></div>
     </div>
   </section>
   <IndustriasResumen />

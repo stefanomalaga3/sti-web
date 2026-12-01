@@ -3,9 +3,23 @@ import Pagina from '../layouts/Pagina.astro';
 import EncabezadoPagina from '../components/EncabezadoPagina.astro';
 import Contacto from '../components/Contacto.astro';
 import Preguntas from '../components/Preguntas.astro';
+import sitio from '../data/sitio.json';
 ---
 <Pagina titulo="Contacto y solicitud de evaluación | STI" descripcion="Solicite una evaluación de integridad, inspección o mantenimiento. Atención de emergencias por falla, fuga o salida de servicio de un equipo.">
   <EncabezadoPagina kicker="CONTACTO" titulo="Solicite una evaluación." texto="Indíquenos el equipo y la condición que requiere evaluar. Le responderemos con el alcance y la metodología adecuados." migas={[{ texto: 'Contacto' }]} />
   <Contacto />
+  <section style="background: var(--gris-fondo)">
+    <div class="contenedor" style="padding-top: 72px; padding-bottom: 72px; display: flex; flex-wrap: wrap; gap: 32px; align-items: stretch">
+      <div class="rv" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+        <div class="kicker">DÓNDE ESTAMOS</div>
+        <h2 class="titulo-seccion">Oficina en Miraflores, Lima</h2>
+        <p style="font-size: 16px; line-height: 1.6; color: var(--texto-suave)">{sitio.direccion}. Atendemos en todo el Perú: el equipo se desplaza a su planta, mina o estación.</p>
+        <a class="cta" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(sitio.direccion + ', Perú')}`} target="_blank" rel="noopener" style="align-self: flex-start; background: var(--azul-noche); color: #FFFFFF; text-decoration: none; padding: 15px 20px; font-size: 14.5px; font-weight: 800; min-height: 50px; display: inline-flex; align-items: center">Cómo llegar</a>
+      </div>
+      <div class="rv mapa-embed" style="flex: 2 1 460px; min-width: 0; min-height: 320px; box-shadow: inset 0 0 0 1px var(--gris-borde)">
+        <iframe title={`Mapa: ${sitio.direccion}`} src={`https://www.google.com/maps?q=${encodeURIComponent(sitio.direccion + ', Perú')}&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="border: 0; width: 100%; height: 100%; min-height: 320px; display: block"></iframe>
+      </div>
+    </div>
+  </section>
   <Preguntas />
 </Pagina>

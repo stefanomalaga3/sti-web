@@ -1,0 +1,102 @@
+---
+// Vida remanente: espesor en el tiempo, proyección hasta el mínimo y próxima inspección.
+// El visitante mueve la velocidad de corrosión y ve cómo cambian las fechas.
+// Criterio API 510 / 570: intervalo = mitad de la vida remanente, máximo 10 años.
+import { ruta } from '../../lib/ruta';
+const actual = 10.9, minimo = 8.0, anios = 6, crInicial = 0.3;
+// Escala del gráfico: x de -6 a 20 años; y de 6 a 14 mm.
+const W = 560, H = 280, izq = 48, der = 16, arr = 18, aba = 36;
+const x = (t: number) => izq + ((t + anios) / (20 + anios)) * (W - izq - der);
+const y = (e: number) => arr + ((14 - e) / 8) * (H - arr - aba);
+const marcasX = [-6, 0, 5, 10, 15, 20];
+const marcasY = [6, 8, 10, 12, 14];
+---
+<div class="vida" data-vida data-actual={actual} data-minimo={minimo} data-anios={anios}>
+  <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+    <rect width={W} height={H} fill="#FFFFFF" />
+    {marcasY.map((e) => <g><line x1={izq} x2={W - der} y1={y(e)} y2={y(e)} stroke="#E3E9F2" /><text x={izq - 8} y={y(e) + 4} text-anchor="end" class="eje">{e}</text></g>)}
+    {marcasX.map((t) => <text x={x(t)} y={H - 14} text-anchor="middle" class="eje">{t === 0 ? 'Hoy' : t > 0 ? `+${t}` : t}</text>)}
+    <text x={izq} y="12" class="eje">mm</text>
+    <rect x={izq} y={y(minimo)} width={W - izq - der} height={y(6) - y(minimo)} fill="#E5383B" opacity=".08" />
+    <line x1={izq} x2={W - der} y1={y(minimo)} y2={y(minimo)} stroke="#E5383B" stroke-width="2" stroke-dasharray="6 5" />
+    <text x={W - der} y={y(minimo) - 6} text-anchor="end" class="eje eje--rojo">Espesor mínimo {minimo.toFixed(1)} mm</text>
+    <line x1={x(0)} x2={x(0)} y1={arr} y2={H - aba} stroke="#C9D4E3" />
+    <line data-g="historia" x1={x(-anios)} y1={y(actual + crInicial * anios)} x2={x(0)} y2={y(actual)} stroke="#0B2545" stroke-width="3" />
+    <line data-g="proyeccion" x1={x(0)} y1={y(actual)} x2={x(9.67)} y2={y(minimo)} stroke="#1B5EDB" stroke-width="3" stroke-dasharray="7 6" />
+    <circle data-g="medicion1" cx={x(-anios)} cy={y(actual + crInicial * anios)} r="6" fill="#0B2545" />
+    <circle cx={x(0)} cy={y(actual)} r="6" fill="#0B2545" />
+    <g data-g="prox" transform={`translate(${x(4.83)} 0)`}><line x1="0" x2="0" y1={arr} y2={H - aba} stroke="#1B5EDB" stroke-width="2" /><rect x="-58" y={arr} width="116" height="20" fill="#1B5EDB" /><text x="0" y={arr + 14} text-anchor="middle" class="eje eje--blanco">Próxima inspección</text></g>
+    <circle data-g="fin" cx={x(9.67)} cy={y(minimo)} r="7" fill="#E5383B" />
+  </svg>
+  <div class="vida__panel">
+    <label class="vida__control">
+      <span>Velocidad de corrosión</span>
+      <b data-salida-vida="cr">0,30 mm/año</b>
+      <input type="range" min="0.1" max="0.8" step="0.05" value={crInicial} aria-label="Velocidad de corrosión en milímetros por año" />
+    </label>
+    <div class="vida__cifras">
+      <div><span>Vida remanente</span><b data-salida-vida="vida">9,7 años</b></div>
+      <div><span>Próxima inspección</span><b data-salida-vida="prox">en 4,8 años</b></div>
+    </div>
+    <p class="vida__nota">Espesor actual {actual.toFixed(1).replace('.', ',')} mm, mínimo requerido {minimo.toFixed(1).replace('.', ',')} mm. Intervalo de inspección: la mitad de la vida remanente, con un máximo de 10 años (API 510 / 570).</p>
+    <a href={ruta('/#calculadora')} class="vida__enlace">Calcule con sus propios datos →</a>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-vida]').forEach((raiz) => {
+    const actual = Number(raiz.dataset.actual), minimo = Number(raiz.dataset.minimo), anios = Number(raiz.dataset.anios);
+    const svg = raiz.querySelector('svg')!;
+    const [W, H] = svg.getAttribute('viewBox')!.split(' ').slice(2).map(Number);
+    const izq = 48, der = 16, arr = 18, aba = 36;
+    const x = (t: number) => izq + ((t + anios) / (20 + anios)) * (W - izq - der);
+    const y = (e: number) => arr + ((14 - e) / 8) * (H - arr - aba);
+    const g = (k: string) => svg.querySelector<SVGElement>(`[data-g="${k}"]`)!;
+    const salida = (k: string) => raiz.querySelector<HTMLElement>(`[data-salida-vida="${k}"]`)!;
+    const coma = (n: number, d = 1) => n.toFixed(d).replace('.', ',');
+    const rango = raiz.querySelector<HTMLInputElement>('input[type=range]')!;
+    const pintar = () => {
+      const cr = Number(rango.value);
+      const vida = (actual - minimo) / cr;
+      const prox = Math.min(vida / 2, 10);
+      const inicio = Math.min(actual + cr * anios, 14);
+      g('historia').setAttribute('y1', String(y(inicio)));
+      g('medicion1').setAttribute('cy', String(y(inicio)));
+      const fin = Math.min(vida, 20);
+      const eFin = actual - cr * fin;
+      g('proyeccion').setAttribute('x2', String(x(fin)));
+      g('proyeccion').setAttribute('y2', String(y(eFin)));
+      g('fin').setAttribute('cx', String(x(fin)));
+      g('fin').setAttribute('cy', String(y(eFin)));
+      g('fin').style.opacity = vida <= 20 ? '1' : '0';
+      g('prox').setAttribute('transform', `translate(${x(prox)} 0)`);
+      salida('cr').textContent = `${coma(cr, 2)} mm/año`;
+      salida('vida').textContent = vida > 20 ? 'más de 20 años' : `${coma(vida)} años`;
+      salida('prox').textContent = `en ${coma(prox)} años`;
+    };
+    rango.addEventListener('input', pintar);
+    pintar();
+  });
+</script>
+
+<style>
+  .vida { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 22px; align-items: stretch; }
+  .vida svg { display: block; width: 100%; height: auto; box-shadow: inset 0 0 0 1px var(--gris-borde); }
+  .eje { font: 700 11px Montserrat, sans-serif; fill: #44546F; }
+  .eje--rojo { fill: #E5383B; }
+  .eje--blanco { fill: #FFFFFF; font-size: 10px; }
+  [data-g] { transition: all .25s ease; }
+  .vida__panel { background: var(--azul-noche); color: #FFFFFF; padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+  .vida__control { display: flex; flex-direction: column; gap: 6px; }
+  .vida__control span, .vida__cifras span { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #9DB8F2; }
+  .vida__control b { font-size: 22px; }
+  .vida__control input { width: 100%; accent-color: #1B5EDB; height: 32px; }
+  .vida__cifras { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .vida__cifras div { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.2); }
+  .vida__cifras b { font-size: 20px; color: #8DB1F7; }
+  .vida__nota { font-size: 12.5px; line-height: 1.5; color: #C9D6EC; }
+  .vida__enlace { color: #FFFFFF; font-weight: 800; font-size: 14px; text-decoration: none; margin-top: auto; min-height: 44px; display: inline-flex; align-items: center; }
+  @media (max-width: 860px) { .vida { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .eje { font-size: 17px; } .eje--blanco { font-size: 13px; } }
+  @media (prefers-reduced-motion: reduce) { [data-g] { transition: none; } }
+</style>

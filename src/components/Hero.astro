@@ -4,6 +4,7 @@ import Cabecera from './Cabecera.astro';
 import Calculadora from './Calculadora.astro';
 import Flecha from './ui/Flecha.astro';
 import { ruta } from '../lib/ruta';
+import EscaneoEspesores from './ilustraciones/EscaneoEspesores.astro';
 const garantias = ['Ensayos con el equipo en operación', 'Informes con trazabilidad normativa', 'Evaluación de ingeniería de integridad'];
 ---
 <section id="inicio" style="background: var(--azul-noche); color: #FFFFFF; position: relative; overflow-x: clip">
@@ -24,6 +25,7 @@ const garantias = ['Ensayos con el equipo en operación', 'Informes con trazabil
           <span style="display: inline-flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B5EDB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>{g}</span>
         ))}
       </div>
+      <EscaneoEspesores />
     </div>
     <Calculadora />
   </div>

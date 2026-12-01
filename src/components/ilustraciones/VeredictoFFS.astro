@@ -1,0 +1,92 @@
+---
+// Aptitud para el servicio (API 579): la pared con una zona adelgazada
+// y el veredicto según la severidad. Ejemplo ilustrativo.
+const casos = [
+  { id: 'leve', boton: 'Pérdida leve', nivel: 1, veredicto: 'Apto para continuar en servicio', detalle: 'El espesor medido supera el mínimo requerido. Se define la próxima inspección según la vida remanente.', clase: 'ok' },
+  { id: 'moderada', boton: 'Pérdida moderada', nivel: 2, veredicto: 'Apto con presión reducida o con seguimiento', detalle: 'La zona adelgazada baja del mínimo de forma local. El cálculo de nivel 2 determina la presión máxima admisible y el intervalo de seguimiento.', clase: 'plan' },
+  { id: 'severa', boton: 'Pérdida severa', nivel: 2, veredicto: 'Reparar o reemplazar', detalle: 'La pérdida de espesor no cumple el criterio de aceptación. Se recomienda la reparación y se define cómo operar mientras tanto.', clase: 'alto' },
+];
+const niveles = ['Nivel 1 · criterio conservador', 'Nivel 2 · cálculo detallado', 'Nivel 3 · análisis avanzado'];
+// Perfil de la zona adelgazada para cada caso (pared de 60 px; mínimo a 34 px del borde exterior).
+const fosas: Record<string, string> = {
+  leve: 'M60 150 H180 Q215 150 230 158 Q260 166 290 158 Q305 150 340 150 H380',
+  moderada: 'M60 150 H170 Q200 150 222 170 Q260 192 298 170 Q320 150 350 150 H380',
+  severa: 'M60 150 H160 Q190 150 214 182 Q260 214 306 182 Q330 150 360 150 H380',
+};
+const profundidad: Record<string, number> = { leve: 166, moderada: 192, severa: 214 };
+---
+<div class="ffs" data-ffs data-caso="moderada">
+  <div class="ffs__botones" role="group" aria-label="Severidad de la pérdida de espesor">
+    {casos.map((c) => <button type="button" data-caso-btn={c.id} aria-pressed={String(c.id === 'moderada')}>{c.boton}</button>)}
+  </div>
+  <div class="ffs__cuerpo">
+    <svg viewBox="0 0 440 260" aria-hidden="true">
+      <rect width="440" height="260" fill="#F6F8FB" />
+      <text x="60" y="128" class="ffs__txt">CARA EXTERIOR</text>
+      <text x="60" y="248" class="ffs__txt">CARA INTERIOR · PRODUCTO</text>
+      <rect x="60" y="150" width="320" height="80" fill="#C9D4E3" />
+      {casos.map((c) => <path class="ffs__fosa" data-fosa={c.id} d={`${fosas[c.id]} V140 H60 Z`} fill="#F6F8FB" />)}
+      {casos.map((c) => <path class="ffs__fosa ffs__borde" data-fosa={c.id} d={fosas[c.id]} fill="none" stroke="#B5652A" stroke-width="3" />)}
+      <line x1="60" y1="150" x2="380" y2="150" stroke="#0B2545" stroke-width="1" stroke-dasharray="2 4" />
+      <line x1="40" y1="186" x2="400" y2="186" stroke="#E5383B" stroke-width="2" stroke-dasharray="6 5" />
+      <text x="66" y="180" class="ffs__txt ffs__txt--rojo">ESPESOR MÍNIMO</text>
+      <line x1="60" y1="230" x2="380" y2="230" stroke="#0B2545" stroke-width="2" />
+      {casos.map((c) => (
+        <g class="ffs__fosa" data-fosa={c.id}>
+          <line x1="260" y1={profundidad[c.id]} x2="260" y2="230" stroke="#1B5EDB" stroke-width="2.5" />
+          <path d={`M254 ${profundidad[c.id]} h12 M254 230 h12`} stroke="#1B5EDB" stroke-width="2.5" />
+          <text x="270" y={(profundidad[c.id] + 230) / 2 + 4} class="ffs__txt ffs__txt--azul">ESPESOR MEDIDO</text>
+        </g>
+      ))}
+    </svg>
+    <div class="ffs__res">
+      {casos.map((c) => (
+        <div class:list={['ffs__veredicto', `v-${c.clase}`]} data-res={c.id} hidden={c.id !== 'moderada'}>
+          <span class="ffs__rotulo">VEREDICTO</span>
+          <b>{c.veredicto}</b>
+          <p>{c.detalle}</p>
+          <ol class="ffs__niveles">{niveles.map((n, i) => <li class:list={{ usado: i + 1 === c.nivel }}>{n}</li>)}</ol>
+        </div>
+      ))}
+      <p class="ffs__nota">Ejemplo ilustrativo de una evaluación API 579-1 / ASME FFS-1 por pérdida de metal localizada.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ffs]').forEach((ffs) => {
+    const botones = ffs.querySelectorAll<HTMLButtonElement>('[data-caso-btn]');
+    botones.forEach((b) => b.addEventListener('click', () => {
+      const caso = b.dataset.casoBtn!;
+      ffs.dataset.caso = caso;
+      botones.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      ffs.querySelectorAll<HTMLElement>('[data-res]').forEach((r) => (r.hidden = r.dataset.res !== caso));
+    }));
+  });
+</script>
+
+<style>
+  .ffs { display: flex; flex-direction: column; gap: 16px; }
+  .ffs__botones { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ffs__botones button { border: 0; padding: 12px 16px; min-height: 46px; font-size: 14px; font-weight: 800; background: #FFFFFF; color: var(--azul-noche); box-shadow: inset 0 0 0 1px var(--gris-borde); }
+  .ffs__botones button[aria-pressed="true"] { background: var(--azul-noche); color: #FFFFFF; }
+  .ffs__cuerpo { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+  .ffs svg { display: block; width: 100%; height: auto; box-shadow: inset 0 0 0 1px var(--gris-borde); }
+  .ffs__txt { font: 800 10px Montserrat, sans-serif; letter-spacing: 1.5px; fill: #44546F; }
+  .ffs__txt--rojo { fill: #E5383B; }
+  .ffs__txt--azul { fill: #1B5EDB; }
+  .ffs__fosa { opacity: 0; transition: opacity .35s; }
+  [data-caso="leve"] [data-fosa="leve"], [data-caso="moderada"] [data-fosa="moderada"], [data-caso="severa"] [data-fosa="severa"] { opacity: 1; }
+  .ffs__veredicto { background: var(--azul-noche); color: #FFFFFF; padding: 22px; display: flex; flex-direction: column; gap: 10px; animation: fade .3s ease both; box-shadow: inset 0 4px 0 var(--c); }
+  .v-ok { --c: #6E9BF5; } .v-plan { --c: #F3A3A4; } .v-alto { --c: #E5383B; }
+  .ffs__rotulo { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: #9DB8F2; }
+  .ffs__veredicto b { font-size: 20px; line-height: 1.2; color: var(--c); }
+  .ffs__veredicto p { font-size: 14px; line-height: 1.55; color: #DCE5F3; }
+  .ffs__niveles { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .ffs__niveles li { font-size: 12.5px; font-weight: 700; padding: 6px 10px; color: #9DB8F2; background: rgba(255,255,255,.05); }
+  .ffs__niveles li.usado { color: #FFFFFF; background: rgba(27,94,219,.45); }
+  .ffs__res { display: flex; flex-direction: column; gap: 10px; }
+  .ffs__nota { font-size: 12.5px; color: var(--texto-suave); line-height: 1.5; }
+  @media (max-width: 860px) { .ffs__cuerpo { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .ffs__txt { font-size: 14px; letter-spacing: .5px; } }
+</style>

@@ -1,0 +1,119 @@
+---
+// Análisis de falla en 4 pasos, con un ejemplo: eje que falló por fatiga.
+const pasos = [
+  { n: '01', titulo: 'Evidencia', texto: 'Registramos la pieza, las condiciones de operación y el historial antes de que se pierda información.' },
+  { n: '02', titulo: 'Análisis', texto: 'Estudiamos la superficie de fractura y el material: dónde empezó la falla y cómo avanzó.' },
+  { n: '03', titulo: 'Causa raíz', texto: 'Separamos el mecanismo de daño de la causa que lo originó: diseño, operación o mantenimiento.' },
+  { n: '04', titulo: 'Acción', texto: 'Recomendaciones concretas para que la falla no se repita, con su seguimiento.' },
+];
+---
+<div class="falla" data-falla data-paso="0">
+  <ol class="falla__pasos" role="tablist" aria-label="Pasos del análisis de falla">
+    {pasos.map((p, i) => (
+      <li><button type="button" role="tab" data-ir={i} aria-selected={String(i === 0)}><b>{p.n}</b>{p.titulo}</button></li>
+    ))}
+  </ol>
+  <div class="falla__cuerpo">
+    <svg viewBox="0 0 440 240" aria-hidden="true">
+      <rect width="440" height="240" fill="#F6F8FB" />
+      <!-- 1. Evidencia: eje partido -->
+      <g data-vista="0">
+        <rect x="40" y="96" width="150" height="48" fill="#C9D4E3" />
+        <path d="M190 96 L200 108 L194 120 L204 132 L196 144 H190 Z" fill="#C9D4E3" />
+        <rect x="250" y="96" width="150" height="48" fill="#C9D4E3" />
+        <path d="M250 96 L240 108 L246 120 L236 132 L244 144 H250 Z" fill="#C9D4E3" />
+        <rect x="112" y="96" width="22" height="10" fill="#9FB0C7" />
+        <text x="40" y="80" class="f-txt">EJE DE TRANSMISIÓN · FRACTURADO</text>
+        <text x="40" y="176" class="f-txt f-txt--suave">Registro fotográfico · condiciones de operación · historial</text>
+      </g>
+      <!-- 2. Análisis: superficie de fractura con marcas de playa -->
+      <g data-vista="1">
+        <defs><clipPath id="falla-seccion"><circle cx="160" cy="124" r="78" /></clipPath></defs>
+        <circle cx="160" cy="124" r="78" fill="#C9D4E3" />
+        <g clip-path="url(#falla-seccion)">
+          {[24, 44, 64, 84].map((r) => <circle cx="88" cy="124" r={r} fill="none" stroke="#7E8EA6" stroke-width="2" />)}
+          <path d="M200 40 Q222 124 200 210 H260 V40 Z" fill="#9FB0C7" />
+          {[0, 1, 2, 3, 4, 5].map((i) => <line x1={206 + i * 4} y1={56 + i * 3} x2={214 + i * 5} y2={196 - i * 3} stroke="#7E8EA6" stroke-width="1" />)}
+        </g>
+        <circle cx="160" cy="124" r="78" fill="none" stroke="#0B2545" stroke-width="2" />
+        <circle cx="88" cy="124" r="6" fill="#E5383B" class="origen" />
+        <line x1="88" y1="124" x2="290" y2="70" stroke="#E5383B" stroke-width="1.5" />
+        <text x="296" y="74" class="f-txt f-txt--rojo">Origen</text>
+        <line x1="150" y1="88" x2="290" y2="120" stroke="#44546F" stroke-width="1.5" />
+        <text x="296" y="124" class="f-txt">Marcas de playa</text>
+        <line x1="214" y1="150" x2="290" y2="170" stroke="#44546F" stroke-width="1.5" />
+        <text x="296" y="174" class="f-txt">Rotura final</text>
+      </g>
+      <!-- 3. Causa raíz -->
+      <g data-vista="2">
+        <line x1="40" y1="124" x2="330" y2="124" stroke="#0B2545" stroke-width="3" />
+        <rect x="330" y="98" width="96" height="52" fill="#0B2545" />
+        <text x="378" y="120" text-anchor="middle" class="f-txt f-txt--blanco">FATIGA</text>
+        <text x="378" y="136" text-anchor="middle" class="f-txt f-txt--blanco">DEL EJE</text>
+        <line x1="90" y1="54" x2="140" y2="124" stroke="#9FB0C7" stroke-width="2" /><text x="40" y="46" class="f-txt">Operación</text>
+        <line x1="230" y1="54" x2="280" y2="124" stroke="#E5383B" stroke-width="3" class="causa" /><text x="170" y="46" class="f-txt f-txt--rojo">Diseño: chavetero sin radio</text>
+        <line x1="90" y1="194" x2="140" y2="124" stroke="#9FB0C7" stroke-width="2" /><text x="40" y="212" class="f-txt">Mantenimiento</text>
+        <line x1="230" y1="194" x2="280" y2="124" stroke="#9FB0C7" stroke-width="2" /><text x="170" y="212" class="f-txt">Material</text>
+      </g>
+      <!-- 4. Acción -->
+      <g data-vista="3">
+        {['Rediseñar el chavetero con radio de acuerdo', 'Partículas magnéticas en cada parada', 'Verificar el alineamiento del acople'].map((t, i) => (
+          <g transform={`translate(52 ${62 + i * 46})`} class="accion" style={`animation-delay:${i * 0.25}s`}>
+            <rect width="30" height="30" fill="#1B5EDB" />
+            <path d="M8 15 L13 20 L23 9" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+            <text x="44" y="20" class="f-txt f-txt--grande">{t}</text>
+          </g>
+        ))}
+      </g>
+    </svg>
+    <div class="falla__texto">
+      {pasos.map((p, i) => (
+        <div data-texto-paso={i} hidden={i !== 0}><span>{p.n} · {p.titulo.toUpperCase()}</span><p>{p.texto}</p></div>
+      ))}
+      <button type="button" class="falla__sig" data-siguiente>Siguiente paso →</button>
+      <p class="falla__nota">Ejemplo ilustrativo: eje con falla por fatiga.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-falla]').forEach((raiz) => {
+    const tabs = raiz.querySelectorAll<HTMLButtonElement>('[data-ir]');
+    const ir = (i: number) => {
+      raiz.dataset.paso = String(i);
+      tabs.forEach((t, j) => t.setAttribute('aria-selected', String(i === j)));
+      raiz.querySelectorAll<HTMLElement>('[data-texto-paso]').forEach((t) => (t.hidden = Number(t.dataset.textoPaso) !== i));
+    };
+    tabs.forEach((t, i) => t.addEventListener('click', () => ir(i)));
+    raiz.querySelector('[data-siguiente]')!.addEventListener('click', () => ir((Number(raiz.dataset.paso) + 1) % tabs.length));
+  });
+</script>
+
+<style>
+  .falla { display: flex; flex-direction: column; gap: 16px; }
+  .falla__pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .falla__pasos button { width: 100%; border: 0; padding: 14px 12px; min-height: 52px; text-align: left; font-size: 14px; font-weight: 800; background: #FFFFFF; color: var(--azul-noche); box-shadow: inset 0 3px 0 var(--gris-borde); display: flex; gap: 8px; align-items: center; }
+  .falla__pasos b { color: var(--rojo-sti); font-size: 12px; }
+  .falla__pasos button[aria-selected="true"] { box-shadow: inset 0 3px 0 var(--rojo-sti); background: var(--azul-noche); color: #FFFFFF; }
+  .falla__cuerpo { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; }
+  .falla svg { display: block; width: 100%; height: auto; box-shadow: inset 0 0 0 1px var(--gris-borde); }
+  .f-txt { font: 800 10.5px Montserrat, sans-serif; letter-spacing: 1px; fill: #0B2545; }
+  .f-txt--suave { fill: #44546F; font-weight: 600; letter-spacing: 0; }
+  .f-txt--rojo { fill: #E5383B; }
+  .f-txt--blanco { fill: #FFFFFF; }
+  .f-txt--grande { font-size: 13px; letter-spacing: 0; }
+  [data-vista] { display: none; }
+  [data-paso="0"] [data-vista="0"], [data-paso="1"] [data-vista="1"], [data-paso="2"] [data-vista="2"], [data-paso="3"] [data-vista="3"] { display: inline; animation: fade .35s ease both; }
+  .origen { animation: latido-f 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes latido-f { 50% { transform: scale(1.6) } }
+  .causa { animation: parpadeo 1.6s ease-in-out infinite; }
+  @keyframes parpadeo { 50% { opacity: .35 } }
+  .accion { animation: fade .4s ease both; }
+  .falla__texto { background: var(--azul-noche); color: #FFFFFF; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+  .falla__texto span { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: #9DB8F2; }
+  .falla__texto p { font-size: 15px; line-height: 1.6; margin-top: 8px; }
+  .falla__sig { align-self: flex-start; border: 0; background: var(--azul-sti); color: #FFFFFF; font-weight: 800; font-size: 14px; padding: 12px 16px; min-height: 46px; margin-top: auto; }
+  .falla__nota { font-size: 12px !important; color: #9DB8F2; margin: 0 !important; }
+  @media (max-width: 860px) { .falla__cuerpo { grid-template-columns: minmax(0, 1fr); } .falla__pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (prefers-reduced-motion: reduce) { .origen, .causa { animation: none; } }
+</style>

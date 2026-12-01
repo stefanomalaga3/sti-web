@@ -1,0 +1,89 @@
+---
+// Estudio HAZOP sobre un nodo de proceso: el visitante elige una desviación
+// y ve qué equipos involucra, sus causas, consecuencias, salvaguardas y recomendación.
+const desviaciones = [
+  { id: 'presion', palabra: 'Más presión', equipos: ['valvula', 'linea', 'recipiente', 'psv'], causa: 'Válvula de salida cerrada con la bomba en marcha.', consecuencia: 'Sobrepresión en la línea y en el recipiente.', salvaguarda: 'Válvula de alivio (PSV) y alarma de alta presión.', recomendacion: 'Verificar el ajuste y la prueba periódica de la PSV.' },
+  { id: 'flujo', palabra: 'Sin flujo', equipos: ['tanque', 'bomba', 'linea'], causa: 'Falla de la bomba o filtro de succión obstruido.', consecuencia: 'Parada del proceso; la bomba puede trabajar en vacío.', salvaguarda: 'Indicador de flujo en la descarga.', recomendacion: 'Agregar alarma de bajo flujo con parada de la bomba.' },
+  { id: 'temperatura', palabra: 'Más temperatura', equipos: ['linea', 'recipiente'], causa: 'Falla del enfriamiento aguas arriba.', consecuencia: 'Pérdida de resistencia del material y fugas en juntas.', salvaguarda: 'Indicador de temperatura en el recipiente.', recomendacion: 'Alarma de alta temperatura y revisión del material de las juntas.' },
+  { id: 'inverso', palabra: 'Flujo inverso', equipos: ['retencion', 'bomba', 'tanque'], causa: 'Parada de la bomba con el recipiente presurizado.', consecuencia: 'Retorno de producto al tanque y daño en la bomba.', salvaguarda: 'Válvula de retención en la descarga.', recomendacion: 'Incluir la válvula de retención en el plan de inspección.' },
+];
+---
+<div class="hz" data-hazop data-dev="presion">
+  <div class="hz__botones" role="group" aria-label="Desviaciones del nodo">
+    {desviaciones.map((d, i) => <button type="button" data-dev-btn={d.id} aria-pressed={String(i === 0)}>{d.palabra}</button>)}
+  </div>
+  <div class="hz__cuerpo">
+    <svg viewBox="0 0 460 220" aria-hidden="true">
+      <rect width="460" height="220" fill="#F6F8FB" />
+      <text x="16" y="24" class="hz-txt">NODO 1 · TRANSFERENCIA AL RECIPIENTE</text>
+      <path class="eq" data-eq="linea" d="M98 150 H150 M196 150 H250 M282 150 H330 V128" fill="none" stroke-width="8" />
+      <g class="eq" data-eq="tanque"><rect x="26" y="78" width="72" height="100" /><text x="62" y="196" text-anchor="middle" class="hz-txt">Tanque</text></g>
+      <g class="eq" data-eq="bomba"><circle cx="172" cy="150" r="22" /><path d="M162 140 L186 150 L162 160 Z" class="hz-blanco" /><text x="172" y="196" text-anchor="middle" class="hz-txt">Bomba</text></g>
+      <g class="eq" data-eq="retencion"><rect x="200" y="140" width="22" height="20" /><text x="211" y="128" text-anchor="middle" class="hz-txt hz-txt--chico">Retención</text></g>
+      <g class="eq" data-eq="valvula"><path d="M250 138 L282 162 V138 L250 162 Z" /><text x="266" y="196" text-anchor="middle" class="hz-txt">Válvula</text></g>
+      <g class="eq" data-eq="recipiente"><rect x="300" y="48" width="60" height="80" rx="28" /><text x="330" y="40" text-anchor="middle" class="hz-txt">Recipiente</text></g>
+      <g class="eq" data-eq="psv"><path d="M360 70 H396 V54" fill="none" stroke-width="5" /><rect x="386" y="36" width="20" height="18" /><text x="420" y="50" class="hz-txt hz-txt--chico">PSV</text></g>
+      <circle class="hz-flujo" r="4" fill="#1B5EDB"><animateMotion dur="3s" repeatCount="indefinite" path="M98 150 H330 V128" /></circle>
+    </svg>
+    <div class="hz__tabla">
+      {desviaciones.map((d, i) => (
+        <dl data-dev-det={d.id} hidden={i !== 0}>
+          <div><dt>Causa</dt><dd>{d.causa}</dd></div>
+          <div class="c"><dt>Consecuencia</dt><dd>{d.consecuencia}</dd></div>
+          <div><dt>Salvaguarda</dt><dd>{d.salvaguarda}</dd></div>
+          <div class="r"><dt>Recomendación</dt><dd>{d.recomendacion}</dd></div>
+        </dl>
+      ))}
+      <p class="hz__nota">Ejemplo ilustrativo de una hoja de trabajo HAZOP.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-hazop]').forEach((hz) => {
+    const mapa: Record<string, string[]> = {
+      presion: ['valvula', 'linea', 'recipiente', 'psv'], flujo: ['tanque', 'bomba', 'linea'],
+      temperatura: ['linea', 'recipiente'], inverso: ['retencion', 'bomba', 'tanque'],
+    };
+    const botones = hz.querySelectorAll<HTMLButtonElement>('[data-dev-btn]');
+    const aplicar = (id: string) => {
+      hz.dataset.dev = id;
+      botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.devBtn === id)));
+      hz.querySelectorAll<SVGElement>('[data-eq]').forEach((e) => e.classList.toggle('on', mapa[id].includes(e.dataset.eq!)));
+      hz.querySelectorAll<HTMLElement>('[data-dev-det]').forEach((d) => (d.hidden = d.dataset.devDet !== id));
+    };
+    botones.forEach((b) => b.addEventListener('click', () => aplicar(b.dataset.devBtn!)));
+    aplicar('presion');
+  });
+</script>
+
+<style>
+  .hz { display: flex; flex-direction: column; gap: 16px; }
+  .hz__botones { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hz__botones button { border: 0; padding: 12px 16px; min-height: 46px; font-size: 14px; font-weight: 800; background: #FFFFFF; color: var(--azul-noche); box-shadow: inset 0 0 0 1px var(--gris-borde); }
+  .hz__botones button[aria-pressed="true"] { background: var(--rojo-sti); color: #FFFFFF; box-shadow: none; }
+  .hz__cuerpo { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; }
+  .hz svg { display: block; width: 100%; height: auto; box-shadow: inset 0 0 0 1px var(--gris-borde); }
+  .hz-txt { font: 800 10px Montserrat, sans-serif; letter-spacing: 1px; fill: #0B2545; stroke: none !important; }
+  .hz-txt--chico { font-size: 9px; letter-spacing: .5px; }
+  .eq rect, .eq circle, .eq path:not(.hz-blanco) { fill: #C9D4E3; stroke: #0B2545; stroke-width: 2; transition: fill .3s, stroke .3s; }
+  path.eq { fill: none !important; stroke: #9FB0C7; }
+  .eq [fill="none"] { fill: none !important; }
+  .hz-blanco { fill: #FFFFFF; }
+  .eq.on rect, .eq.on circle, .eq.on path:not(.hz-blanco) { fill: #F9D3D4; stroke: #E5383B; }
+  path.eq.on { stroke: #E5383B !important; fill: none !important; }
+  .eq.on { animation: alerta 1.4s ease-in-out infinite; }
+  @keyframes alerta { 50% { opacity: .65 } }
+  .hz__tabla dl { margin: 0; display: flex; flex-direction: column; gap: 6px; animation: fade .3s ease both; }
+  .hz__tabla dl > div { padding: 12px 14px; background: #FFFFFF; box-shadow: inset 3px 0 0 var(--gris-borde); }
+  .hz__tabla dl > div.c { box-shadow: inset 3px 0 0 var(--rojo-sti); }
+  .hz__tabla dl > div.r { background: var(--azul-noche); color: #FFFFFF; box-shadow: none; }
+  .hz__tabla dt { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--texto-suave); }
+  .hz__tabla .r dt { color: #9DB8F2; }
+  .hz__tabla dd { margin: 4px 0 0; font-size: 14px; line-height: 1.5; }
+  .hz__nota { font-size: 12.5px; color: var(--texto-suave); margin-top: 8px; }
+  [data-dev="flujo"] .hz-flujo, [data-dev="inverso"] .hz-flujo { display: none; }
+  @media (max-width: 860px) { .hz__cuerpo { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .hz-txt { font-size: 13px; letter-spacing: 0; } .hz-txt--chico { font-size: 12px; } }
+  @media (prefers-reduced-motion: reduce) { .eq.on { animation: none; } .hz-flujo { display: none; } }
+</style>

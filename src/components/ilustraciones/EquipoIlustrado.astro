@@ -1,0 +1,94 @@
+---
+// Dibujo del equipo elegido en la orientación técnica, con el daño marcado
+// donde suele aparecer. La orientación cambia data-equipo y data-condicion.
+interface Props { equipo: string; condicion: string }
+const { equipo, condicion } = Astro.props;
+// Punto típico del daño en cada equipo (coordenadas del dibujo 360×200).
+const puntos: Record<string, [number, number]> = {
+  tanque: [92, 166], recipiente: [178, 132], tuberia: [228, 108], soldadura: [180, 96], izaje: [138, 70], caldero: [150, 126],
+};
+const textos: Record<string, string> = {
+  corrosion: 'Pérdida de espesor', fisuras: 'Fisura', falla: 'Falla', norma: 'Inspección según código', parada: 'Inspección en parada',
+};
+---
+<figure class="eq" data-ilustracion data-equipo={equipo} data-condicion={condicion}>
+  <svg viewBox="0 0 360 200" aria-hidden="true">
+    <rect width="360" height="200" fill="#12305C" />
+    <line x1="0" y1="182" x2="360" y2="182" stroke="#2D4470" stroke-width="2" />
+
+    <g class="eq__dib" data-dib="tanque">
+      <rect x="70" y="60" width="220" height="122" fill="#C9D4E3" />
+      <path d="M64 60 L180 34 L296 60 Z" fill="#9FB0C7" />
+      {[84, 106, 128, 150].map((y) => <line x1="70" y1={y} x2="290" y2={y} stroke="#9FB0C7" stroke-width="1.5" />)}
+      <rect x="250" y="40" width="8" height="140" fill="#5F7393" />
+      {[50, 70, 90, 110, 130, 150, 170].map((y) => <line x1="242" y1={y} x2="266" y2={y} stroke="#5F7393" stroke-width="2" />)}
+      <rect x="66" y="176" width="228" height="6" fill="#5F7393" />
+    </g>
+    <g class="eq__dib" data-dib="recipiente">
+      <rect x="80" y="92" width="200" height="64" fill="#C9D4E3" />
+      <ellipse cx="80" cy="124" rx="26" ry="32" fill="#B7C4D6" />
+      <ellipse cx="280" cy="124" rx="26" ry="32" fill="#B7C4D6" />
+      <rect x="168" y="72" width="16" height="20" fill="#9FB0C7" /><rect x="162" y="66" width="28" height="7" fill="#5F7393" />
+      <path d="M110 156 L100 182 H136 L126 156 Z M234 156 L224 182 H260 L250 156 Z" fill="#5F7393" />
+    </g>
+    <g class="eq__dib" data-dib="tuberia">
+      <path d="M20 150 H150 Q180 150 180 120 V108 Q180 92 196 92 H340" fill="none" stroke="#C9D4E3" stroke-width="22" />
+      <path d="M20 150 H150 Q180 150 180 120 V108 Q180 92 196 92 H340" fill="none" stroke="#9FB0C7" stroke-width="2" stroke-dasharray="2 14" />
+      {[70, 280].map((x) => <rect x={x} y={x < 150 ? 136 : 78} width="8" height="28" fill="#5F7393" />)}
+      <path d="M90 160 V182 M300 102 V182" stroke="#5F7393" stroke-width="4" />
+    </g>
+    <g class="eq__dib" data-dib="soldadura">
+      <rect x="40" y="70" width="140" height="52" fill="#C9D4E3" />
+      <rect x="180" y="70" width="140" height="52" fill="#C9D4E3" />
+      <path d="M170 70 H190 L184 122 H176 Z" fill="#E9D9B8" />
+      {[76, 86, 96, 106, 116].map((y) => <path d={`M172 ${y} q8 4 16 0`} fill="none" stroke="#B49A6A" stroke-width="1.5" />)}
+      <path d="M40 122 V182 M320 122 V182" stroke="#5F7393" stroke-width="6" />
+    </g>
+    <g class="eq__dib" data-dib="izaje">
+      <rect x="60" y="56" width="240" height="14" fill="#C9D4E3" />
+      <path d="M70 70 V182 M290 70 V182" stroke="#9FB0C7" stroke-width="10" />
+      <rect x="126" y="70" width="26" height="16" fill="#5F7393" />
+      <line x1="139" y1="86" x2="139" y2="136" stroke="#9FB0C7" stroke-width="2" />
+      <path d="M131 136 h16 v6 q0 12 -8 12 q-8 0 -8 -8" fill="none" stroke="#C9D4E3" stroke-width="4" />
+    </g>
+    <g class="eq__dib" data-dib="caldero">
+      <rect x="70" y="80" width="200" height="90" rx="44" fill="#C9D4E3" />
+      <rect x="236" y="30" width="18" height="56" fill="#9FB0C7" />
+      {[110, 140, 170, 200].map((x) => <circle cx={x} cy="126" r="9" fill="none" stroke="#9FB0C7" stroke-width="2" />)}
+      <path d="M100 170 V182 M240 170 V182" stroke="#5F7393" stroke-width="6" />
+    </g>
+
+    {Object.entries(puntos).map(([eq, [x, y]]) => (
+      <g class="eq__dano" data-dano={eq} transform={`translate(${x} ${y})`}>
+        <g class="d d-corrosion"><circle r="16" fill="#B5652A" opacity=".55" /><circle r="9" fill="#8A3B12" opacity=".8" /><circle r="3" cx="-5" cy="2" fill="#4A2410" /><circle r="2.5" cx="5" cy="-3" fill="#4A2410" /></g>
+        <g class="d d-fisuras"><path d="M-16 -6 L-8 2 L-2 -4 L6 4 L14 -2" fill="none" stroke="#E5383B" stroke-width="3" stroke-linecap="round" /></g>
+        <g class="d d-falla"><path d="M0 -18 L5 -5 L18 -6 L8 3 L13 16 L0 8 L-13 16 L-8 3 L-18 -6 L-5 -5 Z" fill="#E5383B" /></g>
+        <g class="d d-norma"><circle r="15" fill="#1B5EDB" /><path d="M-7 0 L-2 5 L8 -6" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" /></g>
+        <g class="d d-parada"><circle r="15" fill="#1B5EDB" /><path d="M0 -8 V0 L6 4" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" /><circle r="10" fill="none" stroke="#FFFFFF" stroke-width="2" /></g>
+        <circle class="eq__onda" r="20" fill="none" stroke="#FFFFFF" stroke-width="1.5" />
+      </g>
+    ))}
+  </svg>
+  <figcaption>
+    {Object.entries(textos).map(([k, t]) => <span data-texto={k}>{t}</span>)}
+  </figcaption>
+</figure>
+
+<style>
+  .eq { margin: 0; position: relative; }
+  .eq svg { display: block; width: 100%; height: auto; }
+  .eq__dib, .eq__dano, .d, figcaption span { display: none; }
+  [data-equipo="tanque"] [data-dib="tanque"], [data-equipo="recipiente"] [data-dib="recipiente"], [data-equipo="tuberia"] [data-dib="tuberia"],
+  [data-equipo="soldadura"] [data-dib="soldadura"], [data-equipo="izaje"] [data-dib="izaje"], [data-equipo="caldero"] [data-dib="caldero"],
+  [data-equipo="tanque"] [data-dano="tanque"], [data-equipo="recipiente"] [data-dano="recipiente"], [data-equipo="tuberia"] [data-dano="tuberia"],
+  [data-equipo="soldadura"] [data-dano="soldadura"], [data-equipo="izaje"] [data-dano="izaje"], [data-equipo="caldero"] [data-dano="caldero"] { display: inline; }
+  [data-condicion="corrosion"] .d-corrosion, [data-condicion="fisuras"] .d-fisuras, [data-condicion="falla"] .d-falla,
+  [data-condicion="norma"] .d-norma, [data-condicion="parada"] .d-parada { display: inline; }
+  [data-condicion="corrosion"] [data-texto="corrosion"], [data-condicion="fisuras"] [data-texto="fisuras"], [data-condicion="falla"] [data-texto="falla"],
+  [data-condicion="norma"] [data-texto="norma"], [data-condicion="parada"] [data-texto="parada"] { display: inline; }
+  .eq__dib { animation: fade .4s ease both; }
+  .eq__onda { animation: onda 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes onda { from { transform: scale(.6); opacity: .9 } to { transform: scale(1.6); opacity: 0 } }
+  figcaption { position: absolute; left: 12px; top: 12px; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 9px; background: var(--rojo-sti); color: #FFFFFF; }
+  @media (prefers-reduced-motion: reduce) { .eq__onda { animation: none; opacity: 0; } .eq__dib { animation: none; } }
+</style>
