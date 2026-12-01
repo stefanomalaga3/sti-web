@@ -1,0 +1,200 @@
+{
+ "spots": [
+  {
+   "x": 200,
+   "y": 322,
+   "name": "Tanques estacionarios",
+   "risk": [
+    "Corrosión bajo soportes y en la parte inferior",
+    "Fisuras en boquillas y soldaduras",
+    "Pérdida de espesor que reduce la presión admisible"
+   ],
+   "how": [
+    "Inspección API 510",
+    "Espesores UT",
+    "PT / MT",
+    "Cálculo API 579"
+   ],
+   "gives": "Veredicto de aptitud, presión máxima admisible, vida remanente y registro para su libro de inspecciones.",
+   "fix": "Pintura anticorrosiva con acabado reflectivo, incluida la zona de silletas.",
+   "left": 20.0,
+   "top": 57.5
+  },
+  {
+   "x": 432,
+   "y": 352,
+   "name": "Bombas, compresores y tuberías",
+   "risk": [
+    "Fatiga por vibración en conexiones",
+    "Corrosión externa en soportes de tubería"
+   ],
+   "how": [
+    "Inspección API 570",
+    "Espesores UT",
+    "Líquidos penetrantes"
+   ],
+   "gives": "Circuitos de tubería evaluados y conexiones críticas identificadas.",
+   "fix": "Pintura de líneas con código de colores y protección de soportes.",
+   "left": 43.2,
+   "top": 62.86
+  },
+  {
+   "x": 640,
+   "y": 300,
+   "name": "Plataforma de envasado",
+   "risk": [
+    "Corrosión en manifolds y líneas de llenado",
+    "Fisuras en soldaduras de la estructura"
+   ],
+   "how": [
+    "Inspección visual",
+    "Espesores UT",
+    "Partículas magnéticas"
+   ],
+   "gives": "Estado de líneas y estructura de la zona de envasado con acciones priorizadas.",
+   "fix": "Pintura de estructura y manifolds de la zona de envasado.",
+   "left": 64.0,
+   "top": 53.57
+  },
+  {
+   "x": 482,
+   "y": 176,
+   "name": "Red contra incendio",
+   "risk": [
+    "Corrosión interna en tuberías de agua",
+    "Soportes y uniones deteriorados"
+   ],
+   "how": [
+    "Espesores UT",
+    "Inspección visual"
+   ],
+   "gives": "Confirmación de que la red responde cuando se la necesita.",
+   "fix": "Limpieza y pintura de la red y sus soportes.",
+   "left": 48.2,
+   "top": 31.43
+  },
+  {
+   "x": 890,
+   "y": 372,
+   "name": "Camiones cisterna",
+   "risk": [
+    "Abolladuras y daño mecánico en el tanque",
+    "Corrosión y fisuras en soportes y boquillas"
+   ],
+   "how": [
+    "Espesores UT",
+    "Líquidos penetrantes",
+    "Evaluación de abolladuras API 579"
+   ],
+   "gives": "Aptitud del tanque de la unidad y registro de su inspección.",
+   "fix": "Pintura del tanque de la unidad y de sus soportes.",
+   "left": 89.0,
+   "top": 66.43
+  },
+  {
+   "x": 922,
+   "y": 212,
+   "name": "Tanques a granel en clientes",
+   "risk": [
+    "Corrosión por intemperie y ambiente salino",
+    "Daño mecánico y soportes deteriorados"
+   ],
+   "how": [
+    "Inspección visual",
+    "Espesores UT",
+    "Ruta de inspección programada"
+   ],
+   "gives": "Estado de cada tanque instalado en restaurantes, industrias y condominios, con prioridades de cambio.",
+   "fix": "Pintura en ruta de tanques instalados en clientes.",
+   "left": 92.2,
+   "top": 37.86
+  }
+ ],
+ "cases": [
+  {
+   "t": "Corrosión bajo los soportes del tanque",
+   "what": "La humedad queda atrapada entre la silleta y la envolvente; la pared se adelgaza donde no se ve.",
+   "cost": "Fuga de GLP, riesgo de incendio y salida de servicio del tanque.",
+   "how": "Medición de espesores en zonas de soporte, inspección API 510 y cálculo de presión admisible con API 579.",
+   "win": "Sabe a qué presión puede operar y cuándo programar la reparación."
+  },
+  {
+   "t": "Fisura en boquilla por vibración",
+   "what": "La vibración de bombas y compresores fatiga las soldaduras de boquillas y conexiones.",
+   "cost": "Fuga en una zona de alta concentración de gas y planta detenida.",
+   "how": "Líquidos penetrantes y partículas magnéticas en boquillas críticas; Phased Array si hay indicación.",
+   "win": "Refuerza o reemplaza la conexión en una parada corta y planificada."
+  },
+  {
+   "t": "Tanques a granel olvidados",
+   "what": "Los tanques instalados en clientes envejecen a la intemperie y nadie los revisa.",
+   "cost": "Un incidente en casa del cliente, con daño a terceros y a la marca.",
+   "how": "Ruta de inspección con espesores y registro fotográfico por tanque, priorizada por riesgo.",
+   "win": "Cambia primero los tanques que lo necesitan y protege su red de clientes."
+  },
+  {
+   "t": "Abolladura en cisterna",
+   "what": "Un golpe deja una abolladura en el tanque de la unidad de transporte.",
+   "cost": "Unidad fuera de servicio o, peor, un tanque que sigue circulando sin evaluar.",
+   "how": "Medición de la abolladura y espesores, y evaluación de aptitud según API 579.",
+   "win": "Decide con cálculo si la unidad sigue, se repara o se retira."
+  }
+ ],
+ "timeline": {
+  "bad": [
+   [
+    3,
+    "Fuga en conexión de bomba",
+    "Envasado detenido"
+   ],
+   [
+    7,
+    "Tanque de cliente corroído",
+    "Retiro de emergencia"
+   ],
+   [
+    11,
+    "Registro de inspecciones incompleto",
+    "Observación regulatoria"
+   ]
+  ],
+  "good": [
+   [
+    1,
+    "Inspección de tanques estacionarios",
+    "Presión admisible confirmada"
+   ],
+   [
+    3,
+    "Cambio programado de conexión",
+    "Parada corta"
+   ],
+   [
+    6,
+    "Pintura de tanques y ruta a granel",
+    "Prioridades por riesgo"
+   ],
+   [
+    12,
+    "Libro de inspecciones al día",
+    "Sustento técnico completo"
+   ]
+  ]
+ },
+ "titulo": "Su planta, punto por punto",
+ "bajada": "Toque cada punto para ver qué amenaza a ese equipo, cómo lo inspeccionamos y qué recibe usted.",
+ "valor": [
+  {
+   "titulo": "Operación",
+   "texto": "Envasado y despacho continuos, sin paradas por fugas o equipos fuera de servicio."
+  },
+  {
+   "titulo": "Mantenimiento",
+   "texto": "Programa de inspección y pintura por tanque y por unidad, con fechas y prioridades claras."
+  },
+  {
+   "titulo": "Cumplimiento",
+   "texto": "Informes que alimentan su libro de registro de inspecciones de tanques."
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "spots": [
+  {
+   "x": 118,
+   "y": 252,
+   "name": "Chancadora y estructura",
+   "risk": [
+    "Fisuras por fatiga en soldaduras de bastidor y tolva",
+    "Desgaste y fisuras en ejes"
+   ],
+   "how": [
+    "Partículas magnéticas",
+    "Ultrasonido en ejes",
+    "Inspección visual"
+   ],
+   "gives": "Ubicación y tamaño de fisuras, con criterio para reparar en la próxima parada o de inmediato.",
+   "fix": "Pintura anticorrosiva de bastidor, tolva y estructura.",
+   "left": 11.8,
+   "top": 45.0
+  },
+  {
+   "x": 300,
+   "y": 232,
+   "name": "Fajas transportadoras",
+   "risk": [
+    "Fisuras por fatiga en ejes de poleas",
+    "Soldaduras de tambor y estructura agrietadas"
+   ],
+   "how": [
+    "Ultrasonido en ejes",
+    "Partículas magnéticas",
+    "Phased Array"
+   ],
+   "gives": "Estado de cada polea crítica para que el cambio sea planificado, no una caída de faja.",
+   "fix": "Limpieza y pintura de estructuras de faja y tambores.",
+   "left": 30.0,
+   "top": 41.43
+  },
+  {
+   "x": 535,
+   "y": 282,
+   "name": "Molinos",
+   "risk": [
+    "Fisuras en casco, cabezas y zona de pernos de revestimiento",
+    "Fisuras en muñones y coronas"
+   ],
+   "how": [
+    "Phased Array",
+    "TOFD",
+    "Partículas magnéticas",
+    "Evaluación API 579"
+   ],
+   "gives": "Dimensionamiento de cada fisura y cálculo de si el molino llega con seguridad a la siguiente parada.",
+   "fix": "Limpieza y preparación de las zonas a inspeccionar en cada parada.",
+   "left": 53.5,
+   "top": 50.36
+  },
+  {
+   "x": 545,
+   "y": 152,
+   "name": "Puentes grúa e izaje",
+   "risk": [
+    "Fisuras en ganchos y bloques",
+    "Soldaduras de vigas y rieles con daño"
+   ],
+   "how": [
+    "Partículas magnéticas",
+    "Líquidos penetrantes",
+    "Inspección visual"
+   ],
+   "gives": "Informe por equipo de izaje con hallazgos y restricciones de uso, si corresponden.",
+   "fix": "Pintura de vigas, rieles y estructura del puente grúa.",
+   "left": 54.5,
+   "top": 27.14
+  },
+  {
+   "x": 780,
+   "y": 320,
+   "name": "Tanques y espesadores",
+   "risk": [
+    "Corrosión del fondo y de la envolvente",
+    "Desgaste por abrasión de la pulpa"
+   ],
+   "how": [
+    "Inspección API 653",
+    "Espesores UT",
+    "Mapeo de corrosión"
+   ],
+   "gives": "Espesores, velocidad de corrosión y fecha de la próxima inspección o reparación.",
+   "fix": "Limpieza de lodos y revestimiento interno resistente a la abrasión.",
+   "left": 78.0,
+   "top": 57.14
+  },
+  {
+   "x": 830,
+   "y": 458,
+   "name": "Tuberías de relave y pulpa",
+   "risk": [
+    "Desgaste interno en codos y zonas bajas",
+    "Rotura con derrame"
+   ],
+   "how": [
+    "Espesores UT por malla",
+    "Velocidad de desgaste",
+    "Plan de rotación"
+   ],
+   "gives": "Mapa de desgaste por tramo y calendario de rotación o reemplazo antes de la rotura.",
+   "fix": "Rotación programada y pintura externa de tramos expuestos.",
+   "left": 83.0,
+   "top": 81.79
+  },
+  {
+   "x": 935,
+   "y": 362,
+   "name": "Recipientes a presión",
+   "risk": [
+    "Corrosión interna por condensado en tanques de aire",
+    "Fisuras en boquillas"
+   ],
+   "how": [
+    "Inspección API 510",
+    "Espesores UT",
+    "Cálculo de presión admisible"
+   ],
+   "gives": "Veredicto de aptitud y presión máxima de operación admisible.",
+   "fix": "Limpieza interna y pintura externa del recipiente.",
+   "left": 93.5,
+   "top": 64.64
+  }
+ ],
+ "cases": [
+  {
+   "t": "Fisura en el casco del molino",
+   "what": "Las cargas cíclicas abren fisuras alrededor de los pernos de revestimiento y en uniones soldadas.",
+   "cost": "Parada de emergencia de la línea de molienda y una reparación mayor sin planificar.",
+   "how": "En cada parada inspeccionamos con Phased Array y partículas magnéticas, dimensionamos la fisura y evaluamos su crecimiento con API 579.",
+   "win": "Sabe si el molino llega a la próxima parada y llega a ella con la reparación planificada."
+  },
+  {
+   "t": "Desgaste en tuberías de relave",
+   "what": "La pulpa desgasta la pared por dentro, sobre todo en codos y tramos bajos.",
+   "cost": "Rotura, derrame, reporte ambiental y planta detenida.",
+   "how": "Línea base de espesores por malla, mediciones periódicas y cálculo de la velocidad de desgaste por tramo.",
+   "win": "Rota o cambia tuberías con fecha, antes de que fallen."
+  },
+  {
+   "t": "Fatiga en ejes de poleas",
+   "what": "Las fisuras nacen en cambios de sección y chaveteros, donde el ojo no llega.",
+   "cost": "Caída de la faja, días de reparación y riesgo para el personal.",
+   "how": "Ultrasonido en ejes y partículas magnéticas en soldaduras de tambor durante las paradas.",
+   "win": "Cambia la polea en la parada mayor, no en medio de la guardia."
+  },
+  {
+   "t": "Corrosión en tanques de solución",
+   "what": "Las soluciones ácidas y la abrasión atacan el fondo y la envolvente de los tanques.",
+   "cost": "Fugas de solución, pérdidas de proceso y contaminación.",
+   "how": "Inspección API 653 con mapeo de espesores del fondo y de la envolvente, y cálculo de vida remanente.",
+   "win": "Programa la reparación del tanque y su salida de servicio con meses de anticipación."
+  }
+ ],
+ "timeline": {
+  "bad": [
+   [
+    2,
+    "Rotura de tubería de relave",
+    "Derrame y planta detenida"
+   ],
+   [
+    6,
+    "Fisura en eje de polea",
+    "Faja detenida 3 días"
+   ],
+   [
+    9,
+    "Fisura en casco del molino",
+    "Parada de emergencia"
+   ]
+  ],
+  "good": [
+   [
+    1,
+    "Línea base de espesores",
+    "Relaves y tanques"
+   ],
+   [
+    4,
+    "Parada programada",
+    "Phased Array en molino y poleas"
+   ],
+   [
+    6,
+    "Revestimiento y rotación",
+    "Tanques y tuberías de relave"
+   ],
+   [
+    10,
+    "Parada mayor",
+    "Cambio de polea planificado"
+   ]
+  ]
+ },
+ "titulo": "Su planta, punto por punto",
+ "bajada": "Toque cada punto para ver qué amenaza a ese equipo, cómo lo inspeccionamos y qué recibe usted.",
+ "valor": [
+  {
+   "titulo": "Operación",
+   "texto": "Disponibilidad de planta: menos paradas no programadas en molienda, transporte y relaves."
+  },
+  {
+   "titulo": "Mantenimiento",
+   "texto": "Alcance de cada parada definido con data, y la limpieza, el revestimiento y la pintura ejecutados en la misma parada."
+  },
+  {
+   "titulo": "Cumplimiento",
+   "texto": "Informes técnicos para la gestión de seguridad, auditorías y aseguradoras."
+  }
+ ]
+}

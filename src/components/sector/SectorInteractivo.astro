@@ -1,0 +1,325 @@
+---
+// Piezas interactivas de cada sector, tomadas de los brochures sectoriales:
+// escena "punto por punto", sección especial, fallas comunes y "dos formas de vivirlo".
+// Los datos están en src/data/sectores/<id>.json y los dibujos en src/assets/escenas/<id>.svg.
+interface Punto { name: string; risk: string[]; how: string[]; gives: string; fix?: string; left: number; top: number }
+interface Caso { t: string; what: string; cost: string; how: string; win: string }
+interface Datos {
+  titulo: string; bajada: string; spots: Punto[]; cases: Caso[];
+  timeline: { bad: [number, string, string][]; good: [number, string, string][] };
+  especial?: { kicker: string; titulo: string; bajada: string; items: { svg: string; titulo: string; texto: string }[]; nota: string };
+  valor: { titulo: string; texto: string }[];
+}
+interface Props { id: string; nota?: string }
+const { id, nota } = Astro.props;
+const datos = (await import(`../../data/sectores/${id}.json`)).default as Datos;
+const escena = (await import(`../../assets/escenas/${id}.svg?raw`)).default as string;
+const dos = (n: number) => String(n).padStart(2, '0');
+const meses = Array.from({ length: 12 }, (_, i) => i + 1);
+const posMes = (m: number) => `calc(${m - 1} / 12 * 100% + 100% / 24)`;
+---
+<div class="sector" data-sector>
+  <!-- 1. Punto por punto -->
+  <section class="s-blanco">
+    <div class="contenedor bloque">
+      <div class="rv cab">
+        <div class="kicker">SU OPERACIÓN</div>
+        <h2 class="titulo-seccion">{datos.titulo}</h2>
+        <p class="bajada">{datos.bajada}</p>
+      </div>
+      <div class="mapa rv" data-pestanas data-modo="tab">
+        <div class="mapa__izq">
+          <div class="escena">
+            <Fragment set:html={escena} />
+            {datos.spots.map((p, i) => (
+              <button type="button" class="hs" data-punto={i} aria-pressed={String(i === 0)} aria-label={p.name} style={`left:${p.left}%;top:${p.top}%`}>{i + 1}</button>
+            ))}
+          </div>
+          <div class="sel" role="tablist" aria-label="Puntos de la instalación">
+            {datos.spots.map((p, i) => (
+              <button type="button" role="tab" data-indice={i} aria-selected={String(i === 0)}>{i + 1} · {p.name}</button>
+            ))}
+          </div>
+        </div>
+        <div class="panel">
+          {datos.spots.map((p, i) => (
+            <article data-panel={`p${i}`} hidden={i !== 0} class="aparece">
+              <div class="panel__n">PUNTO {dos(i + 1)} DE {dos(datos.spots.length)}</div>
+              <h3>{p.name}</h3>
+              <div><div class="lbl">QUÉ LO AMENAZA</div><ul>{p.risk.map((r) => <li>{r}</li>)}</ul></div>
+              <div><div class="lbl">CÓMO LO INSPECCIONAMOS</div><div class="chips">{p.how.map((h) => <span>{h}</span>)}</div></div>
+              <div><div class="lbl">QUÉ RECIBE USTED</div><p class="recibe">{p.gives}</p></div>
+              {p.fix && <div><div class="lbl">Y SI HACE FALTA, LO EJECUTAMOS</div><p class="recibe recibe--fix">{p.fix}</p></div>}
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Sección especial del sector (p. ej. grifos: sin excavar) -->
+  {datos.especial && (
+    <section class="s-gris">
+      <div class="contenedor bloque">
+        <div class="rv cab">
+          <div class="kicker">{datos.especial.kicker}</div>
+          <h2 class="titulo-seccion">{datos.especial.titulo}</h2>
+          <p class="bajada">{datos.especial.bajada}</p>
+        </div>
+        <div class="especial rv">
+          {datos.especial.items.map((it) => (
+            <div class="especial__item">
+              <div class="especial__fig"><Fragment set:html={it.svg} /></div>
+              <h3>{it.titulo}</h3>
+              <p>{it.texto}</p>
+            </div>
+          ))}
+        </div>
+        <p class="nota rv">{datos.especial.nota}</p>
+      </div>
+    </section>
+  )}
+
+  <!-- 3. Fallas más comunes -->
+  <section class="s-blanco">
+    <div class="contenedor bloque">
+      <div class="rv cab">
+        <div class="kicker">FALLAS MÁS COMUNES</div>
+        <h2 class="titulo-seccion">Lo que vemos en campo y cómo lo anticipamos.</h2>
+      </div>
+      <div class="casos rv" data-pestanas data-modo="tab">
+        <div class="casos__lista" role="tablist" aria-label="Fallas comunes">
+          {datos.cases.map((c, i) => (
+            <button type="button" role="tab" data-indice={i} aria-selected={String(i === 0)}><b>{dos(i + 1)}</b>{c.t}</button>
+          ))}
+        </div>
+        <div class="casos__det">
+          {datos.cases.map((c, i) => (
+            <article data-panel={`c${i}`} hidden={i !== 0} class="aparece">
+              <div class="kicker">CASO {dos(i + 1)}</div>
+              <h3>{c.t}</h3>
+              <ol class="flujo">
+                <li><div class="lbl">QUÉ PASA</div><p>{c.what}</p></li>
+                <li class="flujo--costo"><div class="lbl">QUÉ LE CUESTA SI NO SE VE A TIEMPO</div><p>{c.cost}</p></li>
+                <li class="flujo--como"><div class="lbl">CÓMO LO ANTICIPAMOS</div><p>{c.how}</p></li>
+                <li class="flujo--gana"><div class="lbl">QUÉ GANA SU OPERACIÓN</div><p>{c.win}</p></li>
+              </ol>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. El mismo año, dos formas de vivirlo -->
+  <section class="s-noche">
+    <div class="cuadricula-fondo"></div>
+    <div class="contenedor bloque" style="position: relative">
+      <div class="rv cab">
+        <div class="kicker kicker--claro">DEL CORRECTIVO AL PLANIFICADO</div>
+        <h2 class="titulo-seccion">El mismo año, dos formas de vivirlo.</h2>
+        <p class="bajada" style="color: var(--celeste-claro)">Compare un año de operación reaccionando a las fallas con uno en el que STI le dice qué viene y cuándo.</p>
+      </div>
+      <div class="anio rv" data-anio data-modo="mal">
+        <div class="tog" role="group" aria-label="Escenario">
+          <button type="button" data-escenario="mal" aria-pressed="true">Sin plan de integridad</button>
+          <button type="button" data-escenario="bien" aria-pressed="false">Con STI</button>
+        </div>
+        <div class="pista-scroll">
+          <div class="pista">
+            <div class="meses">{meses.map((m) => <span>MES {m}</span>)}</div>
+            {datos.timeline.bad.map((e, k) => (
+              <div class:list={['ev', 'ev--mal', k % 2 ? 'abajo' : 'arriba', { der: e[0] >= 10 }]} style={`left:${posMes(e[0])}`}>
+                <div class="ev__punto"></div><div class="ev__caja" data-mes={`MES ${e[0]}`}><b>{e[1]}</b><i>{e[2]}</i></div>
+              </div>
+            ))}
+            {datos.timeline.good.map((e, k) => (
+              <div class:list={['ev', 'ev--bien', k % 2 ? 'abajo' : 'arriba', { der: e[0] >= 10 }]} style={`left:${posMes(e[0])}`}>
+                <div class="ev__punto"></div><div class="ev__caja" data-mes={`MES ${e[0]}`}><b>{e[1]}</b><i>{e[2]}</i></div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="cifras">
+          <div><b class="solo-mal c-mal">{datos.timeline.bad.length}</b><b class="solo-bien">0</b><span>Paradas no programadas</span></div>
+          <div><b class="solo-mal">0</b><b class="solo-bien c-bien">{datos.timeline.good.length}</b><span>Intervenciones planificadas</span></div>
+          <div><b class="solo-mal c-mal">Reactivo</b><b class="solo-bien c-bien">Planificado</b><span>Mantenimiento</span></div>
+        </div>
+        <p class="aviso">Escenario ilustrativo. Los eventos representan situaciones típicas del sector, no resultados garantizados.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Cómo agregamos valor -->
+  <section class="s-gris">
+    <div class="contenedor bloque">
+      <div class="rv cab">
+        <div class="kicker">CÓMO AGREGAMOS VALOR</div>
+        <h2 class="titulo-seccion">En la operación, en el mantenimiento y ante el regulador.</h2>
+      </div>
+      <div class="pilares rv">
+        {datos.valor.map((v, i) => (
+          <div><b>{dos(i + 1)}</b><h3>{v.titulo}</h3><p>{v.texto}</p></div>
+        ))}
+      </div>
+      {nota && <p class="nota rv">{nota}</p>}
+    </div>
+  </section>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sector]').forEach((raiz) => {
+    // iniciarPestanas() maneja la lista de puntos; aquí se sincronizan los números del dibujo.
+    raiz.querySelectorAll<HTMLElement>('.mapa').forEach((mapa) => {
+      const puntos = Array.from(mapa.querySelectorAll<HTMLButtonElement>('.hs'));
+      const pestanas = Array.from(mapa.querySelectorAll<HTMLButtonElement>('.sel [data-indice]'));
+      const marcar = (i: number) => puntos.forEach((p, j) => p.setAttribute('aria-pressed', String(i === j)));
+      puntos.forEach((p, i) => p.addEventListener('click', () => pestanas[i].click()));
+      pestanas.forEach((b, i) => b.addEventListener('click', () => {
+        marcar(i);
+        const lista = b.parentElement!;
+        if (lista.scrollWidth > lista.clientWidth) lista.scrollTo({ left: b.offsetLeft - 20, behavior: 'smooth' });
+      }));
+    });
+    raiz.querySelectorAll<HTMLElement>('[data-anio]').forEach((anio) => {
+      const botones = anio.querySelectorAll<HTMLButtonElement>('[data-escenario]');
+      botones.forEach((b) => b.addEventListener('click', () => {
+        anio.dataset.modo = b.dataset.escenario;
+        botones.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      }));
+    });
+  });
+</script>
+
+<style>
+  .s-blanco { background: #FFFFFF; }
+  .s-gris { background: var(--gris-fondo); }
+  .s-noche { background: var(--azul-noche); color: #FFFFFF; position: relative; overflow: hidden; }
+  .bloque { padding-top: 88px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 36px; }
+  .cab { display: flex; flex-direction: column; gap: 14px; max-width: 780px; }
+  .bajada { font-size: 17px; line-height: 1.6; color: var(--texto-suave); }
+  .lbl { font-size: 11px; font-weight: 800; letter-spacing: 2px; margin-bottom: 8px; }
+  .aparece:not([hidden]) { animation: fade .35s ease both; }
+
+  /* Escena */
+  .mapa { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
+  .escena { position: relative; background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--gris-borde); }
+  .escena :global(svg) { display: block; width: 100%; height: auto; }
+  .hs { position: absolute; transform: translate(-50%, -50%); width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--azul-sti); color: #FFFFFF; font-weight: 800; font-size: 15px; display: grid; place-items: center; box-shadow: 0 0 0 6px rgba(27,94,219,.22); transition: transform .2s, background .2s; }
+  .hs::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--azul-sti); animation: pulso 2.2s infinite; opacity: 0; }
+  .hs:hover { transform: translate(-50%, -50%) scale(1.1); }
+  .hs[aria-pressed="true"] { background: var(--rojo-sti); box-shadow: 0 0 0 7px rgba(229,56,59,.25); }
+  .hs[aria-pressed="true"]::after { border-color: var(--rojo-sti); }
+  @keyframes pulso { 0% { transform: scale(1); opacity: .8 } 100% { transform: scale(1.7); opacity: 0 } }
+  .sel { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .sel button { font-size: 13px; font-weight: 700; padding: 9px 12px; border: 1px solid var(--gris-borde); background: #FFFFFF; color: var(--azul-noche); min-height: 42px; text-align: left; }
+  .sel button[aria-selected="true"] { background: var(--azul-noche); color: #FFFFFF; border-color: var(--azul-noche); }
+  .panel { background: var(--azul-noche); color: #FFFFFF; padding: 28px; position: relative; }
+  .panel::before { content: ""; position: absolute; left: 0; top: 0; width: 70px; height: 4px; background: var(--rojo-sti); }
+  .panel article { display: flex; flex-direction: column; gap: 16px; }
+  .panel__n, .panel .lbl { color: #9DB8F2; }
+  .panel__n { font-size: 12px; font-weight: 800; letter-spacing: 2.5px; }
+  .panel h3 { margin: 0; font-size: 24px; line-height: 1.15; font-weight: 800; letter-spacing: -.4px; }
+  .panel ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+  .panel li { font-size: 14.5px; line-height: 1.45; color: #DCE5F3; padding-left: 18px; position: relative; }
+  .panel li::before { content: ""; position: absolute; left: 0; top: 9px; width: 9px; height: 2px; background: var(--rojo-sti); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips span { font-size: 12.5px; font-weight: 700; padding: 6px 10px; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+  .recibe { font-size: 14.5px; line-height: 1.5; color: #FFFFFF; padding: 12px 14px; background: rgba(27,94,219,.28); box-shadow: inset 3px 0 0 var(--azul-sti); }
+  .recibe--fix { background: rgba(229,56,59,.14); box-shadow: inset 3px 0 0 var(--rojo-sti); }
+
+  /* Especial */
+  .especial { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .especial__item { background: #FFFFFF; padding: 18px 18px 22px; display: flex; flex-direction: column; gap: 12px; }
+  .especial__fig { background: #F6F8FB; }
+  .especial__item h3 { margin: 0; font-size: 18px; font-weight: 800; }
+  .especial__item p { font-size: 14.5px; line-height: 1.55; color: var(--texto-suave); }
+  .nota { font-size: 14px; line-height: 1.55; color: var(--texto-suave); padding: 14px 16px; background: #FFFFFF; box-shadow: inset 3px 0 0 var(--rojo-sti); max-width: 900px; }
+
+  /* Casos */
+  .casos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px; align-items: start; }
+  .casos__lista { display: flex; flex-direction: column; gap: 8px; }
+  .casos__lista button { display: flex; gap: 14px; align-items: center; text-align: left; padding: 16px 18px; min-height: 60px; border: 0; background: var(--gris-fondo); color: var(--azul-noche); font-size: 15px; font-weight: 700; }
+  .casos__lista button b { color: var(--rojo-sti); font-size: 13px; }
+  .casos__lista button[aria-selected="true"] { background: var(--azul-noche); color: #FFFFFF; }
+  .casos__det article { display: flex; flex-direction: column; gap: 14px; }
+  .casos__det h3 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.4px; }
+  .flujo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; counter-reset: paso; }
+  .flujo li { padding: 18px; background: var(--gris-fondo); box-shadow: inset 0 3px 0 var(--gris-borde); }
+  .flujo li p { font-size: 14.5px; line-height: 1.55; }
+  .flujo .lbl { color: var(--texto-suave); }
+  .flujo--costo { box-shadow: inset 0 3px 0 var(--rojo-sti) !important; }
+  .flujo--costo .lbl { color: var(--rojo-sti) !important; }
+  .flujo--como { box-shadow: inset 0 3px 0 var(--azul-sti) !important; }
+  .flujo--como .lbl { color: var(--azul-sti) !important; }
+  .flujo--gana { background: var(--azul-noche) !important; color: #FFFFFF; }
+  .flujo--gana .lbl { color: #9DB8F2 !important; }
+
+  /* Año */
+  .tog { display: inline-flex; align-self: flex-start; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+  .tog button { border: 0; background: transparent; color: #FFFFFF; font-size: 14px; font-weight: 800; padding: 12px 18px; min-height: 46px; }
+  .tog button[data-escenario="mal"][aria-pressed="true"] { background: var(--rojo-sti); }
+  .tog button[data-escenario="bien"][aria-pressed="true"] { background: var(--azul-sti); }
+  .pista-scroll { overflow-x: auto; margin-top: 8px; scrollbar-width: thin; }
+  .pista { position: relative; min-width: 860px; height: 230px; }
+  .meses { position: absolute; left: 0; right: 0; top: 50%; display: grid; grid-template-columns: repeat(12, 1fr); border-top: 2px solid rgba(255,255,255,.35); padding-top: 8px; }
+  .meses span { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #9DB8F2; text-align: center; }
+  .ev { position: absolute; top: 50%; transition: opacity .3s, transform .3s; }
+  .ev__punto { position: absolute; left: 0; top: 0; width: 14px; height: 14px; transform: translate(-50%, -50%) rotate(45deg); }
+  .ev__caja { position: absolute; left: -2px; width: 180px; padding: 9px 12px; background: rgba(255,255,255,.08); display: flex; flex-direction: column; gap: 3px; }
+  .ev__caja b { font-size: 13px; line-height: 1.25; }
+  .ev__caja i { font-style: normal; font-size: 12px; color: #C9D6EC; }
+  .arriba .ev__caja { bottom: 14px; }
+  .abajo .ev__caja { top: 34px; }
+  .der .ev__caja { left: auto; right: -2px; }
+  .ev--mal .ev__punto { background: var(--rojo-sti); }
+  .ev--mal .ev__caja { box-shadow: inset 3px 0 0 var(--rojo-sti); }
+  .ev--bien .ev__punto { background: #6E9BF5; }
+  .ev--bien .ev__caja { box-shadow: inset 3px 0 0 #6E9BF5; }
+  [data-modo="mal"] .ev--bien, [data-modo="bien"] .ev--mal { opacity: 0; transform: translateY(8px); pointer-events: none; }
+  [data-modo="mal"] .solo-bien, [data-modo="bien"] .solo-mal { display: none; }
+  .cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 8px; }
+  .cifras div { display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.2); }
+  .cifras b { font-size: clamp(30px, 4vw, 46px); font-weight: 800; letter-spacing: -1px; line-height: 1; }
+  .cifras span { font-size: 13px; color: #C9D6EC; }
+  .c-mal { color: #FF6B6E; }
+  .c-bien { color: #8DB1F7; }
+  .aviso { font-size: 12px; color: #9DB8F2; margin-top: 14px; }
+  .anio { display: flex; flex-direction: column; gap: 18px; }
+
+  /* Valor */
+  .pilares { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .pilares div { background: #FFFFFF; padding: 24px; display: flex; flex-direction: column; gap: 8px; box-shadow: inset 0 4px 0 var(--azul-sti); }
+  .pilares b { font-size: 13px; color: var(--rojo-sti); }
+  .pilares h3 { margin: 0; font-size: 20px; font-weight: 800; }
+  .pilares p { font-size: 14.5px; line-height: 1.55; color: var(--texto-suave); }
+
+  @media (max-width: 900px) {
+    .mapa, .casos { grid-template-columns: minmax(0, 1fr); }
+    .hs { width: 30px; height: 30px; font-size: 13px; box-shadow: 0 0 0 4px rgba(27,94,219,.22); }
+  }
+  @media (max-width: 640px) {
+    .bloque { padding-top: 56px; padding-bottom: 56px; gap: 24px; }
+    .hs { width: 26px; height: 26px; font-size: 12px; }
+    .sel { flex-wrap: nowrap; overflow-x: auto; margin-left: -20px; margin-right: -20px; padding: 0 20px; scrollbar-width: none; }
+    .sel button { flex: none; white-space: nowrap; }
+    .panel { padding: 22px 20px; }
+    .flujo { grid-template-columns: minmax(0, 1fr); }
+    .casos__lista { flex-direction: row; overflow-x: auto; margin-left: -20px; margin-right: -20px; padding: 0 20px; scroll-snap-type: x proximity; scrollbar-width: none; }
+    .casos__lista button { flex: none; width: 230px; align-items: flex-start; scroll-snap-align: start; }
+    /* Línea de tiempo vertical en celular */
+    .pista-scroll { overflow: visible; }
+    .pista { min-width: 0; height: auto; display: flex; flex-direction: column; gap: 10px; padding-left: 18px; border-left: 2px solid rgba(255,255,255,.3); }
+    .meses { display: none; }
+    .ev { position: relative; top: auto; left: auto !important; }
+    .ev__punto { left: -19px; top: 18px; }
+    .ev__caja, .der .ev__caja { position: static; width: auto; }
+    .ev__caja::before { content: attr(data-mes); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: #9DB8F2; }
+    [data-modo="mal"] .ev--bien, [data-modo="bien"] .ev--mal { display: none; }
+    .cifras { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .cifras div:last-child { grid-column: 1 / -1; }
+    .tog { display: flex; }
+    .tog button { flex: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hs::after { animation: none; } .aparece:not([hidden]) { animation: none; } }
+</style>

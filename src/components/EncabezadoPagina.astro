@@ -7,7 +7,7 @@ interface Props { kicker: string; titulo: string; texto?: string; migas?: Miga[]
 const { kicker, titulo, texto, migas = [] } = Astro.props;
 const todas: Miga[] = [{ texto: 'Inicio', href: '/' }, ...migas];
 ---
-<section class="enc" style="background: var(--azul-noche); color: #FFFFFF; position: relative">
+<section class="enc" style="background: var(--azul-noche); color: #FFFFFF; position: relative; overflow-x: clip">
   <div class="cuadricula-fondo"></div>
   <div class="deco" style="position: absolute; top: 0; bottom: 0; right: -8%; width: 46%; background: var(--azul-profundo); clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%)"></div>
   <Cabecera />

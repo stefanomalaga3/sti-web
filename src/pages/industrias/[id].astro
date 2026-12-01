@@ -5,6 +5,7 @@ import EncabezadoPagina from '../../components/EncabezadoPagina.astro';
 import BandaCTA from '../../components/BandaCTA.astro';
 import Flecha from '../../components/ui/Flecha.astro';
 import Descarga from '../../components/ui/Descarga.astro';
+import SectorInteractivo from '../../components/sector/SectorInteractivo.astro';
 import industrias from '../../data/industrias.json';
 import servicios from '../../data/servicios.json';
 import { brochureDisponible } from '../../lib/brochures';
@@ -27,9 +28,12 @@ const otras = industrias.filter((x) => x.id !== ind.id);
     </div>
   </EncabezadoPagina>
 
+  <SectorInteractivo id={ind.id} nota={ind.nota} />
+
   <section style="background: #FFFFFF">
     <div class="contenedor" style="padding-top: 80px; padding-bottom: 80px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
       <div class="rv" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+        <div class="kicker" style="margin-bottom: 6px">RESUMEN DEL SECTOR</div>
         <div class="rotulo">EQUIPOS QUE EVALUAMOS</div>
         <ul style="margin: 0; padding: 0; list-style: none">
           {ind.equipos.map((e) => <li style="font-size: 16px; font-weight: 600; padding: 14px 0; border-bottom: 1px solid var(--gris-borde); display: flex; gap: 12px; align-items: center"><span style="width: 7px; height: 7px; background: var(--azul-sti); flex: none"></span>{e}</li>)}
@@ -46,7 +50,6 @@ const otras = industrias.filter((x) => x.id !== ind.id);
           const contenido = <><span style="font-size: 13px; font-weight: 800; color: var(--azul-sti); min-width: 70px">{x.codigo}</span><span style="flex: 1; font-size: 15px; font-weight: 600; line-height: 1.4">{x.texto}</span>{p && <Flecha size={16} />}</>;
           return p ? <a class="clave" href={ruta(`/servicios/${p.id}/`)}>{contenido}</a> : <div class="clave">{contenido}</div>;
         })}
-        {ind.nota && <p style="font-size: 14px; line-height: 1.55; color: var(--texto-suave); padding: 14px 16px; background: var(--gris-fondo); box-shadow: inset 3px 0 0 var(--rojo-sti)">{ind.nota}</p>}
       </div>
     </div>
   </section>

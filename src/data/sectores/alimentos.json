@@ -1,0 +1,181 @@
+{
+ "spots": [
+  {
+   "x": 150,
+   "y": 362,
+   "name": "Caldera",
+   "risk": [
+    "Corrosión e incrustaciones en tubos",
+    "Fisuras en placas tubulares y en el hogar"
+   ],
+   "how": [
+    "Inspección visual interna",
+    "Espesores UT",
+    "Líquidos penetrantes"
+   ],
+   "gives": "Estado de tubos, placas y envolvente, con el sustento técnico de su inspección en servicio.",
+   "fix": "Limpieza de lado de fuego y pintura de la envolvente y la chimenea.",
+   "left": 15.0,
+   "top": 64.64
+  },
+  {
+   "x": 430,
+   "y": 168,
+   "name": "Red de vapor y condensado",
+   "risk": [
+    "Erosión y corrosión en codos y trampas",
+    "Pérdida de espesor en líneas de condensado"
+   ],
+   "how": [
+    "Espesores UT",
+    "Inspección API 570"
+   ],
+   "gives": "Tramos críticos identificados y calendario de reemplazo.",
+   "fix": "Pintura de tramos expuestos y reposición coordinada del aislamiento.",
+   "left": 43.0,
+   "top": 30.0
+  },
+  {
+   "x": 420,
+   "y": 376,
+   "name": "Autoclaves y marmitas",
+   "risk": [
+    "Fatiga en el cierre de la puerta y bisagras",
+    "Fisuras en soldaduras por ciclos de presión y temperatura"
+   ],
+   "how": [
+    "Partículas magnéticas",
+    "Líquidos penetrantes",
+    "Espesores UT",
+    "Inspección API 510"
+   ],
+   "gives": "Veredicto de aptitud del recipiente y presión máxima de operación admisible.",
+   "fix": "Limpieza y pintura externa con sistemas para ambientes húmedos.",
+   "left": 42.0,
+   "top": 67.14
+  },
+  {
+   "x": 612,
+   "y": 300,
+   "name": "Tanques y tuberías de inoxidable",
+   "risk": [
+    "Picaduras por cloruros de la limpieza y la salmuera",
+    "Fisuración por corrosión bajo tensión en soldaduras"
+   ],
+   "how": [
+    "Líquidos penetrantes",
+    "Corrientes inducidas",
+    "Inspección visual con boroscopio"
+   ],
+   "gives": "Ubicación de defectos en superficies de contacto con el producto, antes de que afecten la inocuidad.",
+   "fix": "Limpieza y tratamiento de superficie en zonas con corrosión.",
+   "left": 61.2,
+   "top": 53.57
+  },
+  {
+   "x": 858,
+   "y": 332,
+   "name": "Refrigeración con amoniaco",
+   "risk": [
+    "Corrosión bajo aislamiento en tuberías frías",
+    "Corrosión y fisuras en recibidores y separadores"
+   ],
+   "how": [
+    "Radiografía digital de perfil",
+    "Espesores UT",
+    "Inspección API 510"
+   ],
+   "gives": "Espesores de tuberías aisladas sin retirar el aislamiento y estado de los recipientes de amoniaco.",
+   "fix": "Pintura anticorrosiva de la tubería antes de reponer el aislamiento.",
+   "left": 85.8,
+   "top": 59.29
+  }
+ ],
+ "cases": [
+  {
+   "t": "Tubos de caldera con corrosión",
+   "what": "El agua mal tratada deja incrustaciones; los tubos se recalientan y pierden espesor.",
+   "cost": "Rotura de tubos, producción detenida y riesgo para el personal.",
+   "how": "Inspección visual interna, espesores por ultrasonido y líquidos penetrantes en placas tubulares.",
+   "win": "Cambia los tubos en una parada corta, programada con su producción."
+  },
+  {
+   "t": "Fisura en el cierre de un autoclave",
+   "what": "Miles de ciclos de presión y temperatura fatigan la puerta, las bisagras y sus soldaduras.",
+   "cost": "Fuga de vapor, lote perdido y un recipiente a presión fuera de servicio.",
+   "how": "Partículas magnéticas y líquidos penetrantes en el cierre, espesores y evaluación API 510.",
+   "win": "Repara el cierre antes de que el autoclave deje de sellar."
+  },
+  {
+   "t": "Picaduras en tanques de inoxidable",
+   "what": "Los cloruros de la limpieza y la salmuera atacan el acero inoxidable, sobre todo en soldaduras.",
+   "cost": "Contaminación del producto, rechazo de lotes y observaciones en auditorías.",
+   "how": "Líquidos penetrantes, corrientes inducidas e inspección con boroscopio en zonas de difícil acceso.",
+   "win": "Repara o pule a tiempo y mantiene la superficie sanitaria."
+  },
+  {
+   "t": "Corrosión bajo aislamiento en amoniaco",
+   "what": "La humedad se condensa bajo el aislamiento de las líneas frías y corroe la tubería sin dejar rastro visible.",
+   "cost": "Fuga de amoniaco, evacuación de la planta y pérdida de la cadena de frío.",
+   "how": "Radiografía digital de perfil para medir el espesor sin retirar el aislamiento, y ultrasonido de confirmación.",
+   "win": "Encuentra los tramos dañados sin desmontar toda la línea."
+  }
+ ],
+ "timeline": {
+  "bad": [
+   [
+    2,
+    "Rotura de tubo de caldera",
+    "Producción detenida"
+   ],
+   [
+    6,
+    "Fuga en autoclave",
+    "Lote perdido"
+   ],
+   [
+    9,
+    "Fuga en línea de amoniaco",
+    "Evacuación de planta"
+   ]
+  ],
+  "good": [
+   [
+    1,
+    "Inspección de caldera y autoclaves",
+    "Línea base"
+   ],
+   [
+    5,
+    "Cambio programado de tubos",
+    "Parada corta"
+   ],
+   [
+    8,
+    "Radiografía y repintado NH₃",
+    "Sin retirar todo el aislamiento"
+   ],
+   [
+    11,
+    "Mantenimiento mayor",
+    "En temporada baja"
+   ]
+  ]
+ },
+ "titulo": "Su planta, punto por punto",
+ "bajada": "Toque cada punto para ver qué amenaza a ese equipo, cómo lo inspeccionamos y qué recibe usted.",
+ "valor": [
+  {
+   "titulo": "Operación",
+   "texto": "Producción continua: sin lotes perdidos por fallas de vapor, presión o frío."
+  },
+  {
+   "titulo": "Mantenimiento",
+   "texto": "Limpiezas, recubrimientos e intervenciones mayores programadas en temporada baja o en paradas de limpieza."
+  },
+  {
+   "titulo": "Cumplimiento",
+   "texto": "Sustento técnico para la inspección de calderas y recipientes, auditorías de clientes y aseguradoras."
+  }
+ ]
+}

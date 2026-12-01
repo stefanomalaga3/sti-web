@@ -3,6 +3,12 @@
 import industrias from '../data/industrias.json';
 import Flecha from './ui/Flecha.astro';
 import { ruta } from '../lib/ruta';
+
+// Miniatura del dibujo de cada sector (mismo dibujo de su página) con sus puntos.
+const escenas = import.meta.glob('../assets/escenas/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const puntos = import.meta.glob('../data/sectores/*.json', { import: 'default', eager: true }) as Record<string, { spots: { left: number; top: number }[] }>;
+const escenaDe = (id: string) => escenas[`../assets/escenas/${id}.svg`];
+const puntosDe = (id: string) => puntos[`../data/sectores/${id}.json`]?.spots ?? [];
 interface Props { encabezado?: boolean }
 const { encabezado = true } = Astro.props;
 ---
@@ -17,10 +23,16 @@ const { encabezado = true } = Astro.props;
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px">
       {industrias.map((ind) => (
         <a class="ind lift rv" href={ruta(`/industrias/${ind.id}/`)}>
+          {escenaDe(ind.id) && (
+            <span class="ind__fig" aria-hidden="true">
+              <Fragment set:html={escenaDe(ind.id)} />
+              {puntosDe(ind.id).map((p) => <span class="ind__punto" style={`left:${p.left}%;top:${p.top}%`}></span>)}
+            </span>
+          )}
           <span class="ind__nombre">{ind.nombre}</span>
           <span class="ind__titulo">{ind.titulo}</span>
           <span class="ind__amenazas">{ind.amenazas.join(' · ')}</span>
-          <span class="ind__cta">Ver sector<Flecha size={16} /></span>
+          <span class="ind__cta">Recorrer el sector<Flecha size={16} /></span>
         </a>
       ))}
     </div>
@@ -28,8 +40,16 @@ const { encabezado = true } = Astro.props;
 </section>
 
 <style>
-  .ind { min-width: 0; background: #FFFFFF; color: var(--azul-noche); text-decoration: none; padding: 28px 24px 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 5px 0 var(--azul-noche); }
+  .ind { min-width: 0; background: #FFFFFF; color: var(--azul-noche); text-decoration: none; padding: 0 24px 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 5px 0 var(--azul-noche); }
   .ind:hover { color: var(--azul-noche); box-shadow: inset 0 5px 0 var(--rojo-sti), 0 22px 40px rgba(11,37,69,.14); }
+  .ind__fig { position: relative; display: block; margin: 5px -24px 6px; background: #F6F8FB; overflow: hidden; }
+  .ind__fig :global(svg) { display: block; width: 100%; height: auto; transition: transform .5s ease; }
+  .ind:hover .ind__fig :global(svg) { transform: scale(1.04); }
+  .ind__punto { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--azul-sti); transform: translate(-50%, -50%); box-shadow: 0 0 0 4px rgba(27,94,219,.25); }
+  .ind__punto::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--azul-sti); animation: pulso-min 2.4s infinite; opacity: 0; }
+  .ind:hover .ind__punto { background: var(--rojo-sti); box-shadow: 0 0 0 4px rgba(229,56,59,.25); }
+  @keyframes pulso-min { 0% { transform: scale(1); opacity: .8 } 100% { transform: scale(2); opacity: 0 } }
+  @media (prefers-reduced-motion: reduce) { .ind__punto::after { animation: none; } }
   .ind__nombre { font-size: 22px; font-weight: 800; letter-spacing: -.4px; }
   .ind__titulo { font-size: 15px; line-height: 1.5; color: var(--texto-suave); flex: 1; }
   .ind__amenazas { font-size: 12.5px; font-weight: 700; color: var(--rojo-sti); }
