@@ -1,5 +1,6 @@
 ---
-// Contacto: datos, emergencias y formulario que abre el correo del visitante.
+// Contacto: datos, emergencias y formulario que envía la solicitud al correo comercial (Web3Forms).
+// Sin clave en sitio.json (formularioClave), el formulario abre el correo del visitante.
 import sitio from '../data/sitio.json';
 import Flecha from './ui/Flecha.astro';
 
@@ -14,7 +15,7 @@ const plazos = [
     <div class="rv" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
       <div class="kicker">CONTACTO</div>
       <h2 class="titulo-grande">Contáctenos</h2>
-      <p style="font-size: 16px; line-height: 1.6; color: var(--texto-suave); max-width: 440px">Indíquenos el equipo y la condición que requiere evaluar. Nuestro equipo técnico le propondrá el alcance y la metodología adecuados. El formulario abre su correo con el mensaje dirigido al Área Comercial.</p>
+      <p style="font-size: 16px; line-height: 1.6; color: var(--texto-suave); max-width: 440px">Indíquenos el equipo y la condición que requiere evaluar. Nuestro equipo técnico le propondrá el alcance y la metodología adecuados. Su solicitud llega directamente al Área Comercial.</p>
       <div style="background: var(--azul-profundo); color: #FFFFFF; padding: 22px; display: flex; flex-direction: column; gap: 10px; box-shadow: inset 4px 0 0 var(--rojo-sti)">
         <div style="font-size: 16px; font-weight: 800">Atención de emergencias</div>
         <p style="font-size: 14px; line-height: 1.5; color: var(--celeste-claro)">Ante una falla, fuga o salida de servicio de un equipo, comuníquese directamente con nosotros.</p>
@@ -25,24 +26,37 @@ const plazos = [
         <span>{sitio.direccion}</span>
       </div>
     </div>
-    <form id="formulario" class="rv formulario" novalidate>
+    <form id="formulario" class="rv formulario" novalidate data-clave={sitio.formularioClave} data-correo={sitio.correo}>
       <div style="position: absolute; top: 0; left: 0; width: 100px; height: 6px; background: var(--rojo-sti)"></div>
-      <div style="font-size: 22px; font-weight: 800">Solicitar evaluación</div>
-      <div style="display: flex; flex-wrap: wrap; gap: 14px">
-        <label class="campo" style="flex: 1 1 200px">Nombre y apellido<input type="text" name="nombre" autocomplete="name" /></label>
-        <label class="campo" style="flex: 1 1 200px">Empresa<input type="text" name="empresa" autocomplete="organization" /></label>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 10px">
-        <div class="campo">Plazo requerido</div>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px">
-          {plazos.map((p, i) => (
-            <button type="button" class="plazo" data-plazo={p.id} aria-pressed={String(i === 0)}>{p.label}</button>
-          ))}
+      <div data-paso="formulario" style="display: flex; flex-direction: column; gap: 18px">
+        <div style="font-size: 22px; font-weight: 800">Solicitar evaluación</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 14px">
+          <label class="campo" style="flex: 1 1 200px">Nombre y apellido *<input type="text" name="nombre" autocomplete="name" required /></label>
+          <label class="campo" style="flex: 1 1 200px">Empresa<input type="text" name="empresa" autocomplete="organization" /></label>
         </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 14px">
+          <label class="campo" style="flex: 1 1 200px">Correo *<input type="email" name="correo" autocomplete="email" inputmode="email" required /></label>
+          <label class="campo" style="flex: 1 1 200px">Teléfono<input type="tel" name="telefono" autocomplete="tel" inputmode="tel" /></label>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <div class="campo">Plazo requerido</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            {plazos.map((p, i) => (
+              <button type="button" class="plazo" data-plazo={p.id} aria-pressed={String(i === 0)}>{p.label}</button>
+            ))}
+          </div>
+        </div>
+        <label class="campo">Equipo y condición a evaluar *<textarea name="mensaje" rows="4" required placeholder="Ej.: tanque de almacenamiento con pérdida de espesor; se requiere evaluar su aptitud para continuar en servicio"></textarea></label>
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none" />
+        <div data-caja-orientacion hidden style="font-size: 13px; line-height: 1.5; color: var(--celeste); background: rgba(255,255,255,.05); padding: 12px 14px">Se incluirá la selección de orientación técnica: <strong style="color: #FFFFFF" data-salida="orientacion"></strong></div>
+        <p data-salida="aviso" role="alert" hidden style="font-size: 14px; line-height: 1.5; color: #FFFFFF; background: rgba(229,56,59,.18); padding: 12px 14px; box-shadow: inset 3px 0 0 var(--rojo-sti)"></p>
+        <button type="submit" class="cta enviar" data-salida="enviar">Enviar solicitud<Flecha size={20} /></button>
       </div>
-      <label class="campo">Equipo y condición a evaluar<textarea name="mensaje" rows="4" placeholder="Ej.: tanque de almacenamiento con pérdida de espesor; se requiere evaluar su aptitud para continuar en servicio"></textarea></label>
-      <div data-caja-orientacion hidden style="font-size: 13px; line-height: 1.5; color: var(--celeste); background: rgba(255,255,255,.05); padding: 12px 14px">Se incluirá la selección de orientación técnica: <strong style="color: #FFFFFF" data-salida="orientacion"></strong></div>
-      <a class="cta" data-salida="enviar" href={`mailto:${sitio.correo}`} style="margin-top: 4px; background: var(--azul-sti); color: #FFFFFF; text-decoration: none; padding: 18px 22px; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 58px">Enviar solicitud<Flecha size={20} /></a>
+      <div data-paso="enviado" hidden role="status" style="display: flex; flex-direction: column; gap: 14px; padding: 12px 0">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1B5EDB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 12.5l3 3 6-6.5"></path></svg>
+        <div style="font-size: 24px; font-weight: 800; letter-spacing: -.4px">Solicitud recibida</div>
+        <p style="font-size: 15.5px; line-height: 1.6; color: var(--celeste-claro)">Gracias. Nuestro equipo comercial revisará su solicitud y le responderá al correo indicado. Si es una emergencia, llámenos al <a href={`tel:${sitio.telefonoLink}`} style="color: #FFFFFF; font-weight: 800">{sitio.telefono}</a>.</p>
+      </div>
     </form>
   </div>
 </section>
@@ -52,6 +66,10 @@ const plazos = [
   .campo { display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--celeste-claro); }
   .campo input, .campo textarea { font-size: 16px; padding: 13px 12px; border: 0; border-bottom: 2px solid #3E5C8A; min-height: 48px; color: #FFFFFF; background: rgba(255,255,255,.06); }
   .campo textarea { resize: vertical; line-height: 1.5; }
+  .campo input[aria-invalid="true"], .campo textarea[aria-invalid="true"] { border-bottom-color: var(--rojo-sti); }
+  .enviar { margin-top: 4px; border: 0; width: 100%; background: var(--azul-sti); color: #FFFFFF; padding: 18px 22px; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 58px; }
+  .enviar[disabled] { opacity: .7; cursor: progress; }
+  [data-paso][hidden] { display: none !important; }
   .plazo { font-size: 14px; font-weight: 700; padding: 10px 16px; min-height: 44px; border: 1.5px solid #3E5C8A; background: transparent; color: #FFFFFF; }
   .plazo[aria-pressed="true"] { background: #FFFFFF; border-color: #FFFFFF; color: var(--azul-noche); }
   .plazo[data-plazo="urgente"][aria-pressed="true"] { background: var(--rojo-sti); border-color: var(--rojo-sti); color: #FFFFFF; }
@@ -62,30 +80,100 @@ const plazos = [
   import { escuchar, leer } from '../scripts/estado';
 
   const form = document.getElementById('formulario') as HTMLFormElement;
-  const enviar = form.querySelector<HTMLAnchorElement>('[data-salida="enviar"]')!;
+  const clave = form.dataset.clave || '';
+  const enviar = form.querySelector<HTMLButtonElement>('[data-salida="enviar"]')!;
+  const aviso = form.querySelector<HTMLElement>('[data-salida="aviso"]')!;
   const orientacion = form.querySelector<HTMLElement>('[data-salida="orientacion"]')!;
   const caja = form.querySelector<HTMLElement>('[data-caja-orientacion]')!;
-  const mostrar = (t?: string) => { if (t) { orientacion.textContent = t; caja.hidden = false; } };
-  mostrar(leer('orientacion'));
   const plazos = Array.from(form.querySelectorAll<HTMLButtonElement>('.plazo'));
   let plazo = plazos[0];
 
-  function actualizar() {
-    const v = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value;
-    const urgente = plazo.dataset.plazo === 'urgente';
-    const cuerpo =
-      `Hola, equipo comercial de STI:\n\nNombre: ${v('nombre')}\nEmpresa: ${v('empresa')}\nPlazo requerido: ${plazo.textContent}\n` +
-      (caja.hidden ? '' : `Orientación técnica: ${orientacion.textContent}\n`) + `\nEquipo y condición a evaluar:\n${v('mensaje')}\n\nGracias.`;
-    const asunto = `${urgente ? 'URGENTE – ' : ''}Solicitud de evaluación${v('empresa') ? ' – ' + v('empresa') : ''}`;
-    enviar.href = mailto(asunto, cuerpo);
-  }
+  const mostrar = (t?: string) => { if (t) { orientacion.textContent = t; caja.hidden = false; } };
+  mostrar(leer('orientacion'));
+  escuchar('orientacion', mostrar);
 
   plazos.forEach((b) => b.addEventListener('click', () => {
     plazo = b;
     plazos.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
-    actualizar();
   }));
-  form.addEventListener('input', actualizar);
-  escuchar('orientacion', (titulo) => { mostrar(titulo); actualizar(); });
-  actualizar();
+
+  const campo = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const v = (n: string) => campo(n).value.trim();
+
+  function datos() {
+    const urgente = plazo.dataset.plazo === 'urgente';
+    const asunto = `${urgente ? 'URGENTE – ' : ''}Solicitud de evaluación${v('empresa') ? ' – ' + v('empresa') : ''}`;
+    const lineas = [
+      `Nombre: ${v('nombre')}`, `Empresa: ${v('empresa')}`, `Correo: ${v('correo')}`, `Teléfono: ${v('telefono')}`,
+      `Plazo requerido: ${plazo.textContent}`, ...(caja.hidden ? [] : [`Orientación técnica: ${orientacion.textContent}`]),
+    ];
+    return { asunto, lineas };
+  }
+
+  function validar(): boolean {
+    let ok = true;
+    for (const n of ['nombre', 'correo', 'mensaje']) {
+      const c = campo(n);
+      const valido = c.value.trim() !== '' && (n !== 'correo' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.value.trim()));
+      c.setAttribute('aria-invalid', String(!valido));
+      if (!valido && ok) { c.focus(); ok = false; }
+    }
+    if (!ok) { aviso.textContent = 'Complete su nombre, un correo válido y el equipo a evaluar.'; aviso.hidden = false; }
+    return ok;
+  }
+
+  function abrirCorreo() {
+    const { asunto, lineas } = datos();
+    window.location.href = mailto(asunto, `Hola, equipo comercial de STI:\n\n${lineas.join('\n')}\n\nEquipo y condición a evaluar:\n${v('mensaje')}\n\nGracias.`);
+  }
+
+  form.addEventListener('input', (e) => (e.target as HTMLElement).removeAttribute('aria-invalid'));
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    aviso.hidden = true;
+    if (!validar()) return;
+    if (!clave) return abrirCorreo();
+
+    const { asunto, lineas } = datos();
+    enviar.disabled = true;
+    enviar.firstChild!.textContent = 'Enviando…';
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: clave,
+          subject: asunto,
+          from_name: 'Web STI',
+          botcheck: campo('botcheck').checked,
+          name: v('nombre'),
+          email: v('correo'),
+          Empresa: v('empresa'),
+          Teléfono: v('telefono'),
+          'Plazo requerido': plazo.textContent,
+          ...(caja.hidden ? {} : { 'Orientación técnica': orientacion.textContent }),
+          'Equipo y condición a evaluar': v('mensaje'),
+          'Página': location.href,
+        }),
+      });
+      const res = await r.json().catch(() => ({}));
+      if (!r.ok || !res.success) throw new Error(res.message || 'error');
+      form.querySelector<HTMLElement>('[data-paso="formulario"]')!.hidden = true;
+      form.querySelector<HTMLElement>('[data-paso="enviado"]')!.hidden = false;
+      form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch {
+      aviso.innerHTML = '';
+      aviso.append('No pudimos enviar la solicitud. ');
+      const a = document.createElement('a');
+      a.textContent = 'Envíela por correo';
+      a.href = '#'; a.style.color = '#FFFFFF'; a.style.fontWeight = '800';
+      a.addEventListener('click', (ev) => { ev.preventDefault(); abrirCorreo(); });
+      aviso.append(a, ' o llámenos.');
+      aviso.hidden = false;
+    } finally {
+      enviar.disabled = false;
+      enviar.firstChild!.textContent = 'Enviar solicitud';
+    }
+  });
 </script>
