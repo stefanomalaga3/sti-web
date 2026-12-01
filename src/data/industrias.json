@@ -36,7 +36,7 @@
       },
       {
         "codigo": "PCC-2",
-        "texto": "Reparación de tuberías con materiales compuestos"
+        "texto": "Reparación de tuberías y tanques con materiales compuestos"
       }
     ],
     "brochure": "/brochures/STI_Brochure_Mineria.pdf",
@@ -75,6 +75,10 @@
       {
         "codigo": "RBI",
         "texto": "Priorización de inversiones"
+      },
+      {
+        "codigo": "PCC-2",
+        "texto": "Reparación de tuberías y tanques con materiales compuestos"
       }
     ],
     "brochure": "/brochures/STI_Brochure_Grifos.pdf",
@@ -113,6 +117,10 @@
       {
         "codigo": "API 579",
         "texto": "Aptitud para el servicio"
+      },
+      {
+        "codigo": "PCC-2",
+        "texto": "Reparación de tuberías y tanques con materiales compuestos"
       }
     ],
     "brochure": "/brochures/STI_Brochure_Gas_Domestico.pdf",
@@ -152,6 +160,10 @@
       {
         "codigo": "HAZOP",
         "texto": "Estudios de riesgo de proceso"
+      },
+      {
+        "codigo": "PCC-2",
+        "texto": "Reparación de tuberías y tanques con materiales compuestos"
       }
     ],
     "brochure": "/brochures/STI_Brochure_Alimentos.pdf",
