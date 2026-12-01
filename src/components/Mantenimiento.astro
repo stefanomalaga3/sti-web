@@ -3,6 +3,7 @@
 import datos from '../data/mantenimiento.json';
 import Flecha from './ui/Flecha.astro';
 import { mailto, consulta } from '../lib/correo';
+import { ruta } from '../lib/ruta';
 interface Props { encabezado?: boolean }
 const { encabezado = true } = Astro.props;
 ---
@@ -21,7 +22,9 @@ const { encabezado = true } = Astro.props;
           <div class="mant__sigla" aria-hidden="true">{s.sigla}</div>
           <h3 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 800; letter-spacing: -.3px; position: relative">{s.titulo}</h3>
           <p style="font-size: 14.5px; line-height: 1.55; color: var(--texto); flex: 1; position: relative">{s.texto}</p>
-          <a class="mant__cta" href={mailto(`Consulta – ${s.titulo}`, consulta(`el servicio de ${s.titulo.toLowerCase()}`))}>Consultar<Flecha size={16} /></a>
+          {'enlace' in s && s.enlace
+            ? <a class="mant__cta" href={ruta(s.enlace)}>Ver servicio<Flecha size={16} /></a>
+            : <a class="mant__cta" href={mailto(`Consulta – ${s.titulo}`, consulta(`el servicio de ${s.titulo.toLowerCase()}`))}>Consultar<Flecha size={16} /></a>}
         </article>
       ))}
     </div>

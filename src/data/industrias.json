@@ -1,6 +1,160 @@
 [
-  { "id": "mineria", "nombre": "Minería", "titulo": "Componentes sometidos a cargas cíclicas, desgaste y operación continua.", "texto": "Evaluamos componentes críticos de planta concentradora y mina para detectar fisuras y desgaste de forma temprana y reducir las paradas no programadas.", "equipos": ["Chancadoras y molinos", "Fajas transportadoras y estructuras", "Espesadores y tanques de relaves", "Tuberías de relaves y agua", "Equipos de izaje"], "amenazas": ["Fatiga", "Desgaste y erosión", "Fisuras en soldaduras", "Corrosión"], "servicios": [{ "codigo": "RCA", "texto": "Análisis de falla de componentes críticos" }, { "codigo": "MT", "texto": "Fisuras en ejes y soldaduras" }, { "codigo": "UT", "texto": "Espesores en tuberías, chutes y tolvas" }, { "codigo": "B30", "texto": "Ganchos, grilletes, plumas y grúas" }], "brochure": "/brochures/STI_Brochure_Mineria.pdf", "nota": "" },
-  { "id": "grifos", "nombre": "Grifos y estaciones", "titulo": "Integridad de tanques y tuberías de combustible.", "texto": "Evaluamos la condición de tanques enterrados y tuberías de combustible para asegurar una operación segura y el cumplimiento de la normativa sectorial.", "equipos": ["Tanques enterrados de combustible", "Tuberías de despacho y venteo", "Islas y dispensadores", "Tanques de GLP vehicular"], "amenazas": ["Corrosión externa", "Corrosión interna", "Fugas", "Defectos de soldadura"], "servicios": [{ "codigo": "UT", "texto": "Espesores en tanques y tuberías" }, { "codigo": "API 579", "texto": "Vida remanente de tanques" }, { "codigo": "VT", "texto": "Inspección de instalaciones" }, { "codigo": "RBI", "texto": "Priorización de inversiones" }], "brochure": "/brochures/STI_Brochure_Grifos.pdf", "nota": "La prueba de hermeticidad la realiza una empresa inspectora acreditada (INACAL y Osinergmin). STI evalúa la integridad antes y después." },
-  { "id": "glp", "nombre": "Gas doméstico (GLP)", "titulo": "Recipientes a presión en entornos de alta exposición.", "texto": "Inspeccionamos y evaluamos la integridad de tanques estacionarios y recipientes de GLP para verificar que operen dentro de márgenes de seguridad adecuados.", "equipos": ["Tanques estacionarios de GLP", "Recipientes y esferas a presión", "Tuberías y redes de distribución", "Válvulas y accesorios"], "amenazas": ["Corrosión", "Fisuras en boquillas", "Daño mecánico", "Defectos de soldadura"], "servicios": [{ "codigo": "API 510", "texto": "Inspección de recipientes a presión" }, { "codigo": "UT", "texto": "Espesores de envolvente y cabezales" }, { "codigo": "MT", "texto": "Fisuras en soldaduras y boquillas" }, { "codigo": "API 579", "texto": "Aptitud para el servicio" }], "brochure": "/brochures/STI_Brochure_Gas_Domestico.pdf", "nota": "" },
-  { "id": "alimentos", "nombre": "Alimentos y bebidas", "titulo": "Equipos de proceso con exigencias de continuidad e inocuidad.", "texto": "Evaluamos calderos, autoclaves, tanques de proceso y tuberías de vapor, programando los ensayos según las ventanas de producción.", "equipos": ["Calderos y autoclaves", "Recipientes a presión", "Tanques de acero inoxidable", "Tuberías de vapor y condensado", "Intercambiadores de calor"], "amenazas": ["Corrosión", "Fisuras por fatiga térmica", "Defectos de soldadura", "Incrustaciones"], "servicios": [{ "codigo": "API 510", "texto": "Recipientes, calderos y autoclaves" }, { "codigo": "PT", "texto": "Soldaduras en acero inoxidable" }, { "codigo": "ET", "texto": "Tubos de intercambiadores" }, { "codigo": "HAZOP", "texto": "Estudios de riesgo de proceso" }], "brochure": "/brochures/STI_Brochure_Alimentos.pdf", "nota": "" }
+  {
+    "id": "mineria",
+    "nombre": "Minería",
+    "titulo": "Componentes sometidos a cargas cíclicas, desgaste y operación continua.",
+    "texto": "Evaluamos componentes críticos de planta concentradora y mina para detectar fisuras y desgaste de forma temprana y reducir las paradas no programadas.",
+    "equipos": [
+      "Chancadoras y molinos",
+      "Fajas transportadoras y estructuras",
+      "Espesadores y tanques de relaves",
+      "Tuberías de relaves y agua",
+      "Equipos de izaje"
+    ],
+    "amenazas": [
+      "Fatiga",
+      "Desgaste y erosión",
+      "Fisuras en soldaduras",
+      "Corrosión"
+    ],
+    "servicios": [
+      {
+        "codigo": "RCA",
+        "texto": "Análisis de falla de componentes críticos"
+      },
+      {
+        "codigo": "MT",
+        "texto": "Fisuras en ejes y soldaduras"
+      },
+      {
+        "codigo": "UT",
+        "texto": "Espesores en tuberías, chutes y tolvas"
+      },
+      {
+        "codigo": "B30",
+        "texto": "Ganchos, grilletes, plumas y grúas"
+      },
+      {
+        "codigo": "PCC-2",
+        "texto": "Reparación de tuberías con materiales compuestos"
+      }
+    ],
+    "brochure": "/brochures/STI_Brochure_Mineria.pdf",
+    "nota": ""
+  },
+  {
+    "id": "grifos",
+    "nombre": "Grifos y estaciones",
+    "titulo": "Integridad de tanques y tuberías de combustible.",
+    "texto": "Evaluamos la condición de tanques enterrados y tuberías de combustible para asegurar una operación segura y el cumplimiento de la normativa sectorial.",
+    "equipos": [
+      "Tanques enterrados de combustible",
+      "Tuberías de despacho y venteo",
+      "Islas y dispensadores",
+      "Tanques de GLP vehicular"
+    ],
+    "amenazas": [
+      "Corrosión externa",
+      "Corrosión interna",
+      "Fugas",
+      "Defectos de soldadura"
+    ],
+    "servicios": [
+      {
+        "codigo": "UT",
+        "texto": "Espesores en tanques y tuberías"
+      },
+      {
+        "codigo": "API 579",
+        "texto": "Vida remanente de tanques"
+      },
+      {
+        "codigo": "VT",
+        "texto": "Inspección de instalaciones"
+      },
+      {
+        "codigo": "RBI",
+        "texto": "Priorización de inversiones"
+      }
+    ],
+    "brochure": "/brochures/STI_Brochure_Grifos.pdf",
+    "nota": "La prueba de hermeticidad la realiza una empresa inspectora acreditada (INACAL y Osinergmin). STI evalúa la integridad antes y después."
+  },
+  {
+    "id": "glp",
+    "nombre": "Gas doméstico (GLP)",
+    "titulo": "Recipientes a presión en entornos de alta exposición.",
+    "texto": "Inspeccionamos y evaluamos la integridad de tanques estacionarios y recipientes de GLP para verificar que operen dentro de márgenes de seguridad adecuados.",
+    "equipos": [
+      "Tanques estacionarios de GLP",
+      "Recipientes y esferas a presión",
+      "Tuberías y redes de distribución",
+      "Válvulas y accesorios"
+    ],
+    "amenazas": [
+      "Corrosión",
+      "Fisuras en boquillas",
+      "Daño mecánico",
+      "Defectos de soldadura"
+    ],
+    "servicios": [
+      {
+        "codigo": "API 510",
+        "texto": "Inspección de recipientes a presión"
+      },
+      {
+        "codigo": "UT",
+        "texto": "Espesores de envolvente y cabezales"
+      },
+      {
+        "codigo": "MT",
+        "texto": "Fisuras en soldaduras y boquillas"
+      },
+      {
+        "codigo": "API 579",
+        "texto": "Aptitud para el servicio"
+      }
+    ],
+    "brochure": "/brochures/STI_Brochure_Gas_Domestico.pdf",
+    "nota": ""
+  },
+  {
+    "id": "alimentos",
+    "nombre": "Alimentos y bebidas",
+    "titulo": "Equipos de proceso con exigencias de continuidad e inocuidad.",
+    "texto": "Evaluamos calderos, autoclaves, tanques de proceso y tuberías de vapor, programando los ensayos según las ventanas de producción.",
+    "equipos": [
+      "Calderos y autoclaves",
+      "Recipientes a presión",
+      "Tanques de acero inoxidable",
+      "Tuberías de vapor y condensado",
+      "Intercambiadores de calor"
+    ],
+    "amenazas": [
+      "Corrosión",
+      "Fisuras por fatiga térmica",
+      "Defectos de soldadura",
+      "Incrustaciones"
+    ],
+    "servicios": [
+      {
+        "codigo": "API 510",
+        "texto": "Recipientes, calderos y autoclaves"
+      },
+      {
+        "codigo": "PT",
+        "texto": "Soldaduras en acero inoxidable"
+      },
+      {
+        "codigo": "ET",
+        "texto": "Tubos de intercambiadores"
+      },
+      {
+        "codigo": "HAZOP",
+        "texto": "Estudios de riesgo de proceso"
+      }
+    ],
+    "brochure": "/brochures/STI_Brochure_Alimentos.pdf",
+    "nota": ""
+  }
 ]

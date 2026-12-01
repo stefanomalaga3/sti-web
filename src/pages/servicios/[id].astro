@@ -14,6 +14,7 @@ import GraficoVida from '../../components/ilustraciones/GraficoVida.astro';
 import MatrizRiesgo from '../../components/ilustraciones/MatrizRiesgo.astro';
 import RecorridoFalla from '../../components/ilustraciones/RecorridoFalla.astro';
 import HazopNodo from '../../components/ilustraciones/HazopNodo.astro';
+import ReparacionCompuesta from '../../components/ilustraciones/ReparacionCompuesta.astro';
 import Tecnicas from '../../components/Tecnicas.astro';
 
 const comoFunciona: Record<string, { titulo: string; texto: string }> = {
@@ -22,6 +23,7 @@ const comoFunciona: Record<string, { titulo: string; texto: string }> = {
   'inspeccion-basada-en-riesgo': { titulo: 'Inspeccionar donde está el riesgo', texto: 'Toque un equipo para ver su riesgo y compare la planta antes de inspeccionar y con un plan RBI.' },
   'analisis-de-falla': { titulo: 'De la pieza rota a la causa raíz', texto: 'Recorra los cuatro pasos de un análisis de falla con un ejemplo real del tipo de casos que atendemos.' },
   'estudios-de-riesgos': { titulo: 'Qué pasa si…', texto: 'Elija una desviación del proceso y vea cómo se analiza en un estudio HAZOP.' },
+  'reparacion-con-materiales-compuestos': { titulo: 'De la pérdida de espesor al refuerzo', texto: 'Recorra los cuatro pasos de una reparación con matriz compuesta sobre una tubería corroída.' },
 };
 
 export function getStaticPaths() {
@@ -84,6 +86,7 @@ const otros = servicios.filter((x) => x.id !== s.id);
           {s.id === 'inspeccion-basada-en-riesgo' && <MatrizRiesgo />}
           {s.id === 'analisis-de-falla' && <RecorridoFalla />}
           {s.id === 'estudios-de-riesgos' && <HazopNodo />}
+          {s.id === 'reparacion-con-materiales-compuestos' && <ReparacionCompuesta />}
         </div>
       </div>
     </section>

@@ -1,0 +1,119 @@
+---
+// Reparación con materiales compuestos en 4 pasos: la tubería con pérdida de espesor
+// se evalúa, se prepara, se envuelve por capas y se inspecciona.
+const pasos = [
+  { n: '01', titulo: 'Evaluación', norma: 'API 579 · UT', texto: 'Medimos el defecto con ultrasonido y confirmamos que la reparación con compuesto es la opción adecuada.' },
+  { n: '02', titulo: 'Preparación', norma: 'ISO 8501-1 · Sa 2½', texto: 'Limpieza abrasiva y perfil de anclaje para que la resina adhiera al acero.' },
+  { n: '03', titulo: 'Instalación', norma: 'ASME PCC-2 · ISO 24817', texto: 'Relleno del defecto y envoltura de fibra con resina epóxica, con el número de capas que define el diseño.' },
+  { n: '04', titulo: 'Verificación', norma: 'Registro de calidad', texto: 'Control de dureza de curado, espesor y extensión de la reparación, con su registro para el historial del equipo.' },
+];
+const capas = [0, 1, 2, 3, 4, 5];
+---
+<div class="rc" data-rc data-paso="0">
+  <ol class="rc__pasos" role="tablist" aria-label="Pasos de la reparación">
+    {pasos.map((p, i) => <li><button type="button" role="tab" data-ir={i} aria-selected={String(i === 0)}><b>{p.n}</b>{p.titulo}</button></li>)}
+  </ol>
+  <div class="rc__cuerpo">
+    <svg viewBox="0 0 460 230" aria-hidden="true">
+      <defs>
+        <linearGradient id="rc-tubo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FB0C7" /><stop offset=".45" stop-color="#E9EEF5" /><stop offset="1" stop-color="#8395AE" /></linearGradient>
+        <linearGradient id="rc-limpio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9C2CE" /><stop offset=".45" stop-color="#F4F6F9" /><stop offset="1" stop-color="#A3AEBD" /></linearGradient>
+        <pattern id="rc-fibra" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><rect width="10" height="10" fill="#2F6B4F" /><line x1="0" y1="0" x2="0" y2="10" stroke="#5FA582" stroke-width="3" /></pattern>
+        <radialGradient id="rc-oxido"><stop offset="0" stop-color="#8A3B12" /><stop offset=".7" stop-color="#B5652A" stop-opacity=".8" /><stop offset="1" stop-color="#B5652A" stop-opacity="0" /></radialGradient>
+      </defs>
+      <rect width="460" height="230" fill="#F6F8FB" />
+      <rect x="20" y="82" width="420" height="66" fill="url(#rc-tubo)" />
+      <rect class="rc__limpio" x="150" y="82" width="160" height="66" fill="url(#rc-limpio)" />
+      <ellipse class="rc__oxido" cx="230" cy="112" rx="46" ry="26" fill="url(#rc-oxido)" />
+      <circle class="rc__oxido" cx="216" cy="108" r="3" fill="#4A2410" /><circle class="rc__oxido" cx="238" cy="118" r="3.5" fill="#4A2410" /><circle class="rc__oxido" cx="250" cy="104" r="2.5" fill="#4A2410" />
+      <ellipse class="rc__relleno" cx="230" cy="112" rx="40" ry="20" fill="#C9B79A" />
+      <!-- 1. Evaluación: palpador y lectura -->
+      <g class="rc__eval">
+        <rect x="212" y="46" width="24" height="30" fill="#0B2545" /><rect x="214" y="76" width="20" height="5" fill="#1B5EDB" />
+        <rect x="300" y="20" width="132" height="44" fill="#0B2545" />
+        <text x="310" y="38" class="rc-pant">ESPESOR MÍNIMO</text>
+        <text x="310" y="56" class="rc-pant rc-pant--valor">3,1 mm</text>
+      </g>
+      <!-- 2. Preparación: chispas del granallado -->
+      <g class="rc__prep">
+        {[0, 1, 2, 3, 4].map((i) => <line x1={170 + i * 30} y1="74" x2={160 + i * 30} y2="60" stroke="#6E9BF5" stroke-width="2" class="rc__chispa" style={`animation-delay:${i * 0.12}s`} />)}
+        <text x="150" y="182" class="rc-txt">Sa 2½ · perfil de anclaje</text>
+      </g>
+      <!-- 3. Capas de fibra -->
+      {capas.map((i) => (
+        <rect class="rc__capa" x={162 - i * 4} y={80 - i * 2} width={136 + i * 8} height={70 + i * 4} fill="url(#rc-fibra)" opacity=".92" style={`--i:${i}`} />
+      ))}
+      <!-- 4. Verificación -->
+      <g class="rc__ok">
+        <path d="M150 196 H310" stroke="#0B2545" stroke-width="1.5" /><path d="M150 190 V202 M310 190 V202" stroke="#0B2545" stroke-width="1.5" />
+        <text x="230" y="218" text-anchor="middle" class="rc-txt">Extensión de la reparación</text>
+        <circle cx="380" cy="60" r="22" fill="#1B5EDB" /><path d="M369 60 L377 68 L392 52" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+      </g>
+    </svg>
+    <div class="rc__texto">
+      {pasos.map((p, i) => (
+        <div data-texto-paso={i} hidden={i !== 0}><span>{p.n} · {p.titulo.toUpperCase()}</span><em>{p.norma}</em><p>{p.texto}</p></div>
+      ))}
+      <button type="button" class="rc__sig" data-siguiente>Siguiente paso →</button>
+    </div>
+  </div>
+  <ul class="rc__ventajas">
+    <li>Sin soldadura ni trabajo en caliente</li>
+    <li>Instalación rápida</li>
+    <li>El compuesto no se corroe</li>
+    <li>Se adapta a codos, tes y reducciones</li>
+  </ul>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rc]').forEach((raiz) => {
+    const tabs = raiz.querySelectorAll<HTMLButtonElement>('[data-ir]');
+    const ir = (i: number) => {
+      raiz.dataset.paso = String(i);
+      tabs.forEach((t, j) => t.setAttribute('aria-selected', String(i === j)));
+      raiz.querySelectorAll<HTMLElement>('[data-texto-paso]').forEach((t) => (t.hidden = Number(t.dataset.textoPaso) !== i));
+    };
+    tabs.forEach((t, i) => t.addEventListener('click', () => ir(i)));
+    raiz.querySelector('[data-siguiente]')!.addEventListener('click', () => ir((Number(raiz.dataset.paso) + 1) % tabs.length));
+  });
+</script>
+
+<style>
+  .rc { display: flex; flex-direction: column; gap: 16px; }
+  .rc__pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .rc__pasos button { width: 100%; border: 0; padding: 14px 12px; min-height: 52px; text-align: left; font-size: 14px; font-weight: 800; background: #FFFFFF; color: var(--azul-noche); box-shadow: inset 0 3px 0 var(--gris-borde); display: flex; gap: 8px; align-items: center; }
+  .rc__pasos b { color: var(--rojo-sti); font-size: 12px; }
+  .rc__pasos button[aria-selected="true"] { box-shadow: inset 0 3px 0 var(--rojo-sti); background: var(--azul-noche); color: #FFFFFF; }
+  .rc__cuerpo { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; }
+  .rc svg { display: block; width: 100%; height: auto; box-shadow: inset 0 0 0 1px var(--gris-borde); }
+  .rc-txt { font: 800 11px Montserrat, sans-serif; fill: #0B2545; letter-spacing: .5px; }
+  .rc-pant { font: 700 9px Montserrat, sans-serif; fill: #9DB8F2; letter-spacing: 1px; }
+  .rc-pant--valor { font-size: 15px; fill: #FFFFFF; letter-spacing: 0; }
+
+  /* Qué se ve en cada paso */
+  .rc__limpio, .rc__relleno, .rc__eval, .rc__prep, .rc__capa, .rc__ok { opacity: 0; transition: opacity .4s; }
+  [data-paso="0"] .rc__eval { opacity: 1; }
+  [data-paso="1"] .rc__prep, [data-paso="1"] .rc__limpio { opacity: 1; }
+  [data-paso="1"] .rc__oxido { opacity: .35; }
+  [data-paso="2"] .rc__limpio, [data-paso="3"] .rc__limpio, [data-paso="2"] .rc__relleno, [data-paso="3"] .rc__relleno { opacity: 1; }
+  [data-paso="2"] .rc__oxido, [data-paso="3"] .rc__oxido { opacity: 0; }
+  .rc__oxido { transition: opacity .4s; }
+  [data-paso="2"] .rc__capa { animation: rc-capa .5s ease both; animation-delay: calc(var(--i) * .35s); }
+  [data-paso="3"] .rc__capa { opacity: .92; }
+  [data-paso="3"] .rc__ok { opacity: 1; }
+  @keyframes rc-capa { from { opacity: 0; transform: scaleX(.6); } to { opacity: .92; transform: none; } }
+  .rc__capa { transform-box: fill-box; transform-origin: center; }
+  .rc__chispa { animation: rc-chispa .6s ease-in-out infinite alternate; }
+  @keyframes rc-chispa { from { opacity: .2 } to { opacity: 1 } }
+
+  .rc__texto { background: var(--azul-noche); color: #FFFFFF; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+  .rc__texto span { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: #9DB8F2; }
+  .rc__texto em { display: block; font-style: normal; font-size: 12.5px; font-weight: 800; color: #8DB1F7; margin-top: 6px; }
+  .rc__texto p { font-size: 15px; line-height: 1.6; margin-top: 8px; }
+  .rc__sig { align-self: flex-start; border: 0; background: var(--azul-sti); color: #FFFFFF; font-weight: 800; font-size: 14px; padding: 12px 16px; min-height: 46px; margin-top: auto; }
+  .rc__ventajas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .rc__ventajas li { font-size: 13.5px; font-weight: 700; padding: 14px; background: #FFFFFF; box-shadow: inset 3px 0 0 #2F6B4F; line-height: 1.35; }
+  @media (max-width: 860px) { .rc__cuerpo { grid-template-columns: minmax(0, 1fr); } .rc__pasos, .rc__ventajas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .rc-txt { font-size: 14px; } .rc-pant { font-size: 11px; } }
+  @media (prefers-reduced-motion: reduce) { .rc__capa, .rc__chispa { animation: none !important; } [data-paso="2"] .rc__capa { opacity: .92; } }
+</style>
