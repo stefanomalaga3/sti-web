@@ -22,7 +22,7 @@ const columnas = [
   <div class="contenedor" style="padding-top: 60px; padding-bottom: 28px; display: flex; flex-direction: column; gap: 40px">
     <div style="display: flex; flex-wrap: wrap; gap: 36px; justify-content: space-between; align-items: flex-start">
       <div style="display: flex; flex-direction: column; gap: 14px; max-width: 320px">
-        <img src={ruta('/img/logo-negativo.svg')} alt="STI Soluciones Técnicas de Ingeniería" width="134" height="46" style="height: 46px; width: auto; display: block; align-self: flex-start" loading="lazy" />
+        <img src={ruta('/img/logo-negativo.svg')} alt="STI" width="134" height="46" style="height: 46px; width: auto; display: block; align-self: flex-start" loading="lazy" />
         <div style="font-size: 14px; font-weight: 700; color: #FFFFFF">{sitio.lema}</div>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 28px 48px; font-size: 14px">
@@ -41,7 +41,7 @@ const columnas = [
       </div>
     </div>
     <div style="border-top: 1px solid #23406B; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--celeste)">
-      <span>© {sitio.anio} {sitio.razonSocial}{sitio.ruc && ` · RUC ${sitio.ruc}`}</span><span>{sitio.dominio}</span>
+      <span>© {sitio.anio} {sitio.marca}{sitio.ruc && ` · RUC ${sitio.ruc}`}</span><span>{sitio.dominio}</span>
     </div>
   </div>
 </footer>

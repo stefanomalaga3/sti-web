@@ -37,7 +37,7 @@ const sectores = industrias
   .filter((x) => x.items.length);
 const otros = servicios.filter((x) => x.id !== s.id);
 ---
-<Pagina titulo={`${s.titulo} | STI · Soluciones Técnicas de Ingeniería`} descripcion={`${s.bajada} ${s.texto}`}>
+<Pagina titulo={`${s.titulo} | STI`} descripcion={`${s.bajada} ${s.texto}`}>
   <EncabezadoPagina kicker={`SERVICIO ${s.n}`} titulo={s.titulo} texto={s.bajada} migas={[{ texto: 'Servicios', href: '/servicios/' }, { texto: s.titulo }]}>
     <div class="up" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; animation-delay: .18s">
       <a class="cta" href={correo} style="background: var(--azul-sti); color: #FFFFFF; text-decoration: none; padding: 16px 22px; font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; gap: 10px; min-height: 52px">Solicitar este servicio<Flecha /></a>

@@ -7,7 +7,7 @@ const actual = sinBase(Astro.url.pathname);
 const activo = (href: string) => actual.startsWith(href);
 ---
 <header class="contenedor cabecera" style="position: relative; z-index: 30; padding-top: 22px; padding-bottom: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
-  <a href={ruta('/')} aria-label="STI, ir al inicio" style="display: block"><img src={ruta('/img/logo-negativo.svg')} alt="STI Soluciones Técnicas de Ingeniería" width="122" height="42" style="height: 42px; width: auto; display: block" /></a>
+  <a href={ruta('/')} aria-label="STI, ir al inicio" style="display: block"><img src={ruta('/img/logo-negativo.svg')} alt="STI" width="122" height="42" style="height: 42px; width: auto; display: block" /></a>
   <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú"><span></span><span></span><span></span></button>
   <nav id="nav-principal" class="nav-principal" aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; font-size: 13.5px; font-weight: 600">
     {menu.map((m) => (
